@@ -1,5 +1,5 @@
 ---
-import { team as load } from "../lib/data";
+import { endOf, team as load } from "../lib/data";
 import { LOOKS } from "../lib/looks";
 import { day, finalText, LETTER, streakText, versus, WORD } from "../lib/show";
 import Chart from "./Chart.astro";
@@ -25,7 +25,7 @@ const look = LOOKS.huskies;
     <p>University of Washington, Big Ten</p>
   </header>
   <div class="wave-strip">
-    <Facts id="huskies" />
+    <Facts id="huskies" name="Huskies" />
     <Scene id="huskies" />
   </div>
   <News id="huskies" />
@@ -33,6 +33,7 @@ const look = LOOKS.huskies;
     {
       sports.map(({ name, team }) => {
         const last = team.recent.at(-1)!;
+        const end = endOf(team);
         return (
           <article>
             <h3>{name}</h3>
@@ -45,7 +46,7 @@ const look = LOOKS.huskies;
             </p>
             <Chart games={team.recent} kind={look.kind} unit={look.unit} />
             <p class="last">
-              <b>{streakText(team.streak, last)}</b> Latest: {day(last.date)}, {versus(last)},{" "}
+              <b>{end === null ? `${streakText(team.streak, last)}.` : `Season over.${end ? ` ${end}.` : ""}`}</b> Latest: {day(last.date)}, {versus(last)},{" "}
               <span class="nowrap">
                 <abbr class:list={["mark", last.result]} title={WORD[last.result!]}>
                   {LETTER[last.result!]}

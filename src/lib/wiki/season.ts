@@ -152,6 +152,15 @@ export async function readFeed(
   if (Math.abs(gap) > 2)
     throw new Error(`${logged} results read, but ${record.gamesPlayed} games in the table`);
 
+  const awaiting = current.games.filter(
+    (g) => g.result === null && g.date < today && g.date >= daysBefore(today, LATE_DAYS),
+  );
+  // Until every team has finished, a place in the table is not yet a place in the playoffs.
+  const full = Math.max(...rows.map((r) => num(r.cells.gp)));
+  const final = full > 0 && rows.every((r) => num(r.cells.gp) === full);
+  const fate = (r: StandingRow) =>
+    r.mark ?? (final && r.leadsTo !== undefined ? (r.leadsTo ? "in" : "out") : undefined);
+
   const data: TeamData = {
     id: feed.id,
     season: current.label,
@@ -161,9 +170,9 @@ export async function readFeed(
     streak: streakOf(finished),
     recent: finished.slice(-RECENT),
     next: nextOrOpen(next),
-    awaiting: current.games.filter(
-      (g) => g.result === null && g.date < today && g.date >= daysBefore(today, LATE_DAYS),
-    ),
+    done:
+      !awaiting.length && !current.games.some((g) => g.result === null && g.date >= today) ? true : undefined,
+    awaiting,
     table:
       feed.group === "Big Ten"
         ? null
@@ -177,6 +186,7 @@ export async function readFeed(
                 record: recordOf(feed, r.cells).record,
                 value: r.cells[feed.value.cell] ?? "",
                 us: r === us,
+                fate: fate(r),
               })),
             ),
           },

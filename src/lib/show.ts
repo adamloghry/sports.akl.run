@@ -13,6 +13,42 @@ export function day(date: string, weekday = false): string {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
+/** A day to come: with its weekday, and with its year when that is not the year of the last refresh. */
+export function coming(g: Pick<Game, "date" | "dateNote">, today: string): string {
+  const year = g.date.slice(0, 4);
+  return `${g.dateNote ?? day(g.date, true)}${year === today.slice(0, 4) ? "" : `, ${year}`}`;
+}
+
+/** The moment a game starts, for the visitor's clock (ISO 8601, UTC). Times in the data are Seattle's. */
+export function startOf(g: Pick<Game, "date" | "time">): string | undefined {
+  const m = /^(\d{1,2}):(\d{2}) ([AP])M$/.exec(g.time ?? "");
+  if (!m) return undefined;
+  const hour = (Number(m[1]) % 12) + (m[3] === "P" ? 12 : 0);
+  const [y, mo, d] = g.date.split("-").map(Number);
+  for (const offset of [8, 7]) {
+    const at = new Date(Date.UTC(y, mo - 1, d, hour + offset, Number(m[2])));
+    if (clockHour(at) === hour) return at.toISOString().replace(".000Z", "Z");
+  }
+  return undefined;
+}
+const clockHour = (d: Date) =>
+  Number(
+    new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone: "America/Los_Angeles",
+    }).format(d),
+  );
+
+/** "4 wins, 2 losses": a four-figure hockey record without its zeros. Shorter records need no help. */
+export const plainRecord = (s: { record: string; recordText: string }) =>
+  s.record.split("–").length > 3
+    ? s.recordText
+        .split(", ")
+        .filter((p) => !p.startsWith("0 "))
+        .join(", ")
+    : null;
+
 /** "Dec 28, 10:55 AM" in Seattle. */
 export function moment(iso: string): string {
   if (!iso) return "an earlier refresh";

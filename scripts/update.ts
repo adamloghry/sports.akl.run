@@ -78,7 +78,16 @@ async function best(feed: Feed, wiki: WikiClient, open: OpenClient, now: Date, l
     other.standing.record !== same.record
   )
     bad.push(`the sources disagree: ${same.record} and ${other.standing.record}`);
+  addFates(pick.data, [other, last]);
   return { ...pick, warning: bad.length ? bad.join(". ") : undefined };
+}
+
+/** The open files do not say who is in the playoffs; Wikipedia's table does. A team that is in or out
+    stays so for the season, so the last known mark also covers a night when Wikipedia cannot be read. */
+function addFates(data: TeamData, from: (TeamData | null | undefined)[]) {
+  for (const row of data.table?.rows ?? [])
+    for (const t of from)
+      if (t?.season === data.season) row.fate ??= t.table?.rows.find((r) => r.team === row.team)?.fate;
 }
 
 export interface Outcome {

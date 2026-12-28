@@ -1,7 +1,9 @@
 ---
+// The next game. public/now.js turns the day into "Today" or "Tonight" on the visitor's clock, and
+// says when its score is still to come. As built it reads right at any hour.
 import type { TeamData } from "../lib/types";
-import { nextOf } from "../lib/data";
-import { clock, day, versus } from "../lib/show";
+import { nextOf, today } from "../lib/data";
+import { clock, coming, day, startOf, versus } from "../lib/show";
 
 interface Props {
   team: TeamData;
@@ -12,13 +14,13 @@ const next = nextOf(team);
 const late = team.awaiting.at(-1);
 ---
 
-<p class="next">
+<p class="next" data-day={next && !next.dateNote ? next.date : undefined} data-start={next ? startOf(next) : undefined}>
   <b>Next</b>{" "}
   {
     next ? (
       <>
-        <time datetime={next.date}>{next.dateNote ?? day(next.date, true)}</time>
-        {next.time ? `, ${clock(next.time)}` : null} {versus(next)}
+        <time datetime={startOf(next) ?? next.date}>{coming(next, today)}</time>
+        {next.time ? <>, {clock(next.time)}&nbsp;Pacific</> : null}, {versus(next)}
       </>
     ) : (
       "Not listed yet."

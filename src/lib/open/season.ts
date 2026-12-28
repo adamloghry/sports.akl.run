@@ -78,6 +78,7 @@ export async function readOpen(feed: Feed, client: OpenClient, now: Date): Promi
         result: us === null || them === null ? null : resultOf(us, them, g.extra, feed.league !== "nfl"),
         extra: us === null ? undefined : g.extra,
         playoff: g.playoff || undefined,
+        note: g.round,
       };
     })
     .map((g) => ({ ...settle(g), season: g.season }))
@@ -106,6 +107,10 @@ export async function readOpen(feed: Feed, client: OpenClient, now: Date): Promi
   const order = ORDER[feed.league]!;
   const pct = (t: Tally) => rank(t).toFixed(3).replace(/^0/, "");
 
+  const awaiting = mine
+    .filter((g) => g.result === null && g.date < today && g.date >= daysBefore(today, LATE_DAYS))
+    .map(strip);
+
   const data: TeamData = {
     id: feed.id,
     season,
@@ -118,9 +123,11 @@ export async function readOpen(feed: Feed, client: OpenClient, now: Date): Promi
     streak: streakOf(current),
     recent: current.slice(-RECENT),
     next: nextOrOpen(mine.filter((g) => g.result === null && g.date >= today).map(strip)[0] ?? null),
-    awaiting: mine
-      .filter((g) => g.result === null && g.date < today && g.date >= daysBefore(today, LATE_DAYS))
-      .map(strip),
+    done:
+      !awaiting.length && !mine.some((g) => g.season === season && g.result === null && g.date >= today)
+        ? true
+        : undefined,
+    awaiting,
     table: {
       caption: `${feed.group.replace(/^the /, "")} standings, ${season}`,
       valueLabel: feed.value.label,

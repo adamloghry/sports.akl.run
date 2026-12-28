@@ -1,0 +1,110 @@
+{
+  "checked": "2026-12-28",
+  "seasons": [
+    {
+      "feed": "seahawks",
+      "season": "2026",
+      "top": 1,
+      "places": "the division winner",
+      "wild": "Three wild cards come from the rest of the NFC",
+      "sources": [
+        {
+          "publisher": "CBS Sports on Paramount+",
+          "title": "NFL playoff schedule",
+          "url": "https://www.paramountplus.com/shows/nfl-on-cbs/news/1011004/nfl-playoff-schedule"
+        }
+      ]
+    },
+    {
+      "feed": "storm",
+      "season": "2026",
+      "top": 8,
+      "places": "the top 8",
+      "sources": [
+        {
+          "publisher": "WNBA",
+          "title": "2026 WNBA Postseason: FAQ and Things to Know",
+          "url": "https://www.wnba.com/news/2026-wnba-postseason-faq"
+        }
+      ]
+    },
+    {
+      "feed": "kraken",
+      "season": "2026–27",
+      "top": 3,
+      "places": "the top 3",
+      "wild": "Two wild cards come from the rest of the West",
+      "sources": [
+        {
+          "publisher": "NHL.com",
+          "title": "Playoff Format",
+          "url": "https://nhl.com/info/standings-info/playoff-format"
+        }
+      ]
+    },
+    {
+      "feed": "mariners",
+      "season": "2026",
+      "top": 1,
+      "places": "the division winner",
+      "wild": "Three wild cards come from the rest of the American League",
+      "ending": "Missed the playoffs",
+      "sources": [
+        {
+          "publisher": "MLB.com",
+          "title": "MLB’s postseason format, explained",
+          "url": "https://www.mlb.com/milb/news/mlb-playoff-format-faq"
+        },
+        {
+          "publisher": "MLB.com",
+          "title": "Mariners officially eliminated from postseason contention",
+          "url": "https://www.mlb.com/news/mariners-eliminated-from-2026-playoff-contention"
+        }
+      ]
+    },
+    {
+      "feed": "sounders",
+      "season": "2026",
+      "top": 9,
+      "places": "the top 9",
+      "sources": [
+        {
+          "publisher": "MLSsoccer.com",
+          "title": "2026 MLS Cup Playoffs: format, how it works",
+          "url": "https://www.mlssoccer.com/news/audi-2026-mls-cup-playoffs-format-how-it-works"
+        }
+      ]
+    },
+    {
+      "feed": "torrent",
+      "season": "2026–27",
+      "top": 4,
+      "places": "the top 4",
+      "sources": [
+        {
+          "publisher": "The IX",
+          "title": "PWHL 2026-27 schedule, conference alignments, playoff format",
+          "url": "https://www.theixsports.com/the-ice-garden/pwhl-2026-27-schedule-conference-alignments-playoff-format/"
+        },
+        {
+          "publisher": "CP24",
+          "title": "PWHL establishes Eastern and Western conferences, expands to eight-team playoffs",
+          "url": "https://www.cp24.com/news/sports/2026/10/02/pwhl-establishes-eastern-and-western-conferences-expands-to-eight-team-playoffs/"
+        }
+      ]
+    },
+    {
+      "feed": "reign",
+      "season": "2026",
+      "top": 8,
+      "places": "the top 8",
+      "sources": [
+        {
+          "publisher": "U.S. Soccer",
+          "title": "Everything You Need to Know About the 2026 NWSL Playoffs",
+          "url": "https://ussoccer.com/stories/2026/11/everything-you-need-to-know-about-the-nwsl-playoffs"
+        }
+      ]
+    }
+  ]
+}

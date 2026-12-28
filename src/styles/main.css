@@ -159,15 +159,15 @@ abbr[title] {
 }
 .mast {
   container-type: inline-size;
-  padding: 32px 20px 28px;
+  padding: 28px 20px;
   display: grid;
-  align-content: center;
-  gap: 8px 32px;
+  align-content: start;
+  gap: 20px 32px;
 }
 .mast h1 {
   padding-bottom: 0.12em;
   font:
-    800 min(6rem, 23cqi) / 0.86 "Saira Extra Condensed",
+    800 min(6rem, 22cqi) / 0.86 "Saira Extra Condensed",
     "Arial Narrow",
     sans-serif;
 }
@@ -177,39 +177,71 @@ abbr[title] {
 .asof {
   color: var(--soft);
 }
-/* The next few games across every team. */
-.soon-title {
-  font-size: 1rem;
-  margin-bottom: 4px;
-}
-.soon {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-}
-.soon li {
-  display: grid;
-  grid-template-columns: 6.4em minmax(0, 1fr);
-  gap: 10px;
-}
-.soon time {
-  color: var(--soft);
-}
 .broken {
   display: block;
   margin-top: 6px;
   color: var(--ink);
 }
+/* The latest results and the next few games across every team. */
+.mast h2 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.mast h2 small {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--soft);
+  margin-left: 4px;
+}
+.mast ol {
+  list-style: none;
+  padding: 0;
+}
+.mast ol li {
+  display: grid;
+  grid-template-columns: 4.4em minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mast ol li[hidden] {
+  display: none;
+}
+.mast ol a {
+  color: inherit;
+  font-weight: 600;
+}
+.mast ol time {
+  color: var(--soft);
+}
+.soon ol li {
+  grid-template-columns: 5.8em minmax(0, 1fr) auto;
+}
+.soon .today {
+  font-weight: 600;
+}
+.soon .today time {
+  justify-self: start;
+  align-self: center;
+  padding: 0 0.45em;
+  background: var(--ink);
+  color: var(--bg);
+}
+.due {
+  grid-column: 2;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+/* Each link is a swatch of its part: the page in miniature. */
 .mast ul {
   list-style: none;
   padding: 0;
-  margin-top: 12px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-/* Each link is a swatch of its part: the page in miniature. */
-.mast li a {
+.mast ul a {
+  position: relative;
   display: block;
   height: 100%;
   min-height: 64px;
@@ -219,39 +251,117 @@ abbr[title] {
   text-decoration: none;
   line-height: 1.25;
 }
-.mast li a:hover b {
+.mast ul a:hover b {
   text-decoration: underline;
 }
-.mast li a:focus-visible {
+.mast ul a:focus-visible {
   outline-color: var(--ink);
   outline-offset: -5px;
 }
-.mast li b,
-.mast li span {
+.mast ul b,
+.mast ul span {
   display: block;
 }
-.mast li .sr {
+.mast ul .sr {
   display: inline;
 }
+.mast ul .emblem {
+  display: none;
+}
 @media (min-width: 360px) {
-  .mast li a {
+  .mast ul a {
     padding-inline: 10px;
   }
 }
+
+/* On a phone: nine teams in a bar along the bottom, in reach of a thumb. */
+.jump {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--bg);
+  overflow-x: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 2px solid var(--bg);
+}
+.jump ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.jump li {
+  flex: 1 0 auto;
+  min-width: 28px;
+}
+.jump a {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  padding: 0 clamp(2px, 0.9vw, 10px);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font:
+    800 clamp(0.875rem, 4vw, 1.25rem) / 1 "Saira Extra Condensed",
+    "Arial Narrow",
+    sans-serif;
+}
+.jump a:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -4px;
+}
+@media (max-width: 719px) {
+  /* A link that gets the keyboard's focus, or a part jumped to, stays clear of the bar. */
+  html {
+    scroll-padding-bottom: 60px;
+  }
+}
+@media print {
+  .jump {
+    display: none;
+  }
+}
+
 @media (min-width: 720px) {
+  .jump {
+    display: none;
+  }
   .parts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
   }
+  /* The title is as tall as a part here. The nine links take the room that is left, each with its
+     team's emblem. */
   .mast {
-    padding: 40px 32px;
+    padding: 32px 28px;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
   }
   .mast h1 {
-    padding-bottom: 0.12em;
     font-size: 45cqi;
   }
-  .mast li a {
+  .mast ul {
+    height: 100%;
+    grid-auto-rows: 1fr;
+  }
+  .mast ul a {
+    display: flex;
+    flex-direction: column;
     min-height: 104px;
+    overflow: hidden;
+  }
+  .mast ul .emblem.emblem.emblem {
+    display: block;
+    position: static;
+    z-index: 0;
+    align-self: stretch;
+    width: auto;
+    height: auto;
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 150px;
+    margin: auto 0 6px;
   }
 }
 @media (min-width: 1120px) {
@@ -261,16 +371,22 @@ abbr[title] {
   }
   .mast {
     grid-column: 1 / -1;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: end;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: start;
+    gap: 16px clamp(28px, 4vw, 72px);
     padding: 28px 28px 0;
   }
   .mast h1 {
-    padding-bottom: 0.12em;
-    font-size: 5.5rem;
+    font-size: 6.5rem;
+    /* Two short words, one above the other: the lists beside them are five lines tall. */
+    width: min-content;
   }
   .asof {
     max-width: 30ch;
+  }
+  .soon ol li {
+    grid-template-columns: 8.6em minmax(0, 1fr) auto;
   }
   .mast nav {
     grid-column: 1 / -1;
@@ -278,10 +394,13 @@ abbr[title] {
   }
   .mast ul {
     grid-template-columns: repeat(9, minmax(0, 1fr));
-    margin-top: 8px;
   }
-  .mast li a {
+  .mast ul a {
+    display: block;
     min-height: 68px;
     padding-inline: 14px;
+  }
+  .mast ul .emblem.emblem.emblem {
+    display: none;
   }
 }

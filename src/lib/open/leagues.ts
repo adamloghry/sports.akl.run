@@ -21,6 +21,8 @@ export interface LeagueGame {
   /** "OT" or "SO". */
   extra?: string;
   playoff: boolean;
+  /** The playoff round, when the file names it. */
+  round?: string;
 }
 
 export interface OpenLeague {
@@ -80,6 +82,13 @@ const NFL_NAMES: Record<string, string> = {
   WAS: "Washington Commanders",
 };
 
+const NFL_ROUNDS: Record<string, string> = {
+  WC: "Wild card",
+  DIV: "Divisional round",
+  CON: "NFC Championship Game",
+  SB: "Super Bowl",
+};
+
 /** nflverse: every NFL game since 1999 in one file, rebuilt within minutes on game days. */
 export const nfl: OpenLeague = {
   us: "SEA",
@@ -116,6 +125,7 @@ export const nfl: OpenLeague = {
         awayScore: number(r.away_score),
         extra: r.overtime === "1" ? "OT" : undefined,
         playoff: r.game_type !== "REG",
+        round: NFL_ROUNDS[r.game_type],
       };
     });
     return {

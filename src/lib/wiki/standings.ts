@@ -6,6 +6,10 @@ export interface StandingRow {
   team: string;
   /** Cells by column name (see NAMES); college tables have a second set, prefixed "all". */
   cells: Record<string, string>;
+  /** What the source's own mark says: in the playoffs, or out of them. */
+  mark?: "in" | "out";
+  /** The "Qualification" column: what this place leads to. Present only in tables that have one. */
+  leadsTo?: string;
 }
 
 const NAMES: Record<string, string> = {
@@ -43,9 +47,13 @@ function textOf(html: string): string {
 /** The first table in `html` that has a W and an L column. */
 export function parseStandings(html: string): StandingRow[] {
   for (const table of html.match(/<table\b[\s\S]*?<\/table>/gi) ?? []) {
-    const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((r) =>
-      [...r[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((c) => textOf(c[1])),
+    const raw = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((r) =>
+      [...r[1].matchAll(/<t[hd]\b([^>]*)>([\s\S]*?)<\/t[hd]>/gi)].map((c) => ({
+        text: textOf(c[2]),
+        span: Number(/rowspan="?(\d+)/i.exec(c[1])?.[1] ?? 1),
+      })),
     );
+    const rows = raw.map((r) => r.map((c) => c.text));
     const at = rows.findIndex((r) => r.includes("W") && r.includes("L"));
     if (at === -1) continue;
     const seen = new Set<string>();
@@ -58,20 +66,43 @@ export function parseStandings(html: string): StandingRow[] {
       return name;
     });
     const teamAt = columns[0] === "pos" ? 1 : 0;
+    // The last column says what each place leads to. One cell can span several rows.
+    const leads = rows[at].findIndex((h) => /^Qualification/i.test(h));
+    let held = { text: "", rows: 0 };
     const out: StandingRow[] = [];
-    for (const row of rows.slice(at + 1)) {
+    for (const [i, row] of rows.entries()) {
+      if (i <= at) continue;
+      const cell = leads < 0 ? undefined : raw[i][leads];
+      if (cell) held = { text: cell.text, rows: cell.span };
+      const leadsTo = held.rows-- > 0 ? held.text : "";
       const cells: Record<string, string> = {};
-      columns.forEach((c, i) => {
-        if (c && row[i] !== undefined) cells[c] = row[i];
+      columns.forEach((c, k) => {
+        if (c && row[k] !== undefined) cells[c] = row[k];
       });
       const team = teamName(row[teamAt] ?? "");
       // Separator rows are empty, and footers span the table.
       if (!team || !/^\d+$/.test(cells.w ?? "") || !/^\d+$/.test(cells.l ?? "")) continue;
-      out.push({ pos: Number(cells.pos) || out.length + 1, team, cells });
+      out.push({
+        pos: Number(cells.pos) || out.length + 1,
+        team,
+        cells,
+        mark: markOf(row[teamAt] ?? ""),
+        ...(leads < 0 ? {} : { leadsTo }),
+      });
     }
     if (out.length) return out;
   }
   return [];
+}
+
+/** The letters that Wikipedia's tables put beside a team: "x – " and its kind before the name,
+    "(Q)" after it. Letters with other meanings (c for a cup, † in one league) say nothing here. */
+function markOf(s: string): StandingRow["mark"] {
+  const before = /^([a-z*]{1,3})\s*[–—-]\s/.exec(s)?.[1] ?? "";
+  const after = /\(([A-Z](?:, ?[A-Z])*)\)$/.exec(s)?.[1] ?? "";
+  if (/e/.test(before) || /E/.test(after)) return "out";
+  if (/[xyz]/.test(before) || /[QXYZ]/.test(after)) return "in";
+  return undefined;
 }
 
 /** "x – Seattle Storm", "No. 9 Indiana y$^" and "Arizona Cardinals †" without the marks. */
@@ -79,6 +110,7 @@ function teamName(s: string): string {
   return s
     .replace(/^[a-z*]{1,3}\s*[–—-]\s*/, "")
     .replace(/^No\. \d+\s+/, "")
+    .replace(/\s*\([A-Z](, ?[A-Z])*\)$/, "")
     .replace(/\s+[a-z]?[$^†‡*]+$/, "")
     .replace(/\s+[xyz]$/, "")
     .trim();

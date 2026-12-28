@@ -158,6 +158,39 @@ describe("the script that picks a fact", () => {
     for (let i = 0; i < 6000; i++) seen[Number(run([0, Math.random()]).picks[1][1]) - 1]++;
     for (const n of seen) expect(n).toBeGreaterThan(250);
   });
+  it("moves to the next fact when the button is pressed, reads it out, and comes round again", () => {
+    let css = "";
+    let press = (_: object) => {};
+    const told = { textContent: "" };
+    const facts = ["one", "two", "three"].map((t) => ({ firstElementChild: { textContent: t } }));
+    const document = {
+      currentScript: { dataset: { facts: "storm:3 kraken:15" } },
+      adoptedStyleSheets: [],
+      addEventListener: (_: string, f: typeof press) => (press = f),
+      getElementById: (id: string) => (id === "told" ? told : { children: facts }),
+    };
+    const CSSStyleSheet = class {
+      replaceSync(text: string) {
+        css = text;
+      }
+    };
+    vm.runInNewContext(code, {
+      document,
+      CSSStyleSheet,
+      Map,
+      Number,
+      Math: { floor: Math.floor, random: () => 0.4 },
+    });
+    const shown = () => [...css.matchAll(/:nth-child\((\d+)\)/g)].map((m) => Number(m[1]));
+    const button = { target: { closest: () => ({ dataset: { part: "storm" } }) } };
+    expect(shown()).toEqual([2, 7]);
+    press(button);
+    expect([shown(), told.textContent]).toEqual([[3, 7], "three"]);
+    press(button);
+    expect([shown(), told.textContent]).toEqual([[1, 7], "one"]);
+    press({ target: { closest: () => null } });
+    expect(shown()).toEqual([1, 7]);
+  });
   it("leaves the first fact alone in a browser that cannot do it", () => {
     expect(run([0, 0], { CSSStyleSheet: undefined }).document.adoptedStyleSheets).toEqual([]);
   });

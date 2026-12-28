@@ -4,7 +4,7 @@ One page with the current record, recent form, next game and standings of Seattl
 own: Seahawks, Storm, Kraken, Mariners, UW Huskies, Sounders, Torrent and Reign, plus a place kept for the SuperSonics.
 The team that played last comes first.
 
-It is a static [Astro](https://astro.build) site. Its one browser script picks a fun fact for each team. GitHub Actions reads the scores,
+It is a static [Astro](https://astro.build) site with two small browser scripts, and it is complete without them. GitHub Actions reads the scores,
 commits them to `trunk`, and Cloudflare deploys the commit. Think of it as a scoreboard with a paper trail: every number
 on the page is in a file in `data/`, and every file names its source: a Wikipedia page's exact revision, or an open data
 file and when it was last updated.
@@ -73,6 +73,19 @@ They are kept apart, so that one cannot break another.
 
 The rules for the last two are in `src/lib/news.ts`. The build stops when one is broken.
 
+### Playoffs
+
+Who is in, who is out and how a season ended is never worked out from the numbers. It is said only when one of these says it:
+
+- **In and Out:** the marks in the standings on Wikipedia, or their "Qualification" column once every team has finished. The
+  open files have no such marks, so those teams take Wikipedia's.
+- **How a season ended:** the round named on the last playoff game, or an Out in the standings. For a league whose
+  table does not say (baseball), `ending` in `data/playoffs.json`.
+- **The playoff line:** each league's rule for one season, in `data/playoffs.json`, kept by hand with its source.
+
+A season is over when its source lists no more games and the next one is a month or more away, the team is marked Out, or
+three weeks have passed. The rules are in `src/lib/playoffs.ts`.
+
 ### News
 
 At most three items for a team. Each one looks like this:
@@ -95,19 +108,34 @@ At most three items for a team. Each one looks like this:
 - `date`: the day it happened or will happen.
 - `expires`: the last day it shows, at most 90 days after `checked`. A distant event needs a new look at its sources by then.
 - `approved`: without it the build stops, so a draft cannot be published by mistake.
-- `art`, optional: a change to the team's emblem while the item lasts. `ART` in `src/lib/news.ts` lists the kinds.
+- `art`, optional: a change to the team's emblem while the item lasts. `ART` in `src/lib/news.ts` lists the kinds. The page
+  says under the item what the emblem shows because of it ("On the emblem: 100").
 - `game`, optional: the team's next game, for when the score source does not list one yet. The score source wins.
 
 To see drafts in place, keep the whole proposed list in a file outside the repository and run `DRAFTS=/path/to/drafts.json npm run build`.
 That file
 then stands in for `data/events.json`, and each item without `approved` is labeled **Draft** on the page.
 
+An item whose `date` is in the last seven days, counted from the last refresh, gets a **New** mark. Nothing is stored in the
+visitor's browser.
+
 ### Fun facts
 
 10 to 20 for each team. All of them are in the page, stacked in one place, with one visible. `public/facts.js` picks which
-one before anything is drawn, so nothing moves. With scripts off, the first fact shows. `/credits/` lists them all.
+one before anything is drawn, so nothing moves. **Another fact** moves to the next one and reads it aloud to a
+screen reader. With scripts off, the first fact shows and there is no button. `/credits/` lists them all.
 
 A fact with a `recheck` day is hidden from that day on. Read its source again, then move the day or remove the fact.
+
+## What the visitor's clock adds
+
+The page is built with full dates and Seattle times, so it reads right at any hour, in any time zone and with scripts off.
+`public/now.js` adds how old the numbers are ("2 hours ago"), "Today", "Tonight" and "Tomorrow", by Seattle's calendar. When a
+start time has passed, it says "Score to come": a clock cannot tell that a game began late or has ended. A game leaves "Next
+up" when its day is over, or when a refresh brings its score. If the visitor's clock is behind the last update, the script
+does nothing.
+
+The exact time of the last update is always in the page: `<time id="updated" datetime="…">`, in UTC.
 
 ## Work on it with jj
 
@@ -151,7 +179,10 @@ Without Nix: `npm ci && npm run dev`, with the Node version in `.node-version`.
   `src/components/Emblem.astro`, its chart in `src/components/Chart.astro`, its wide drawing in `src/components/Scene.astro`. Any two parts can be
   neighbours, so each has a frame (`--edge`) that stands out from its own background.
 - **Update the SuperSonics:** `data/sonics.json` is kept by hand. The refresh never touches it. Each line names its source.
-- **A new season:** nothing to do. The script tries next season's page first and moves over once it has a finished game.
+- **A new season:** the numbers move over by themselves, once next season's page has a finished game. The playoff line does
+  not: read the league's rule for the new season and add it to `data/playoffs.json`. Until then the table has no line.
+- **Redraw the share picture and the bookmark icon** after an emblem, a team or the domain changes: `scripts/share-picture.mjs`
+  says how. They show no scores and no news, so they do not go out of date.
 
 Emblems are original drawings of sport gear and Northwest motifs. Do not add team logos, wordmarks or mascots: they are
 trademarks.
@@ -163,10 +194,10 @@ trademarks.
 | Check | What it proves |
 | --- | --- |
 | `build`, `astro-check` | The site builds from the lock files, and its types hold |
-| `unit` | The readers, against saved pages and files: odd rows, late scores, a blanked page, vandalism, two sources that disagree, no network. The rules for news and facts, and the random pick |
+| `unit` | The readers, against saved pages and files: odd rows, late scores, a blanked page, vandalism, two sources that disagree, no network. The rules for news, facts and playoffs. Both browser scripts, on clocks before, during and after a game |
 | `contrast` | Every text colour on every background it sits on meets WCAG 2.2 AA (4.5:1); frames 3:1 |
 | `site-links` | Links, one `h1` a page, titles, no "undefined" or "NaN" |
-| `bombadil` | A browser clicking at random at three window sizes: nine equal parts, one fun fact in each, nothing cut off, no sideways scroll, no errors, no dead link, every page reached |
+| `bombadil` | A browser clicking at random at three window sizes: nine equal parts, one fun fact in each, no past game in "Next up", every team in reach on a phone, nothing cut off, no sideways scroll, no errors, no dead link, every page reached |
 | `csp-output` | No inline script or style, which the site's security policy would block |
 | `noindex` | The search engine signals agree with `listed` in `site.json` |
 | `names`, `treefmt` | The site's name agrees everywhere; formatting |

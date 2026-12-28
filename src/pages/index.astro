@@ -1,45 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Huskies from "../components/Huskies.astro";
+import Jump from "../components/Jump.astro";
 import Part from "../components/Part.astro";
 import Sonics from "../components/Sonics.astro";
-import { drafts, factsOf, nextOf, sonics, status, team } from "../lib/data";
-import { clock, day, moment, versus } from "../lib/show";
+import Top from "../components/Top.astro";
+import { factsOf } from "../lib/data";
 import { SITE } from "../lib/site";
-import { byLastGame, feedsOf, ORDERED } from "../lib/order";
-import { FEEDS, PARTS } from "../lib/teams";
-
-const glance = ORDERED.map((p) => {
-  if (p.id === "sonics") return { ...p, name: "Sonics", line: sonics.headline, spoken: sonics.summary };
-  // Three Husky teams, one line: the one that played last.
-  const [id] = byLastGame(
-    feedsOf(p.id).map((id) => ({ id })),
-    (f) => team(f.id).recent.at(-1)!.date,
-  ).map((f) => f.id);
-  const t = team(id);
-  const sport = { "uw-football": "football", "uw-women": "women", "uw-men": "men" }[id];
-  return {
-    ...p,
-    line: sport ? `${t.standing.record} ${sport}` : t.standing.record,
-    spoken: `${sport ? `${sport}, ` : ""}${t.standing.recordText}`,
-  };
-});
-
-// The page is as old as its oldest numbers.
-const broken = FEEDS.filter((f) => !status.feeds[f.id]?.ok);
-
-// The next games across every team, soonest first.
-const names: Record<string, string> = {
-  "uw-football": "Husky football",
-  "uw-men": "Husky men",
-  "uw-women": "Husky women",
-};
-const soon = FEEDS.flatMap((f) => {
-  const next = nextOf(team(f.id));
-  return next ? [{ ...next, name: names[f.id] ?? PARTS.find((p) => p.id === f.id)!.name }] : [];
-})
-  .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
-  .slice(0, 5);
+import { ORDERED } from "../lib/order";
+import { PARTS } from "../lib/teams";
 
 // How many facts each part holds, for the script that picks one.
 const sets = PARTS.map((p) => `${p.id}:${factsOf(p.id).length}`).join(" ");
@@ -48,52 +17,8 @@ const sets = PARTS.map((p) => `${p.id}:${factsOf(p.id).length}`).join(" ");
 <Base title={SITE.title} section="home">
   <script is:inline slot="head" src="/facts.js" data-facts={sets} />
   <div class="parts">
-    <div class="mast">
-      <h1>{SITE.title}</h1>
-      <p class="asof">
-        Whoever played last comes first. Read <time datetime={status.checked}>{moment(status.checked)}</time> Pacific.
-        {
-          broken.length ? (
-            <strong class="broken">
-              {broken.length} of {FEEDS.length} teams could not be refreshed and show older numbers.
-            </strong>
-          ) : null
-        }
-        {drafts.length ? <strong class="broken">News marked Draft is not approved yet.</strong> : null}
-      </p>
-      {
-        soon.length ? (
-          <div>
-            <h2 class="soon-title">Next up</h2>
-            <ol class="soon">
-              {soon.map((g) => (
-                <li>
-                  <time datetime={g.date}>{g.dateNote ?? day(g.date, true)}</time>
-                  <span>
-                    {g.name} {versus(g)}
-                    {g.time ? `, ${clock(g.time)}` : null}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ) : null
-      }
-      <nav aria-label="Teams">
-        <ul>
-          {
-            glance.map((g) => (
-              <li>
-                <a class={g.id} href={`#${g.id}`}>
-                  <b>{g.name}</b> <span aria-hidden="true">{g.line}</span>
-                  <span class="sr">{g.spoken}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </div>
+    <Top />
+    <script is:inline src="/now.js" />
     {
       ORDERED.map((p) =>
         p.id === "huskies" ? (
@@ -106,4 +31,7 @@ const sets = PARTS.map((p) => `${p.id}:${factsOf(p.id).length}`).join(" ");
       )
     }
   </div>
+  <Jump />
+  {/* facts.js reads a newly picked fact aloud here. */}
+  <p class="sr" role="status" id="told"></p>
 </Base>

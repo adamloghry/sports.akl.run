@@ -114,6 +114,7 @@
     "them": null,
     "result": null
   },
+  "done": true,
   "awaiting": [],
   "table": {
     "caption": "West standings, 2026",
@@ -124,35 +125,40 @@
         "team": "Los Angeles FC",
         "record": "12–11–11",
         "value": "47",
-        "us": false
+        "us": false,
+        "fate": "in"
       },
       {
         "pos": "7",
         "team": "Portland Timbers",
         "record": "13–14–7",
         "value": "46",
-        "us": false
+        "us": false,
+        "fate": "in"
       },
       {
         "pos": "8",
         "team": "Seattle Sounders FC",
         "record": "12–12–10",
         "value": "46",
-        "us": true
+        "us": true,
+        "fate": "in"
       },
       {
         "pos": "9",
         "team": "Real Salt Lake",
         "record": "13–15–6",
         "value": "45",
-        "us": false
+        "us": false,
+        "fate": "in"
       },
       {
         "pos": "10",
         "team": "Minnesota United FC",
         "record": "11–12–11",
         "value": "44",
-        "us": false
+        "us": false,
+        "fate": "out"
       }
     ]
   },

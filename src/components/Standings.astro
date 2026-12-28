@@ -1,32 +1,53 @@
 ---
+import { endOf, ruleOf } from "../lib/data";
+import { withLine } from "../lib/playoffs";
 import type { TeamData } from "../lib/types";
 
 interface Props {
-  table: NonNullable<TeamData["table"]>;
+  team: TeamData;
 }
-const { table } = Astro.props;
+const { team } = Astro.props;
+const table = team.table!;
+const rule = ruleOf(team);
+const missed = endOf(team) === "Missed the playoffs";
+const rows = withLine(table.rows, rule).map((r) => ({ ...r, fate: r.fate ?? (r.us && missed ? "out" : undefined) }));
+const marked = rows.some((r) => r.fate);
+const line = rows.some((r) => "line" in r);
 ---
 
-<table>
-  <caption>{table.caption}</caption>
-  <thead>
-    <tr>
-      <th scope="col"><abbr title="Position">Pos</abbr></th>
-      <th scope="col">Team</th>
-      <th scope="col">Record</th>
-      <th scope="col">{table.valueLabel}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {
-      table.rows.map((r) => (
-        <tr class={r.us ? "us" : undefined}>
-          <td>{r.pos}</td>
-          <th scope="row">{r.team}</th>
-          <td>{r.record}</td>
-          <td>{r.value}</td>
-        </tr>
-      ))
-    }
-  </tbody>
-</table>
+<div class="table">
+  <table>
+    <caption>{table.caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col"><abbr title="Position">Pos</abbr></th>
+        <th scope="col">Team</th>
+        <th scope="col">Record</th>
+        <th scope="col">{table.valueLabel}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr class:list={[r.us && "us", "line" in r && "line"]}>
+            <td>{r.pos}</td>
+            <th scope="row">
+              {r.team}
+              {r.fate ? <small class="fate">{r.fate === "in" ? "In" : "Out"}</small> : null}
+            </th>
+            <td>{r.record}</td>
+            <td>{r.value}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {
+    rule || marked ? (
+      <p class="cut">
+        {rule ? `${line ? "Playoff line" : "Playoff places"}: ${rule.places}. ${rule.wild ? `${rule.wild}. ` : ""}` : null}
+        {marked ? `In and Out mark who ${endOf(team) === null ? "makes" : "made"} the playoffs.` : null}
+      </p>
+    ) : null
+  }
+</div>

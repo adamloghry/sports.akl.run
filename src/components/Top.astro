@@ -1,0 +1,131 @@
+---
+// The top of the page: how old the numbers are, the latest results of every team, the next games,
+// and nine links that are the page in miniature. public/now.js adds what depends on the visitor's
+// clock: "2 hours ago", "Tonight", "Score to come". Without it every line still reads right.
+import { drafts, endOf, nextOf, sonics, status, team, today } from "../lib/data";
+import { clock, coming, day, LETTER, finalText, moment, startOf, versus, WORD } from "../lib/show";
+import { SITE } from "../lib/site";
+import { byLastGame, feedsOf, ORDERED } from "../lib/order";
+import { FEEDS, PARTS } from "../lib/teams";
+import Emblem from "./Emblem.astro";
+
+const SHOWN = 5;
+
+const glance = ORDERED.map((p) => {
+  if (p.id === "sonics") return { ...p, name: "Sonics", line: sonics.headline, spoken: sonics.summary };
+  // Three Husky teams, one line: the one that played last.
+  const [id] = byLastGame(
+    feedsOf(p.id).map((id) => ({ id })),
+    (f) => team(f.id).recent.at(-1)!.date,
+  ).map((f) => f.id);
+  const t = team(id);
+  const sport = { "uw-football": "football", "uw-women": "women", "uw-men": "men" }[id];
+  const final = endOf(t) === null ? "" : "final";
+  return {
+    ...p,
+    line: [`${t.standing.record}${sport ? ` ${sport}` : ""}`, final].filter(Boolean).join(", "),
+    spoken: [sport, t.standing.recordText, final && "season over"].filter(Boolean).join(", "),
+  };
+});
+
+// The page is as old as its oldest numbers.
+const broken = FEEDS.filter((f) => !status.feeds[f.id]?.ok);
+
+const names: Record<string, string> = {
+  "uw-football": "Husky football",
+  "uw-men": "Husky men",
+  "uw-women": "Husky women",
+};
+const nameOf = (id: string) => names[id] ?? PARTS.find((p) => p.id === id)!.name;
+const partOf = (id: string) => (id.startsWith("uw-") ? "huskies" : id);
+
+const latest = FEEDS.flatMap((f) =>
+  team(f.id).recent.map((g) => ({ ...g, name: nameOf(f.id), part: partOf(f.id) })),
+)
+  .sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0))
+  .slice(0, SHOWN);
+
+// The next games across every team, soonest first. Two more wait out of sight, for when now.js
+// takes away a game whose day has passed.
+const key = (g: { date: string; time?: string }) => startOf(g) ?? `${g.date}T99`;
+const soon = FEEDS.flatMap((f) => {
+  const next = nextOf(team(f.id));
+  return next ? [{ ...next, name: nameOf(f.id), part: partOf(f.id) }] : [];
+})
+  .sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0))
+  .slice(0, SHOWN + 2);
+---
+
+<div class="mast">
+  <div class="title">
+    <h1>{SITE.title}</h1>
+    <p class="asof">
+      Updated <time id="updated" datetime={status.checked}>{moment(status.checked)}</time> Pacific. Whoever played last comes
+      first.
+      {
+        broken.length ? (
+          <strong class="broken">
+            {broken.length} of {FEEDS.length} teams could not be refreshed and show older numbers.
+          </strong>
+        ) : null
+      }
+      {drafts.length ? <strong class="broken">News marked Draft is not approved yet.</strong> : null}
+    </p>
+  </div>
+  <div class="latest">
+    <h2>Latest results</h2>
+    <ol>
+      {
+        latest.map((g) => (
+          <li>
+            <time datetime={g.date}>{day(g.date)}</time>
+            <span>
+              <a href={`#${g.part}`}>{g.name}</a> {versus(g)}
+            </span>
+            <span class="final">
+              <abbr class:list={["mark", g.result]} title={WORD[g.result!]}>
+                {LETTER[g.result!]}
+              </abbr>{" "}
+              {finalText(g)}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  {
+    soon.length ? (
+      <div class="soon">
+        <h2>
+          Next up <small>Pacific time</small>
+        </h2>
+        <ol>
+          {soon.map((g, i) => (
+            <li hidden={i >= SHOWN} data-day={g.dateNote ? undefined : g.date} data-start={startOf(g)}>
+              <time datetime={startOf(g) ?? g.date}>{coming(g, today)}</time>
+              <span>
+                <a href={`#${g.part}`}>{g.name}</a> {versus(g)}
+                {g.time ? <>, {clock(g.time)}</> : null}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : null
+  }
+  <nav aria-label="Teams">
+    <ul>
+      {
+        glance.map((g) => (
+          <li>
+            <a class={g.id} href={`#${g.id}`}>
+              <b>{g.name}</b> <span aria-hidden="true">{g.line}</span>
+              <span class="sr">{g.spoken}</span>
+              <Emblem id={g.id} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>

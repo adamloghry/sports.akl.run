@@ -21,7 +21,7 @@ const edited = pages.map((p) => p.edited ?? "").sort()[0];
     stale.length ? (
       <p class="stale">
         The last refresh failed here{stale.length < teams.length ? " for one or more sports" : ""}. These numbers are from{" "}
-        {moment(oldest ?? "")}.
+        {moment(oldest ?? "")} Pacific.
       </p>
     ) : null
   }
@@ -37,6 +37,6 @@ const edited = pages.map((p) => p.edited ?? "").sort()[0];
         </>
       ))
     }.{" "}
-    {pages.length > 1 ? "Oldest page edited" : wiki ? "Page edited" : "File updated"} {moment(edited)}.
+    {pages.length > 1 ? "Oldest page edited" : wiki ? "Page edited" : "File updated"} {moment(edited)} Pacific.
   </p>
 </footer>

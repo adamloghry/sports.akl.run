@@ -121,7 +121,8 @@
         "team": "San Francisco 49ers",
         "record": "13–2",
         "value": ".867",
-        "us": false
+        "us": false,
+        "fate": "in"
       },
       {
         "pos": "2",

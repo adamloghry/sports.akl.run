@@ -33,6 +33,8 @@ export interface TableRow {
   /** Points, games behind or winning percentage, by league. */
   value: string;
   us: boolean;
+  /** In or out of the playoffs, when the league's standings on the source say so. */
+  fate?: "in" | "out";
 }
 
 /** Where a number came from: one revision of one Wikipedia page, or one open data file. */
@@ -73,6 +75,8 @@ export interface TeamData {
   /** The last ten finished games, oldest first. */
   recent: Game[];
   next: Game | null;
+  /** The source lists no more games of this season. */
+  done?: true;
   /** Games whose day has passed with no score on the source yet. */
   awaiting: Game[];
   table: { caption: string; valueLabel: string; rows: TableRow[] } | null;

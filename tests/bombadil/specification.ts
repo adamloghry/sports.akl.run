@@ -119,6 +119,47 @@ export const nineEqualParts = always(() => {
     Math.max(...all.map((p) => p[k])) - Math.min(...all.map((p) => p[k])) <= 2;
   return all.length === 9 && same("width") && same("height");
 });
+/** What the visitor's clock adds: five games at most, none whose day has passed, one age for the numbers. */
+const top = extract(({ document, window }) => {
+  if (window.location.pathname !== "/" || document.readyState !== "complete") return null;
+  const day = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(Date.now());
+  const games = [...document.querySelectorAll<HTMLElement>(".soon li")].filter((li) => !li.hidden);
+  return {
+    games: games.length,
+    past: games.filter((li) => li.dataset.day && li.dataset.day < day).length,
+    updated: document.getElementById("updated")?.getAttribute("datetime") ?? "",
+    latest: document.querySelectorAll(".latest li").length,
+  };
+});
+export const topIsCurrent = always(() => {
+  const t = top.current;
+  return (
+    !t || (t.games <= 5 && t.past === 0 && t.latest === 5 && /^\d{4}-\d\d-\d\dT[\d:]+Z$/.test(t.updated))
+  );
+});
+/** On a phone the bar with every team is on the screen. On anything wider it is not drawn. */
+const jump = extract(({ document, window }) => {
+  const bar = document.querySelector(".jump");
+  if (!bar || document.readyState !== "complete") return null;
+  const r = bar.getBoundingClientRect();
+  return {
+    phone: window.innerWidth < 720,
+    drawn: r.height > 0,
+    links: bar.querySelectorAll("a").length,
+    inView: r.top < window.innerHeight && r.bottom > 0,
+    atEnd: window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 200,
+  };
+});
+export const everyTeamInReach = always(() => {
+  const j = jump.current;
+  if (!j) return true;
+  return j.phone ? j.drawn && j.links === 10 && (j.inView || j.atEnd) : !j.drawn;
+});
 /** Every part shows one fun fact, never none or two, and script or no script the page stays put. */
 const shownFacts = extract(({ document, window }) =>
   window.location.pathname !== "/" ||

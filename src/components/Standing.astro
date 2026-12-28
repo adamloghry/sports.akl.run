@@ -1,0 +1,31 @@
+---
+// Where a team stands: its record, its place, and its run of results or how its season ended.
+import { endOf } from "../lib/data";
+import { plainRecord, streakText } from "../lib/show";
+import type { TeamData } from "../lib/types";
+interface Props {
+  team: TeamData;
+}
+const { team } = Astro.props;
+const s = team.standing;
+const end = endOf(team);
+const plain = plainRecord(s);
+---
+
+<div class="standing">
+  <p class={`record n${s.record.length}`}>
+    <span aria-hidden="true">{s.record}</span><span class="sr">{s.recordText}</span>
+  </p>
+  <p class="recordkey" aria-hidden="true">{s.recordKey}</p>
+  {plain ? <p class="plain" aria-hidden="true">{plain}</p> : null}
+  <p class="place">{s.place}{s.detail ? `, ${s.detail}` : null}</p>
+  {
+    end === null ? (
+      <p class="streak">{streakText(team.streak, team.recent.at(-1))}</p>
+    ) : (
+      <p class="over">
+        <b>Season over.</b> {end ? `${end}.` : null}
+      </p>
+    )
+  }
+</div>

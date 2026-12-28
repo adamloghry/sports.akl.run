@@ -1,0 +1,24 @@
+---
+// On a phone: every team one tap away, along the bottom of the screen. It sticks there while the
+// parts are in view and rests under the last one, so it never covers anything for good.
+import { ORDERED } from "../lib/order";
+
+/** What fans call them, short enough for nine in a row. Each is part of the name read aloud. */
+const SHORT: Record<string, string> = { seahawks: "Hawks", mariners: "M’s", huskies: "UW", sonics: "Sonics" };
+---
+
+<nav class="jump" aria-label="Jump to a team">
+  <ul>
+    <li><a class="up" href="#main">Top</a></li>
+    {
+      ORDERED.map((p) => (
+        <li>
+          <a class={p.id} href={`#${p.id}`}>
+            {SHORT[p.id] ?? p.name}
+            {SHORT[p.id] ? <span class="sr">, {p.name}</span> : null}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

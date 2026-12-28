@@ -3,7 +3,7 @@
 // gives it a look and a layout of its own.
 import { team as load } from "../lib/data";
 import { LOOKS } from "../lib/looks";
-import { runKey, span, streakText } from "../lib/show";
+import { runKey, span } from "../lib/show";
 import Chart from "./Chart.astro";
 import Emblem from "./Emblem.astro";
 import Facts from "./Facts.astro";
@@ -12,6 +12,7 @@ import Games from "./Games.astro";
 import News from "./News.astro";
 import Next from "./Next.astro";
 import Scene from "./Scene.astro";
+import Standing from "./Standing.astro";
 import Standings from "./Standings.astro";
 import type { PartId } from "../lib/teams";
 
@@ -31,16 +32,9 @@ const look = LOOKS[id];
     <h2 id={`${id}-name`}>{name}</h2>
     <p>{league}, {team.season} regular season</p>
   </header>
-  <div class="standing">
-    <p class={`record n${team.standing.record.length}`}>
-      <span aria-hidden="true">{team.standing.record}</span><span class="sr">{team.standing.recordText}</span>
-    </p>
-    <p class="recordkey" aria-hidden="true">{team.standing.recordKey}</p>
-    <p class="place">{team.standing.place}{team.standing.detail ? `, ${team.standing.detail}` : null}</p>
-    <p class="streak">{streakText(team.streak, team.recent.at(-1))}</p>
-  </div>
+  <Standing team={team} />
   <figure>
-    <Facts id={id} />
+    <Facts id={id} name={name} />
     <Scene id={id} />
     <div class={look.bleed ? "bleed" : undefined}>
       <Chart games={team.recent} kind={look.kind} unit={look.unit} />
@@ -53,6 +47,6 @@ const look = LOOKS[id];
     <Games games={team.recent.slice(-5)} />
     <Next team={team} />
   </div>
-  {team.table ? <Standings table={team.table} /> : null}
+  {team.table ? <Standings team={team} /> : null}
   <Fresh teams={[team]} />
 </section>

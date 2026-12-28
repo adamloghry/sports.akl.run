@@ -1,32 +1,40 @@
 ---
 // The team's fun facts, one on top of the other. One shows: the first, or the one that
 // public/facts.js picks. The space is that of the longest, so a pick never moves the page.
+// The button does nothing without that script, so only the script shows it.
 import { factsOf } from "../lib/data";
 import { tight } from "../lib/show";
 interface Props {
   id: string;
+  name: string;
 }
-const { id } = Astro.props;
+const { id, name } = Astro.props;
 ---
 
-<div class="facts" id={`${id}-facts`}>
-  {
-    factsOf(id).map((f) => (
-      <p class="fact">
-        {tight(f.text)}{" "}
-        <span class="told">
-          {f.sources
-            .filter((s, i, all) => all.findIndex((o) => o.publisher === s.publisher) === i)
-            .map((s, i) => (
-              <>
-                {i ? ", " : null}
-                <a href={s.url} rel="noopener noreferrer">
-                  {s.publisher}
-                </a>
-              </>
-            ))}
-        </span>
-      </p>
-    ))
-  }
+<div class="factbox">
+  <div class="facthead">
+    <h3>Fun fact</h3>
+    <button type="button" class="another" data-part={id} aria-label={`Another fact about the ${name}`}>Another fact</button>
+  </div>
+  <div class="facts" id={`${id}-facts`}>
+    {
+      factsOf(id).map((f) => (
+        <p class="fact">
+          <span>{tight(f.text)}</span>{" "}
+          <span class="told">
+            {f.sources
+              .filter((s, i, all) => all.findIndex((o) => o.publisher === s.publisher) === i)
+              .map((s, i) => (
+                <>
+                  {i ? ", " : null}
+                  <a href={s.url} rel="noopener noreferrer">
+                    {s.publisher}
+                  </a>
+                </>
+              ))}
+          </span>
+        </p>
+      ))
+    }
+  </div>
 </div>

@@ -118,6 +118,7 @@
     font-weight: 600;
     font-size: 1.125rem;
     line-height: 1.3;
+    text-wrap: pretty;
   }
   /* Charts drawn as a scene run to the edges of their part. */
   .bleed {
@@ -154,11 +155,38 @@
   /* One fact shows at a time. All of them hold the space, so that the pick never moves the page. */
   .facts {
     display: grid;
+  }
+  .factbox {
     margin-bottom: 8px;
+  }
+  .facthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+  }
+  /* public/facts.js shows it, because it does nothing without that. */
+  .another {
+    display: none;
+    min-height: 32px;
+    padding: 4px 12px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    border: 1.5px solid currentColor;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .another:hover {
+    background: var(--ink);
+    color: var(--bg);
   }
   .fact {
     grid-area: 1 / 1;
-    align-self: end;
+    align-self: start;
     visibility: hidden;
     font-weight: 600;
   }
@@ -182,6 +210,23 @@
     border: 1.5px dashed currentColor;
     padding: 0 0.35em;
     font-size: 0.875rem;
+  }
+  .new {
+    display: inline-block;
+    padding: 0 0.4em;
+    margin-right: 0.15em;
+    font-size: 0.8125rem;
+    background: var(--mine);
+    color: var(--mine-ink);
+  }
+  /* What the number or the extra on the emblem is about. */
+  .drawn {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .over b {
+    border-bottom: 3px solid var(--acc);
   }
   .told {
     font-weight: 400;
@@ -302,6 +347,21 @@
   .part tr > :last-child {
     padding-right: 8px;
   }
+  /* The playoff line. The words under the table say what it means. */
+  .part .line > * {
+    border-top: 3px solid var(--ink);
+  }
+  .fate {
+    display: inline-block;
+    margin-left: 0.5em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .cut {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
   .part .us > * {
     font-weight: 700;
     background: var(--mine);
@@ -387,6 +447,7 @@
       color: CanvasText !important;
     }
     .part .us > *,
+    .part .new,
     .part .mark.W {
       forced-color-adjust: none;
     }

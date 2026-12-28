@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { facts, factsOf, newsOf, sonics, team } from "../lib/data";
+import { facts, factsOf, newsOf, playoffs, ruleOf, sonics, team } from "../lib/data";
 import { day, moment } from "../lib/show";
 import { FEEDS, PARTS } from "../lib/teams";
 
@@ -8,6 +8,9 @@ const news = PARTS.flatMap((p) => newsOf(p.id).flatMap((n) => n.sources.map((s) 
 
 // Every source a number on the page comes from. The list follows the data, so it cannot fall behind.
 const pages = FEEDS.flatMap((f) => team(f.id).sources);
+
+// The playoff rules that the page is using now.
+const rules = FEEDS.flatMap((f) => ruleOf(team(f.id))?.sources ?? []);
 
 // Every asset made by someone else.
 const fonts = [
@@ -61,6 +64,27 @@ const fonts = [
     }
   </ul>
 
+  <h2 id="playoffs">Playoffs</h2>
+  <p>
+    In and Out come from the standings on Wikipedia, and a team that they do not mark has no mark here. How a season ended
+    comes from the last playoff game or from the same standings. For the Mariners it comes from the page below. The playoff
+    line follows each league’s rule for the season, read on these pages. Checked {day(playoffs.checked)}, {
+      playoffs.checked.slice(0, 4)
+    }.
+  </p>
+  <ul>
+    {
+      rules.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer">
+            {s.title}
+          </a>
+          , {s.publisher}
+        </li>
+      ))
+    }
+  </ul>
+
   <h2 id="sonics">The SuperSonics part</h2>
   <ul>
     {
@@ -95,7 +119,7 @@ const fonts = [
 
   <h2 id="facts">Every fun fact</h2>
   <p>
-    The front page shows one for each team and picks another each time it loads. Checked {day(facts.checked)}, {
+    The front page shows one for each team and picks another each time it loads, or when you press the button. Checked {day(facts.checked)}, {
       facts.checked.slice(0, 4)
     }.
   </p>

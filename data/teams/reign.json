@@ -105,6 +105,7 @@
     }
   ],
   "next": null,
+  "done": true,
   "awaiting": [],
   "table": {
     "caption": "NWSL standings, 2026",
@@ -115,35 +116,40 @@
         "team": "Portland Thorns FC",
         "record": "14–8–8",
         "value": "50",
-        "us": false
+        "us": false,
+        "fate": "in"
       },
       {
         "pos": "7",
         "team": "Utah Royals",
         "record": "14–5–11",
         "value": "47",
-        "us": false
+        "us": false,
+        "fate": "in"
       },
       {
         "pos": "8",
         "team": "Seattle Reign FC",
         "record": "14–5–11",
         "value": "47",
-        "us": true
+        "us": true,
+        "fate": "in"
       },
       {
         "pos": "9",
         "team": "North Carolina Courage",
         "record": "14–3–13",
         "value": "45",
-        "us": false
+        "us": false,
+        "fate": "out"
       },
       {
         "pos": "10",
         "team": "Denver Summit FC",
         "record": "11–8–11",
         "value": "41",
-        "us": false
+        "us": false,
+        "fate": "out"
       }
     ]
   },

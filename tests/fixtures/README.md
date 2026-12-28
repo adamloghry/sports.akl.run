@@ -6,7 +6,8 @@ What the sources said on December 28, 2026, cut down to what the tests need, so 
   few, and one row of each odd shape (a bye, a postponed game, a neutral site, a shootout, overtime). References and
   goal scorers are mostly removed.
 - `tables/*.html`: the standings, rebuilt with the same values, columns and markup shapes as the rendered pages, without
-  their styling. The MLS and NWSL tables keep five rows of the full table.
+  their styling. The MLS and NWSL tables keep five rows of the full table, and the cells
+  that say what each place leads to.
 - `open/*.csv`: rows of the nflverse games file and the SportsDataverse NHL and PWHL files, with only the columns that the
   readers use.
 - `wiki.ts`: hands them to the refresh as if they were the real sources. It holds each page's exact revision number.

@@ -10,15 +10,15 @@ export interface Link {
 }
 
 /** What an item can change in its team's emblem. The default drawing comes back when it expires. */
-export const ART: Record<string, { parts?: string[]; text?: number }> = {
+export const ART: Record<string, { parts?: string[]; text?: number; name?: string }> = {
   badge: { text: 3 },
-  trophy: {},
+  trophy: { name: "a trophy" },
   flag: { parts: ["seahawks"], text: 3 },
   puck: { parts: ["kraken", "torrent"], text: 3 },
-  apple: { parts: ["huskies"] },
-  snow: { parts: ["sounders"] },
-  dragon: { parts: ["reign"] },
-  crown: { parts: ["mariners"] },
+  apple: { parts: ["huskies"], name: "an apple" },
+  snow: { parts: ["sounders"], name: "snow" },
+  dragon: { parts: ["reign"], name: "a dragon" },
+  crown: { parts: ["mariners"], name: "a crown" },
   sign: { parts: ["sonics"], text: 8 },
 };
 export interface Art {
@@ -130,6 +130,15 @@ export function factProblems(teams: Record<string, Fact[]>): string[] {
 /** What a team's part shows today, in the file's order. */
 export const newsFor = (items: NewsItem[], part: string, today: string) =>
   items.filter((n) => n.part === part && n.expires >= today).slice(0, PER_TEAM);
+
+/** What the emblem shows because of an item, in words: "70", "an apple". */
+export const artName = (a: Art) => a.text ?? ART[a.kind].name ?? "";
+
+/** News of the last seven days. An item about a day to come is a date to keep, not something new. */
+export const isNew = (n: Pick<NewsItem, "date">, today: string) => {
+  const age = days(n.date, today);
+  return age >= 0 && age < 7;
+};
 
 /** One change at a time: the first item with a drawing wins. */
 export const artFor = (items: NewsItem[], part: string, today: string) =>

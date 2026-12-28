@@ -93,6 +93,7 @@
     }
   ],
   "next": null,
+  "done": true,
   "awaiting": [],
   "table": {
     "caption": "WNBA standings, 2026",
@@ -103,35 +104,40 @@
         "team": "Chicago Sky",
         "record": "16–28",
         "value": "17",
-        "us": false
+        "us": false,
+        "fate": "out"
       },
       {
         "pos": "12",
         "team": "Los Angeles Sparks",
         "record": "16–28",
         "value": "17",
-        "us": false
+        "us": false,
+        "fate": "out"
       },
       {
         "pos": "13",
         "team": "Toronto Tempo",
         "record": "11–33",
         "value": "22",
-        "us": false
+        "us": false,
+        "fate": "out"
       },
       {
         "pos": "14",
         "team": "Connecticut Sun",
         "record": "11–33",
         "value": "22",
-        "us": false
+        "us": false,
+        "fate": "out"
       },
       {
         "pos": "15",
         "team": "Seattle Storm",
         "record": "8–36",
         "value": "25",
-        "us": true
+        "us": true,
+        "fate": "out"
       }
     ]
   },

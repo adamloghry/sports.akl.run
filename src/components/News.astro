@@ -1,11 +1,14 @@
 ---
 // Up to three news items for a team, from data/events.json. Nothing at all when there are none.
 import { newsOf, today } from "../lib/data";
+import { artName, isNew } from "../lib/news";
 import { day, tight } from "../lib/show";
 interface Props {
   id: string;
 }
 const items = newsOf(Astro.props.id);
+// The one item that the emblem is following. It says what the emblem's number or extra is about.
+const drawn = items.find((n) => n.art);
 ---
 
 {
@@ -15,7 +18,7 @@ const items = newsOf(Astro.props.id);
       <ul>
         {items.map((n) => (
           <li>
-            {n.approved ? null : <b class="draft">Draft</b>} {tight(n.text)}{" "}
+            {n.approved ? null : <b class="draft">Draft</b>} {isNew(n, today) ? <b class="new">New</b> : null} {tight(n.text)}{" "}
             <span class="told">
               {/* A date to come is in the sentence itself. */}
               {n.date <= today ? (
@@ -32,6 +35,7 @@ const items = newsOf(Astro.props.id);
                 </>
               ))}
             </span>
+            {n === drawn ? <small class="drawn">On the emblem: {artName(n.art!)}</small> : null}
           </li>
         ))}
       </ul>

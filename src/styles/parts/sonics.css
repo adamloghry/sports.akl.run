@@ -48,7 +48,7 @@
   stroke-width: 2;
 }
 .sonics .standing {
-  min-height: 170px;
+  min-height: 150px;
 }
 .sonics .timeline {
   list-style: none;
@@ -58,8 +58,10 @@
 .sonics .timeline li {
   display: grid;
   grid-template-columns: 6.2em minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
-  padding: 12px 0;
+  /* The history gets some of the room that the other parts give to games. */
+  padding: 19px 0;
   border-top: 2px solid var(--acc);
 }
 .sonics .timeline li:last-child {
