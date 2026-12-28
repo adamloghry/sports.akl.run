@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check every colour pair the page uses for text against WCAG 2.2 AA (4.5:1).
+"""Check every colour pair the page uses for text against WCAG 2.2 AA (4.5:1), and every part's
+frame against the part inside it (3:1), so that any two parts can stand side by side.
 
     python3 scripts/check-contrast.py
 
@@ -68,13 +69,15 @@ def main():
         css = (STYLES / "parts" / f"{part}.css").read_text()
         block = re.search(rf"^\.{part} \{{(.*?)^\}}", css, re.S | re.M)
         t = tokens(block.group(1)) if block else {}
-        missing = {"bg", "ink", "soft", "acc", "mine", "mine-ink"} - t.keys()
+        missing = {"bg", "ink", "soft", "acc", "mine", "mine-ink", "edge"} - t.keys()
         if missing:
             bad.append(f"{part}: no {', '.join(sorted(missing))}")
             continue
         for shade in [t["bg"], *SHADES.get(part, [])]:
             for name in ("ink", "soft", "acc"):
                 need(f"{part} --{name}", t[name], shade)
+        for shade in [t["bg"], *SHADES.get(part, [])]:
+            need(f"{part} frame", t["edge"], shade, 3)
         need(f"{part} own row", t["mine-ink"], t["mine"])
 
     css = (STYLES / "main.css").read_text()

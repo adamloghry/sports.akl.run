@@ -5,6 +5,7 @@
   src: url("/assets/fonts/Shrikhand-400.woff2") format("woff2");
 }
 .sonics {
+  --edge: #00653a;
   --bg: #fdf0cf;
   --ink: #00492c;
   --soft: #43552f;
@@ -27,10 +28,10 @@
   color: var(--acc);
 }
 .sonics .emblem {
-  right: -46px;
+  right: 8px;
   top: 96px;
-  width: 220px;
-  height: 220px;
+  width: 176px;
+  height: 176px;
 }
 .sonics .emblem .s1 {
   fill: #00653a;
@@ -47,7 +48,7 @@
   stroke-width: 2;
 }
 .sonics .standing {
-  min-height: 190px;
+  min-height: 170px;
 }
 .sonics .timeline {
   list-style: none;
@@ -84,4 +85,47 @@
   .sonics .standing {
     min-height: 160px;
   }
+}
+.sonics .emblem .string {
+  stroke: #00492c;
+  stroke-width: 2;
+}
+.sonics .emblem .sign {
+  fill: #fffaf0;
+  stroke: #00492c;
+  stroke-width: 3;
+}
+.sonics .emblem text {
+  fill: #00492c;
+  font:
+    400 24px "Shrikhand",
+    Georgia,
+    serif;
+}
+.sonics .lore b {
+  font:
+    400 1.75rem / 1 "Shrikhand",
+    Georgia,
+    serif;
+}
+.ticket .stub {
+  fill: #ffc220;
+}
+.ticket .tear {
+  stroke: #00492c;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.ticket .band {
+  fill: #00653a;
+}
+.scene.ticket text {
+  fill: #00492c;
+  font:
+    400 20px "Shrikhand",
+    Georgia,
+    serif;
+}
+.scene.ticket .big {
+  font-size: 23px;
 }

@@ -1,10 +1,10 @@
 {
   "id": "uw-men",
   "season": "2026–27",
-  "complete": false,
   "standing": {
     "record": "7–6",
     "recordText": "7 wins, 6 losses",
+    "recordKey": "W–L",
     "gamesPlayed": 13,
     "place": "Tied 14th in Big Ten",
     "detail": "0–2 in conference"
@@ -120,9 +120,14 @@
   "sources": [
     {
       "title": "2026–27 Washington Huskies men's basketball team",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_men%27s_basketball_team&oldid=1392728867",
-      "revision": 1392728867,
       "edited": "2026-12-21T19:46:03Z"
+    },
+    {
+      "title": "Template:2026–27 Big Ten Conference men's basketball standings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026%E2%80%9327_Big_Ten_Conference_men%27s_basketball_standings&oldid=0"
     }
   ]
 }

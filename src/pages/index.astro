@@ -6,18 +6,29 @@ import Sonics from "../components/Sonics.astro";
 import { sonics, status, team } from "../lib/data";
 import { clock, day, moment, versus } from "../lib/show";
 import { SITE } from "../lib/site";
+import { byLastGame, feedsOf, ORDERED } from "../lib/order";
 import { FEEDS, PARTS } from "../lib/teams";
+import { pacificDate } from "../lib/wiki/dates";
 
-const glance = PARTS.map((p) => {
+const glance = ORDERED.map((p) => {
   if (p.id === "sonics") return { ...p, name: "Sonics", line: sonics.headline, spoken: sonics.summary };
-  // Three Husky teams, one line: basketball is in the part itself.
-  const t = team(p.id === "huskies" ? "uw-football" : p.id);
+  // Three Husky teams, one line: the one that played last.
+  const [id] = byLastGame(
+    feedsOf(p.id).map((id) => ({ id })),
+    (f) => team(f.id).recent.at(-1)!.date,
+  ).map((f) => f.id);
+  const t = team(id);
+  const sport = { "uw-football": "football", "uw-women": "women", "uw-men": "men" }[id];
   return {
     ...p,
-    line: p.id === "huskies" ? `${t.standing.record} football` : t.standing.record,
-    spoken: `${p.id === "huskies" ? "football, " : ""}${t.standing.recordText}`,
+    line: sport ? `${t.standing.record} ${sport}` : t.standing.record,
+    spoken: `${sport ? `${sport}, ` : ""}${t.standing.recordText}`,
   };
 });
+
+// The page is as old as its oldest numbers.
+const broken = FEEDS.filter((f) => !status.feeds[f.id]?.ok);
+const today = pacificDate(new Date(status.checked));
 
 // The next games across every team, soonest first.
 const names: Record<string, string> = {
@@ -27,7 +38,7 @@ const names: Record<string, string> = {
 };
 const soon = FEEDS.flatMap((f) => {
   const { next } = team(f.id);
-  return next ? [{ ...next, name: names[f.id] ?? PARTS.find((p) => p.id === f.id)!.name }] : [];
+  return next && next.date >= today ? [{ ...next, name: names[f.id] ?? PARTS.find((p) => p.id === f.id)!.name }] : [];
 })
   .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
   .slice(0, 5);
@@ -38,7 +49,14 @@ const soon = FEEDS.flatMap((f) => {
     <div class="mast">
       <h1>{SITE.title}</h1>
       <p class="asof">
-        Records and recent form, read <time datetime={status.checked}>{moment(status.checked)}</time> Pacific.
+        Whoever played last comes first. Read <time datetime={status.checked}>{moment(status.checked)}</time> Pacific.
+        {
+          broken.length ? (
+            <strong class="broken">
+              {broken.length} of {FEEDS.length} teams could not be refreshed and show older numbers.
+            </strong>
+          ) : null
+        }
       </p>
       {
         soon.length ? (
@@ -47,7 +65,7 @@ const soon = FEEDS.flatMap((f) => {
             <ol class="soon">
               {soon.map((g) => (
                 <li>
-                  <time datetime={g.date}>{day(g.date, true)}</time>
+                  <time datetime={g.date}>{g.dateNote ?? day(g.date, true)}</time>
                   <span>
                     {g.name} {versus(g)}
                     {g.time ? `, ${clock(g.time)}` : null}
@@ -74,8 +92,14 @@ const soon = FEEDS.flatMap((f) => {
       </nav>
     </div>
     {
-      PARTS.map((p) =>
-        p.id === "huskies" ? <Huskies /> : p.id === "sonics" ? <Sonics /> : <Part {...p} />,
+      ORDERED.map((p) =>
+        p.id === "huskies" ? (
+          <Huskies />
+        ) : p.id === "sonics" ? (
+          <Sonics />
+        ) : (
+          <Part id={p.id} name={p.name} league={p.league} />
+        ),
       )
     }
   </div>

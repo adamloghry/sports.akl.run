@@ -6,6 +6,7 @@
   src: url("/assets/fonts/ZillaSlab-700.woff2") format("woff2");
 }
 .mariners {
+  --edge: #0c2c56;
   --bg: #e6f0ee;
   --ink: #0c2c56;
   --soft: #36536f;
@@ -16,8 +17,12 @@
 }
 .part.mariners {
   background-image:
-    linear-gradient(#c9dedd 1px, transparent 1px), linear-gradient(90deg, #c9dedd 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(transparent 34%, #e6f0ee 46%), linear-gradient(#c9dedd 1px, transparent 1px),
+    linear-gradient(90deg, #c9dedd 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    28px 28px,
+    28px 28px;
 }
 .mariners h2 {
   font:
@@ -89,4 +94,58 @@
 }
 .mariners .mark {
   border-radius: 0;
+}
+.scorebook .long {
+  font-size: 14px;
+}
+.hydros .lake {
+  fill: #0f6b80;
+}
+.hydros .spray {
+  fill: #ffffff;
+}
+.hydros .skid {
+  stroke: #9fd6dc;
+  stroke-width: 2;
+}
+.hydros .glass {
+  fill: #0c2c56;
+}
+.hydros .hull {
+  stroke: #0c2c56;
+  stroke-width: 1.5;
+}
+.hydros .yellow .hull {
+  fill: #ffd23c;
+}
+.hydros .red .hull {
+  fill: #e8402f;
+}
+.hydros .green .hull {
+  fill: #4fd06a;
+}
+/* The race follows the reader's own scrolling. Nothing moves by itself. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hydros .boat {
+      animation: race linear both;
+      animation-timeline: view();
+    }
+    .hydros .red {
+      animation-name: race-hard;
+    }
+    @keyframes race {
+      from {
+        transform: translateX(-90px);
+      }
+    }
+    @keyframes race-hard {
+      from {
+        transform: translateX(-110px);
+      }
+      to {
+        transform: translateX(130px);
+      }
+    }
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-28",
+  "seahawks": {
+    "text": "Playoff crowds here show up on seismometers: the Beast Quake in 2011, Rashid Shaheed’s kickoff return in 2026.",
+    "sources": [
+      { "publisher": "Pacific Northwest Seismic Network", "title": "One year ago: Seattle Seahawks 12th man earthquake", "url": "https://pnsn.org/blog/one-year-ago-seattle-seahawks-12th-man-earthquake" },
+      { "publisher": "FOX 13", "title": "Rashid Shaheed’s touchdown causes seismic spike", "url": "https://www.fox13seattle.com/news/rashid-shaheed-touchdown-seismic" }
+    ]
+  },
+  "storm": {
+    "text": "Four banners, and nobody sits until the Storm’s first basket.",
+    "sources": [
+      { "publisher": "HistoryLink", "title": "Seattle Storm", "url": "https://www.historylink.org/file/20744" },
+      { "publisher": "KING 5", "title": "The Seattle Storm’s fan rituals", "url": "https://www.king5.com/article/entertainment/television/programs/evening/the-seattle-storms-fan-rituals/281-140165045" }
+    ]
+  },
+  "kraken": {
+    "text": "After a win, the stars of the game throw plush salmon to the crowd. So every win here is a salmon.",
+    "sources": [
+      { "publisher": "NHL.com", "title": "The background behind the Kraken’s tradition of Yeet the Fish", "url": "https://nhl.com/kraken/news/the-background-behind-the-krakens-tradition-of-yeet-the-fish-336425452" }
+    ]
+  },
+  "mariners": {
+    "text": "Mid-sixth, hydro race. Pick your boat: yellow, red or green.",
+    "sources": [
+      { "publisher": "MLB.com", "title": "Why Mariners fans go nuts for the hydros", "url": "https://www.mlb.com/news/mariners-hydro-races-history" }
+    ]
+  },
+  "huskies": {
+    "text": "Husky Stadium helped launch the Wave in 1981, and fans still come to the game by boat.",
+    "sources": [
+      { "publisher": "Seattle Met", "title": "How did the Wave start?", "url": "https://www.seattlemet.com/news-and-city-life/2021/09/how-did-the-wave-start-university-of-washington-football-husky-stadium" },
+      { "publisher": "University of Washington Magazine", "title": "Sailgating to the greatest setting", "url": "https://magazine.washington.edu/feature/sailgating-to-the-greatest-setting" }
+    ]
+  },
+  "sounders": {
+    "text": "March to the Match from Occidental Park, then scarves up before kickoff.",
+    "sources": [
+      { "publisher": "Sounders FC", "title": "March to the Match", "url": "https://www.soundersfc.com/matchday/march-to-the-match" },
+      { "publisher": "Sounders FC", "title": "Matchday guide", "url": "https://www.soundersfc.com/matchday/index" }
+    ]
+  },
+  "torrent": {
+    "text": "The new three stars tradition: signed stuffed otters, tossed to the crowd.",
+    "sources": [
+      { "publisher": "PWHL", "title": "Dec. 23: Boston at Seattle pregame primer", "url": "https://www.thepwhl.com/en/news/2026/december/23/dec-23-boston-at-seattle-pregame-primer" }
+    ]
+  },
+  "reign": {
+    "text": "“Tiny Dragon” Jess Fishlock retired in November after fourteen seasons with the Reign.",
+    "sources": [
+      { "publisher": "Reign FC", "title": "Seattle Reign FC captain Jess Fishlock to retire at end of 2026 NWSL season", "url": "https://www.reignfc.com/news/seattle-reign-fc-captain-jess-fishlock-to-retire-at-end-of-2026-nwsl-season" },
+      { "publisher": "Sounder at Heart", "title": "The final OG: Jess Fishlock’s scorched earth sendoff", "url": "https://www.sounderatheart.com/2026/10/the-final-og-jess-fishlocks-scorched-earth-sendoff/" }
+    ]
+  }
+}

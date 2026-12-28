@@ -1,6 +1,6 @@
 ---
 import type { Game } from "../lib/types";
-import { day, LETTER, score, versus, WORD } from "../lib/show";
+import { day, finalText, LETTER, versus, WORD } from "../lib/show";
 
 interface Props {
   games: Game[];
@@ -14,9 +14,12 @@ const games = [...Astro.props.games].reverse();
     games.map((g) => (
       <li>
         <time datetime={g.date}>{day(g.date)}</time>
-        <span class="opponent">{versus(g)}</span>
+        <span class="opponent">
+          {versus(g)}
+          {g.note ? <small>{g.note}</small> : g.playoff ? <small>Playoffs</small> : null}
+        </span>
         <span class="final">
-          <abbr class:list={["mark", g.result]} title={WORD[g.result!]}>{LETTER[g.result!]}</abbr> {score(g)}
+          <abbr class:list={["mark", g.result]} title={WORD[g.result!]}>{LETTER[g.result!]}</abbr> {finalText(g)}
         </span>
       </li>
     ))

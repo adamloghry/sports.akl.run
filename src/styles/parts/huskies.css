@@ -5,6 +5,7 @@
   src: url("/assets/fonts/Graduate-400.woff2") format("woff2");
 }
 .huskies {
+  --edge: #e8d3a2;
   --bg: #32006e;
   --ink: #ffffff;
   --soft: #d9cbee;
@@ -97,4 +98,33 @@
 .huskies .mark {
   margin-right: 0;
   font-weight: 700;
+}
+.huskies .emblem .lake {
+  fill: #1c0042;
+}
+.huskies .emblem .sail {
+  fill: #ffffff;
+}
+.huskies .emblem .boat-hull {
+  fill: #e8d3a2;
+}
+.huskies .emblem .ripple {
+  fill: none;
+  stroke: #b79fe0;
+  stroke-width: 3;
+}
+.crowd .body {
+  fill: #b79fe0;
+}
+.crowd .b .body {
+  fill: #e8d3a2;
+}
+.crowd circle {
+  fill: #ffffff;
+}
+.crowd .arms {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }

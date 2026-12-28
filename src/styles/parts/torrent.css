@@ -6,6 +6,7 @@
   src: url("/assets/fonts/Syne-800.woff2") format("woff2");
 }
 .torrent {
+  --edge: #f0e6d0;
   --bg: #0c5256;
   --ink: #fff8ea;
   --soft: #cfe3dc;
@@ -72,4 +73,26 @@
 }
 .torrent .mark {
   border-radius: 1em 1em 1em 0;
+}
+.torrent .emblem .otter {
+  fill: #6f432c;
+  stroke: #fff8ea;
+  stroke-width: 1.5;
+}
+.torrent .emblem .tummy {
+  fill: #f0dcbf;
+}
+.torrent .emblem .ink {
+  fill: #1d0f08;
+}
+.river .otter {
+  fill: #6f432c;
+  stroke: #fff8ea;
+  stroke-width: 1.5;
+}
+.river .tummy {
+  fill: #f0dcbf;
+}
+.river .ink {
+  fill: #1d0f08;
 }

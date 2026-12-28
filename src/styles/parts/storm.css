@@ -5,6 +5,7 @@
   src: url("/assets/fonts/RacingSansOne-400.woff2") format("woff2");
 }
 .storm {
+  --edge: #0c2f22;
   --bg: #ffd91a;
   --ink: #0c2f22;
   --soft: #30461a;
@@ -79,4 +80,21 @@
 .storm .mark {
   border-radius: 0;
   transform: skewX(-10deg);
+}
+.banners .rail {
+  stroke: #0c2f22;
+  stroke-width: 5;
+}
+.banners .cloth {
+  fill: #0c2f22;
+}
+.banners .bolt-mark {
+  fill: #ffd91a;
+}
+.scene.banners text {
+  fill: #ffffff;
+  font:
+    400 19px "Racing Sans One",
+    "Arial Black",
+    sans-serif;
 }

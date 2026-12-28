@@ -8,6 +8,8 @@ export interface Game {
   date: string;
   opponent: string;
   venue: "home" | "away" | "neutral";
+  /** Both days, when the league has not picked one yet: "Jan 9 or 10". */
+  dateNote?: string;
   /** Seattle's score first. Null until the game is final. */
   us: number | null;
   them: number | null;
@@ -20,6 +22,8 @@ export interface Game {
   time?: string;
   /** A playoff or bowl name. */
   note?: string;
+  /** After the regular season: not in the record. */
+  playoff?: true;
 }
 
 export interface TableRow {
@@ -31,20 +35,22 @@ export interface TableRow {
   us: boolean;
 }
 
-/** Where a number came from: one revision of one Wikipedia page. */
+/** Where a number came from: one revision of one Wikipedia page, or one open data file. */
 export interface Source {
   title: string;
+  publisher: string;
   url: string;
-  revision: number;
-  /** When that revision was saved (ISO 8601, UTC). */
-  edited: string;
+  /** When that revision or file was saved (ISO 8601, UTC). Unknown for a shared standings table. */
+  edited?: string;
 }
 
 export interface Standing {
-  /** "10–5", in the league's own order (see recordParts). */
+  /** "10–5", in the league's own order. Regular season only, except in college. */
   record: string;
   /** The same record spelled out: "10 wins, 5 losses". */
   recordText: string;
+  /** What the figures are, in order: "W–L–OTL". */
+  recordKey: string;
   gamesPlayed: number;
   /** "2nd in NFC West". */
   place: string;
@@ -57,9 +63,9 @@ export interface TeamData {
   id: string;
   /** "2026" or "2026–27". */
   season: string;
-  /** true when every game of the season on record has been played. */
-  complete: boolean;
   standing: Standing;
+  /** Games in the standings minus results read, when a page is half updated. */
+  gap?: number;
   /** National ranking, college only: "No. 19 AP". */
   ranking?: string;
   /** "W4": the current run of results. */
@@ -85,6 +91,10 @@ export interface Status {
       lastGood: string;
       /** Why the latest read failed, in a few plain words. */
       problem?: string;
+      /** Which source the numbers on the page are from. */
+      via?: "open data" | "Wikipedia";
+      /** The sources disagree, or the backup had to be used. The numbers are still good. */
+      warning?: string;
     }
   >;
 }

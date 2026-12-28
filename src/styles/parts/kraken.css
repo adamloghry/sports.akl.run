@@ -6,6 +6,7 @@
   src: url("/assets/fonts/GrenzeGotisch-700.woff2") format("woff2");
 }
 .kraken {
+  --edge: #99d9d9;
   --bg: #001524;
   --ink: #e8f8f8;
   --soft: #9ccfd1;
@@ -33,26 +34,31 @@
   color: var(--acc);
 }
 .kraken .emblem {
-  top: 118px;
+  top: 92px;
 }
 .kraken .emblem .c3 {
   fill: none;
   stroke: #99d9d9;
   stroke-width: 3;
 }
-.kraken .emblem .c1 {
-  fill: #00101b;
-  stroke: #99d9d9;
-  stroke-width: 2;
-}
 .kraken .emblem .c2 {
-  fill: #355464;
-  stroke: #99d9d9;
-  stroke-width: 2;
+  fill: #99d9d9;
 }
-.kraken .emblem .cut {
-  stroke: #99d9d9;
-  stroke-width: 2;
+.kraken .emblem .fish {
+  fill: #ff9d87;
+}
+.kraken .emblem .belly {
+  fill: #ffe3d8;
+}
+.kraken .emblem .stitch {
+  fill: none;
+  stroke: #7c2b28;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+}
+.kraken .emblem .eye {
+  fill: #001524;
 }
 .sounding .water {
   fill: #062f40;
@@ -71,11 +77,16 @@
   stroke: #e8f8f8;
   stroke-width: 2;
 }
-.sounding .win.lead {
-  fill: #e8f8f8;
+.sounding .win.fish {
+  fill: #ff9d87;
+}
+.sounding .eye {
+  fill: #001524;
 }
 .sounding .loss.lead {
-  fill: #ff8a94;
+  fill: #00101b;
+  stroke: #e8f8f8;
+  stroke-width: 1.5;
 }
 .kraken .mark {
   border-radius: 1em;

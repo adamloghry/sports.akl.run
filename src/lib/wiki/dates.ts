@@ -34,6 +34,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * before July the second.
  */
 export function parseDate(text: string, years: Years): string | null {
+  text = text.replace(/\s*\((?:Game )?[12]\)$/i, ""); // Either half of a doubleheader.
   const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
   if (iso) return isReal(+iso[1], +iso[2], +iso[3]) ? text : null;
   const m = /^(?:[A-Z][a-z]+day,? )?([A-Z][a-z]+)\.? (\d{1,2})(?:\/\d{1,2})?(?:, (\d{4}))?$/.exec(text);

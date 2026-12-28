@@ -1,10 +1,10 @@
 {
   "id": "mariners",
   "season": "2026",
-  "complete": true,
   "standing": {
     "record": "76–86",
     "recordText": "76 wins, 86 losses",
+    "recordKey": "W–L",
     "gamesPlayed": 162,
     "place": "3rd in AL West",
     "detail": "5 games back"
@@ -146,14 +146,14 @@
   "sources": [
     {
       "title": "2026 Seattle Mariners season",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2026_Seattle_Mariners_season&oldid=1392716396",
-      "revision": 1392716396,
       "edited": "2026-12-21T18:05:51Z"
     },
     {
       "title": "2027 Seattle Mariners season",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2027_Seattle_Mariners_season&oldid=1392887959",
-      "revision": 1392887959,
       "edited": "2026-12-22T20:27:39Z"
     }
   ]

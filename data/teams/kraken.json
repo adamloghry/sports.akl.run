@@ -1,10 +1,10 @@
 {
   "id": "kraken",
   "season": "2026–27",
-  "complete": false,
   "standing": {
     "record": "15–14–7",
     "recordText": "15 wins, 14 losses, 7 overtime losses",
+    "recordKey": "W–L–OTL",
     "gamesPlayed": 36,
     "place": "5th in the Pacific",
     "detail": "37 points"
@@ -13,7 +13,7 @@
   "recent": [
     {
       "date": "2026-12-04",
-      "opponent": "Anaheim",
+      "opponent": "Anaheim Ducks",
       "venue": "away",
       "us": 4,
       "them": 7,
@@ -21,7 +21,7 @@
     },
     {
       "date": "2026-12-06",
-      "opponent": "Buffalo",
+      "opponent": "Buffalo Sabres",
       "venue": "home",
       "us": 5,
       "them": 3,
@@ -29,7 +29,7 @@
     },
     {
       "date": "2026-12-08",
-      "opponent": "San Jose",
+      "opponent": "San Jose Sharks",
       "venue": "away",
       "us": 4,
       "them": 5,
@@ -38,7 +38,7 @@
     },
     {
       "date": "2026-12-10",
-      "opponent": "Washington",
+      "opponent": "Washington Capitals",
       "venue": "home",
       "us": 3,
       "them": 6,
@@ -46,7 +46,7 @@
     },
     {
       "date": "2026-12-12",
-      "opponent": "Nashville",
+      "opponent": "Nashville Predators",
       "venue": "home",
       "us": 2,
       "them": 3,
@@ -55,7 +55,7 @@
     },
     {
       "date": "2026-12-15",
-      "opponent": "Nashville",
+      "opponent": "Nashville Predators",
       "venue": "away",
       "us": 8,
       "them": 2,
@@ -63,7 +63,7 @@
     },
     {
       "date": "2026-12-17",
-      "opponent": "Columbus",
+      "opponent": "Columbus Blue Jackets",
       "venue": "away",
       "us": 3,
       "them": 4,
@@ -72,7 +72,7 @@
     },
     {
       "date": "2026-12-18",
-      "opponent": "Pittsburgh",
+      "opponent": "Pittsburgh Penguins",
       "venue": "away",
       "us": 4,
       "them": 5,
@@ -81,7 +81,7 @@
     },
     {
       "date": "2026-12-20",
-      "opponent": "Colorado",
+      "opponent": "Colorado Avalanche",
       "venue": "away",
       "us": 4,
       "them": 5,
@@ -90,7 +90,7 @@
     },
     {
       "date": "2026-12-22",
-      "opponent": "San Jose",
+      "opponent": "San Jose Sharks",
       "venue": "home",
       "us": 2,
       "them": 5,
@@ -99,8 +99,9 @@
   ],
   "next": {
     "date": "2026-12-29",
-    "opponent": "Philadelphia",
+    "opponent": "Philadelphia Flyers",
     "venue": "home",
+    "time": "6:40 PM",
     "us": null,
     "them": null,
     "result": null
@@ -149,10 +150,10 @@
   },
   "sources": [
     {
-      "title": "2026–27 Seattle Kraken season",
-      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Seattle_Kraken_season&oldid=1393178954",
-      "revision": 1393178954,
-      "edited": "2026-12-24T21:10:38Z"
+      "title": "NHL schedule",
+      "publisher": "SportsDataverse",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_schedules",
+      "edited": "2026-12-28T08:10:14Z"
     }
   ]
 }

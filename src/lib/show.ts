@@ -1,5 +1,5 @@
 // How numbers and dates read on the page.
-import type { Game, Result } from "./types.ts";
+import type { Game, Result, TeamData } from "./types.ts";
 
 const MINUS = "−";
 
@@ -19,6 +19,7 @@ export function moment(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
+    year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     timeZone: "America/Los_Angeles",
@@ -33,8 +34,8 @@ export const clock = (time: string) => time.replace(" ", "\u00a0");
 const VERSUS = { home: "vs", away: "at", neutral: "vs" } as const;
 export const versus = (g: Game) => `${VERSUS[g.venue]} ${g.opponent}`;
 
-export const WORD: Record<Result, string> = { W: "Win", L: "Loss", OTL: "Overtime loss", D: "Tie" };
-export const LETTER: Record<Result, string> = { W: "W", L: "L", OTL: "OTL", D: "T" };
+export const WORD: Record<Result, string> = { W: "Win", L: "Loss", OTL: "Overtime loss", D: "Draw" };
+export const LETTER: Record<Result, string> = { W: "W", L: "L", OTL: "OTL", D: "D" };
 
 /** "20–13", "14–17 OT", "1–1 (2–4 pens)". Seattle's score comes first. */
 export function score(g: Game): string {
@@ -46,19 +47,28 @@ export function score(g: Game): string {
 export const margin = (g: Game) => (g.us ?? 0) - (g.them ?? 0);
 export const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `${MINUS}${-n}` : "0");
 
-/** "W4" in words. */
-export function streakText(s: string): string {
+/** The score as a result list shows it. A game settled on penalties says who won them. */
+export const finalText = (g: Game) => (g.pens ? `${g.us}–${g.them}, ${g.pens} on penalties` : score(g));
+
+/** "W4" in words. `last` is the latest game, for the ways to lose that a letter hides. */
+export function streakText(s: string, last?: Game): string {
+  if (last?.pens) return `${last.result === "W" ? "Won" : "Lost"} the last one on penalties, ${last.pens}`;
   const n = Number(s.slice(1));
   const [one, many] = { W: ["Won the last one", "Won"], L: ["Lost the last one", "Lost"] }[s[0]] ?? [
-    "Tied the last one",
-    "Tied",
+    "Drew the last one",
+    "Drew",
   ];
   return n > 1 ? `${many} ${n} in a row` : one;
 }
 
 /** "Last 10 games", or "6 games so far" early in a season. */
-export const span = (n: number) =>
-  n >= 10 ? `Last ${n} games` : `${n} ${n === 1 ? "game" : "games"} so far`;
+export const span = (n: number, of = "") => {
+  const kind = of ? `${of} ` : "";
+  return n >= 10 ? `Last ${n} ${kind}games` : `${n} ${kind}${n === 1 ? "game" : "games"} so far`;
+};
+
+/** Cups and friendlies are not read, so a soccer team's games are named for what they are. */
+export const runKey = (t: TeamData) => (t.id === "sounders" || t.id === "reign" ? "league" : "");
 
 /** A sentence that says what a run of games shows, for people who do not see the chart. */
 export function runText(games: Game[], unit: string): string {

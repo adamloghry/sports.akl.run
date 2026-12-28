@@ -15,11 +15,14 @@ const ring = (n: number, r: number, f = 0) =>
 <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
   {
     id === "seahawks" && (
-      /* A football climbing over the two roof arches of a stadium. */
+      /* The flag goes up over the two roof arches, and a football clears them. */
       <>
         <path class="c2" d="M6 176C30 96 88 96 100 170 112 96 170 96 194 176" />
         <path class="c3" d="M6 190C34 126 84 126 100 186 116 126 166 126 194 190" />
-        <g transform="rotate(-32 108 76)">
+        <path class="pole" d="M30 196V4" />
+        <path class="flag" d="M32 8C56-2 76 20 104 8V62C76 74 56 52 32 62z" />
+        <path class="flag-band" d="M32 26C56 16 76 38 104 26V44C76 56 56 34 32 44z" />
+        <g transform="translate(46 8) rotate(-32 108 76) scale(.86)">
           <path class="c1" d="M38 76C62 34 154 34 178 76 154 118 62 118 38 76z" />
           <path class="cut" d="M62 53C70 66 70 86 62 99M154 53C146 66 146 86 154 99" />
           <path class="cut" d="M84 76H132M92 66V86M102 66V86M114 66V86M124 66V86" />
@@ -40,18 +43,22 @@ const ring = (n: number, r: number, f = 0) =>
   }
   {
     id === "kraken" && (
-      /* A puck sinking through cold water, rings spreading where it went in. */
+      /* A plush salmon, stitches and all, leaping out of the rings it left. */
       <>
-        <ellipse class="c3" cx="100" cy="42" rx="92" ry="20" />
-        <ellipse class="c3" cx="100" cy="42" rx="62" ry="13" />
-        <ellipse class="c3" cx="100" cy="42" rx="32" ry="6" />
-        <circle class="c2" cx="84" cy="74" r="6" />
-        <circle class="c2" cx="116" cy="90" r="4" />
-        <circle class="c2" cx="96" cy="104" r="3" />
-        <g transform="rotate(-18 104 150)">
-          <path class="c1" d="M46 138v24c0 13 26 22 58 22s58-9 58-22v-24z" />
-          <ellipse class="c2" cx="104" cy="138" rx="58" ry="20" />
-          <path class="cut" d="M56 160v10M72 166v10M90 169v10M118 169v10M136 166v10M152 160v10" />
+        <ellipse class="c3" cx="100" cy="168" rx="92" ry="20" />
+        <ellipse class="c3" cx="100" cy="168" rx="62" ry="13" />
+        <ellipse class="c3" cx="100" cy="168" rx="32" ry="6" />
+        <circle class="c2" cx="52" cy="140" r="5" />
+        <circle class="c2" cx="36" cy="120" r="3" />
+        <circle class="c2" cx="140" cy="146" r="4" />
+        <g transform="rotate(-48 100 80)">
+          <path class="fish" d="M14 80C40 44 110 38 158 68c10 6 16 12 16 14s-6 9-16 14C110 122 40 116 14 80z" />
+          <path class="fish" d="M26 80L-14 52C-6 72-6 88-14 108z" />
+          <path class="belly" d="M34 92C70 112 124 108 168 88 158 98 150 102 140 106 104 118 60 112 34 92z" />
+          <path class="fish" d="M84 48L104 28 118 48zM88 112L98 130 112 110z" />
+          <path class="stitch" d="M132 56C124 72 124 90 132 106M40 80H118" />
+          <circle class="eye" cx="150" cy="76" r="6" />
+          <path class="stitch" d="M158 92C164 92 168 90 172 86" />
         </g>
       </>
     )
@@ -72,17 +79,21 @@ const ring = (n: number, r: number, f = 0) =>
   }
   {
     id === "huskies" && (
-      /* The mountain behind a branch of cherry blossom. */
+      /* The mountain over the lake, boats tied up for the game, a branch of cherry blossom above. */
       <>
-        <path class="c3" d="M4 164L74 66 90 80 106 58 128 82 138 76 196 164z" />
-        <path class="c2" d="M74 66L90 80 106 58 128 82 138 76 150 94 134 104 122 96 108 112 94 98 80 110 62 82z" />
-        <path class="twig" d="M10 40C60 44 120 26 190 34M78 41C86 56 92 60 104 64M132 33C140 20 150 14 160 12" />
+        <path class="c3" d="M4 150L74 66 90 80 106 58 128 82 138 76 196 150z" />
+        <path class="c2" d="M74 66L90 80 106 58 128 82 138 76 150 92 134 102 122 96 108 112 94 98 80 110 62 80z" />
+        <path class="lake" d="M0 150H200V196H0z" />
+        <path class="sail" d="M52 104V154H22zM56 112V154H76zM138 116V158H114zM142 122V158H158z" />
+        <path class="boat-hull" d="M18 158H82L74 172H26zM110 162H164L158 174H116z" />
+        <path class="ripple" d="M10 182q8-6 16 0t16 0 16 0 16 0M108 184q8-6 16 0t16 0 16 0 16 0" />
+        <path class="twig" d="M10 34C60 38 120 20 190 28M78 35C86 48 92 52 104 56M132 27C140 14 150 8 160 6" />
         {[
-          [46, 42, 15],
-          [104, 64, 17],
-          [118, 30, 13],
-          [162, 13, 12],
-          [174, 36, 16],
+          [46, 36, 15],
+          [104, 56, 17],
+          [118, 24, 13],
+          [162, 12, 12],
+          [174, 30, 16],
         ].map(([cx, cy, r]) => (
           <g>
             {ring(5, r * 0.62, 0.25).map(([px, py]) => (
@@ -107,19 +118,33 @@ const ring = (n: number, r: number, f = 0) =>
   }
   {
     id === "torrent" && (
-      /* A waterfall between basalt walls, with a puck at its foot. */
+      /* A waterfall between basalt walls, with an otter and its puck at the foot. */
       <>
-        <path class="c3" d="M0 10H60L52 60 62 96 50 150 58 186H0zM200 10H140L150 58 138 98 152 148 142 186H200z" />
-        <path class="c1" d="M62 0C62 50 70 90 58 168H82C90 100 80 50 84 0zM92 0C90 60 98 100 90 168H112C116 100 106 60 112 0zM120 0C120 60 126 100 120 168H142C148 100 136 50 138 0z" />
-        <path class="c2" d="M30 172q12 -14 24 0t24 0t24 0t24 0t24 0t24 0V200H30z" />
-        <ellipse class="puck" cx="100" cy="180" rx="26" ry="8" />
-        <path class="puck" d="M74 180v8c0 4 12 8 26 8s26-4 26-8v-8z" />
+        <path class="c3" d="M34 26L46 14H66L60 60 68 96 56 150 60 178H8L14 140 6 128 16 92 28 84 24 48z" />
+        <path class="c3" d="M166 26L154 14H134L142 58 132 96 146 148 140 178H194L188 138 196 122 184 90 174 82 178 48z" />
+        <path class="c1" d="M62 12C62 56 70 92 58 172H82C90 100 80 56 84 10zM92 10C90 64 98 100 90 172H112C116 100 106 64 112 10zM120 10C120 64 126 100 120 172H142C148 100 136 56 138 12z" />
+        <path class="c2" d="M0 176q10 -12 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V190Q100 204 0 190z" />
+        <g transform="translate(48 132) scale(.62)">
+          <path class="otter" d="M10 62C-14 60-20 76-34 74-24 88 0 86 16 76z" />
+          <path class="otter" d="M4 66C4 44 40 38 84 42 118 40 150 44 154 62 150 84 110 90 74 88 34 90 6 84 4 66z" />
+          <path class="tummy" d="M30 62C50 48 90 46 112 54 104 70 60 78 30 62z" />
+          <circle class="otter" cx="148" cy="46" r="24" />
+          <circle class="otter" cx="132" cy="26" r="7" />
+          <circle class="otter" cx="164" cy="28" r="7" />
+          <ellipse class="tummy" cx="150" cy="54" rx="15" ry="11" />
+          <circle class="ink" cx="141" cy="40" r="3" />
+          <circle class="ink" cx="160" cy="41" r="3" />
+          <path class="ink" d="M146 48h9l-4.5 5z" />
+          <path class="puck" d="M52 40v11c0 5 10 8 22 8s22-3 22-8V40z" />
+          <ellipse class="puck" cx="74" cy="40" rx="22" ry="7" />
+          <path class="otter" d="M44 58C42 46 50 40 58 44L58 56zM104 58C106 46 98 40 90 44L90 56z" />
+        </g>
       </>
     )
   }
   {
     id === "sonics" && (
-      /* An empty hoop under a sunset of seventies stripes. */
+      /* A hoop kept for somebody, under a sunset of seventies stripes. */
       <>
         <path class="s1" d="M0 104A100 100 0 0 1 200 104" />
         <path class="s2" d="M20 104A80 80 0 0 1 180 104" />
@@ -127,20 +152,32 @@ const ring = (n: number, r: number, f = 0) =>
         <path class="s2" d="M60 104A40 40 0 0 1 140 104" />
         <path class="net" d="M44 112L62 190M72 114L82 190M100 116V190M128 114L118 190M156 112L138 190M44 112L82 190M72 114L118 190M100 116L138 190M156 112L118 190M128 114L82 190M100 116L62 190" />
         <ellipse class="rim" cx="100" cy="110" rx="60" ry="12" />
+        <path class="string" d="M70 118L62 136M130 118L138 136" />
+        <path class="sign" d="M30 134H170V162H30z" />
+        <text x="100" y="154" text-anchor="middle">Reserved</text>
       </>
     )
   }
   {
     id === "reign" && (
-      /* A tiled rosette built out from the panel of a ball. */
+      /* A small dragon on the wall of the keep. */
       <>
-        {ring(10, 80).map(([px, py], i) => (
-          <path class={i % 2 ? "c3" : "c2"} d={`M${px} ${py - 18}l13 18l-13 18l-13 -18z`} transform={`rotate(${i * 36 + 90} ${px} ${py})`} />
+        <path class="wall" d="M10 200V136H34V148H54V136H78V148H122V136H146V148H166V136H190V200z" />
+        {[44, 100, 156].map((x) => (
+          <path class="c3" d={`M${x} 158l12 18-12 18-12-18z`} />
         ))}
-        {ring(5, 48, 0.25).map(([px, py], i) => (
-          <path class="c1" d={`M${px} ${py - 25}l15 25l-15 25l-15 -25z`} transform={`rotate(${i * 72} ${px} ${py})`} />
-        ))}
-        <path class="c2" d={`M${ring(5, 24, -0.25).map((p) => p.join(" ")).join("L")}z`} />
+        <path class="c3" d="M96 74C70 40 40 34 14 44 30 50 34 58 34 70 48 64 56 68 60 80 72 76 82 80 90 92z" />
+        <path class="c1" d="M66 138C54 112 70 84 98 80 112 78 118 68 116 54 114 36 128 22 146 24 160 25 170 34 186 38 182 50 170 54 156 54 146 54 142 60 144 72 148 100 136 120 122 126V138H104V130H88V138z" />
+        <path class="tail" d="M36 108C22 104 16 90 24 78L10 82 22 62 34 80 28 82C26 94 34 98 44 98z" />
+        <path class="c1" d="M72 132C44 140 26 124 30 104 32 94 44 92 48 100 42 108 48 118 66 114z" />
+        <path class="spine" d="M70 98L58 88 78 88zM88 82L82 68 100 80zM106 76L106 60 117 70zM114 56L104 44 119 44zM122 34L108 26 128 24z" />
+        <path class="spine" d="M136 26C128 16 124 8 112 4 128 0 142 8 148 24zM150 24C146 14 146 6 138 0 152 2 160 12 162 27z" />
+        <path class="scale" d="M112 96C118 104 118 114 114 122M100 98C106 106 106 116 102 124" />
+        <path class="tummy" d="M142 72C146 98 134 114 120 122 116 112 126 100 126 84 126 74 134 66 142 72z" />
+        <circle class="ink" cx="150" cy="37" r="4" />
+        <circle class="ink" cx="178" cy="41" r="2" />
+        <path class="scale" d="M158 47C166 48 174 47 180 45" />
+        <path class="flame" d="M186 42C194 36 198 44 200 40 200 52 192 56 182 50z" />
       </>
     )
   }

@@ -1,32 +1,31 @@
 ---
 import type { TeamData } from "../lib/types";
+import { status } from "../lib/data";
 import { clock, day, versus } from "../lib/show";
+import { pacificDate } from "../lib/wiki/dates";
 
 interface Props {
   team: TeamData;
-  short?: boolean;
 }
-const { team, short = false } = Astro.props;
-const { next } = team;
+const { team } = Astro.props;
+// A game whose day has passed is no longer next, however old the data is.
+const today = pacificDate(new Date(status.checked));
+const next = team.next && team.next.date >= today ? team.next : null;
 const late = team.awaiting.at(-1);
 ---
 
 <p class="next">
+  <b>Next</b>{" "}
   {
     next ? (
       <>
-        <b>Next</b> <time datetime={next.date}>{day(next.date, true)}</time>
+        <time datetime={next.date}>{next.dateNote ?? day(next.date, true)}</time>
         {next.time ? `, ${clock(next.time)}` : null} {versus(next)}
       </>
-    ) : team.complete ? (
-      <>
-        <b>Season over</b> {short ? null : "Next season’s games are not listed yet."}
-      </>
     ) : (
-      <>
-        <b>Next</b> No game listed yet.
-      </>
+      "No game on the schedule yet."
     )
   }
   {late ? <span class="late">Waiting for the score from {day(late.date)}, {versus(late)}.</span> : null}
+  {team.gap ? <span class="late">The standings and the results are {Math.abs(team.gap)} apart: one is still being updated.</span> : null}
 </p>

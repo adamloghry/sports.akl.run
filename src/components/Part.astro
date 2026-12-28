@@ -3,16 +3,19 @@
 // gives it a look and a layout of its own.
 import { team as load } from "../lib/data";
 import { LOOKS } from "../lib/looks";
-import { span, streakText } from "../lib/show";
+import { runKey, span, streakText } from "../lib/show";
 import Chart from "./Chart.astro";
 import Emblem from "./Emblem.astro";
 import Fresh from "./Fresh.astro";
 import Games from "./Games.astro";
+import Lore from "./Lore.astro";
 import Next from "./Next.astro";
+import Scene from "./Scene.astro";
 import Standings from "./Standings.astro";
+import type { PartId } from "../lib/teams";
 
 interface Props {
-  id: string;
+  id: Exclude<PartId, "huskies" | "sonics">;
   name: string;
   league: string;
 }
@@ -25,20 +28,23 @@ const look = LOOKS[id];
   <Emblem id={id} />
   <header>
     <h2 id={`${id}-name`}>{name}</h2>
-    <p>{league}, {team.season} {team.complete ? "final" : "season"}</p>
+    <p>{league}, {team.season} regular season</p>
   </header>
   <div class="standing">
     <p class={`record n${team.standing.record.length}`}>
       <span aria-hidden="true">{team.standing.record}</span><span class="sr">{team.standing.recordText}</span>
     </p>
+    <p class="recordkey" aria-hidden="true">{team.standing.recordKey}</p>
     <p class="place">{team.standing.place}{team.standing.detail ? `, ${team.standing.detail}` : null}</p>
-    <p class="streak">{streakText(team.streak)}</p>
+    <p class="streak">{streakText(team.streak, team.recent.at(-1))}</p>
   </div>
   <figure>
+    <Lore id={id} />
+    <Scene id={id} />
     <div class={look.bleed ? "bleed" : undefined}>
       <Chart games={team.recent} kind={look.kind} unit={look.unit} />
     </div>
-    <figcaption>{span(team.recent.length)}, oldest to newest. {look.key}</figcaption>
+    <figcaption>{span(team.recent.length, runKey(team))}, oldest to newest. {look.key}</figcaption>
   </figure>
   <div class="recent">
     <h3>Latest results</h3>

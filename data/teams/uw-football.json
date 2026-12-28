@@ -1,10 +1,10 @@
 {
   "id": "uw-football",
   "season": "2026",
-  "complete": false,
   "standing": {
     "record": "9–4",
     "recordText": "9 wins, 4 losses",
+    "recordKey": "W–L",
     "gamesPlayed": 13,
     "place": "8th in Big Ten",
     "detail": "5–4 in conference"
@@ -112,9 +112,14 @@
   "sources": [
     {
       "title": "2026 Washington Huskies football team",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2026_Washington_Huskies_football_team&oldid=1392949097",
-      "revision": 1392949097,
       "edited": "2026-12-23T05:13:24Z"
+    },
+    {
+      "title": "Template:2026 Big Ten Conference football standings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026_Big_Ten_Conference_football_standings&oldid=0"
     }
   ]
 }

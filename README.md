@@ -2,33 +2,49 @@
 
 One page with the current record, recent form, next game and standings of Seattle's major teams, each in a look of its
 own: Seahawks, Storm, Kraken, Mariners, UW Huskies, Sounders, Torrent and Reign, plus a place kept for the SuperSonics.
+The team that played last comes first.
 
 It is a static [Astro](https://astro.build) site with no JavaScript in the browser. GitHub Actions reads the scores,
 commits them to `trunk`, and Cloudflare deploys the commit. Think of it as a scoreboard with a paper trail: every number
-on the page is in a file in `data/`, and every file names the exact page revision it was read from.
+on the page is in a file in `data/`, and every file names its source: a Wikipedia page's exact revision, or an open data
+file and when it was last updated.
 
 This is an unofficial fan page. It is not affiliated with any team, league or the University of Washington.
 
 ## How the numbers get here
 
 ```
-Wikipedia ──▶ scripts/update.ts ──▶ data/*.json ──▶ astro build ──▶ dist/ ──▶ Cloudflare
-              (GitHub Actions)      (in git)
+nflverse, SportsDataverse ─┐
+                           ├─▶ scripts/update.ts ──▶ data/*.json ──▶ astro build ──▶ dist/ ──▶ Cloudflare
+Wikipedia ─────────────────┘   (GitHub Actions)      (in git)
 ```
 
 1. `.github/workflows/refresh.yml` runs `node scripts/update.ts`.
-2. For each team, the script asks Wikipedia's API for the season page and its standings table. The readers are in
-   `src/lib/wiki/`: one for each way the pages write a game log, one for all standings tables.
+2. For each team, the script reads every source it has. It keeps the one with the newest game, and the open file if both
+   are level. If two sources disagree about the record, it says so in `data/status.json`.
 3. It works out the record, place, streak, last ten games and next game, and writes `data/teams/<id>.json`.
-4. The job runs the unit tests, builds the site and checks it. Then it commits.
+4. The job runs the unit tests, builds the site and checks it. A second job, which runs nothing from this repository,
+   commits the result.
 
-**Why Wikipedia:** it covers all ten feeds through one open API, and its licence lets a public site reuse the text. The
-leagues' and broadcasters' own feeds are either undocumented or have terms that bar automated copying. The cost is lag:
-volunteers usually add a final within hours, not minutes.
+| Feed | First source | Second source |
+| --- | --- | --- |
+| Seahawks | [nflverse](https://github.com/nflverse/nflverse-data) games file, updated during game days | Wikipedia |
+| Kraken, Torrent | [SportsDataverse](https://github.com/sportsdataverse) schedule files, built overnight | Wikipedia |
+| Storm, Mariners, Sounders, Reign, UW football and both UW basketball teams | Wikipedia | none |
+
+The readers are in `src/lib/open/` and `src/lib/wiki/`. What they share, such as how a streak is counted, is in
+`src/lib/season.ts`.
+
+**Why these:** they need no key, cost nothing and have open licences. The leagues' and broadcasters' own feeds are either
+undocumented or have terms that bar automated copying. The open licences cover the compilers' work; they cannot grant the
+leagues' own rights. The cost is lag: usually hours, not minutes.
 
 **When a read fails:** the team keeps its last good numbers, and its part of the page says when they are from. The script
-also refuses numbers that do not hold up: a team missing from its own table, a season that got shorter, or a team name
-that does not look like one. `data/status.json` records each feed's last good read.
+also refuses numbers that do not hold up: results that do not add up to the record, a score no game could have, a team
+missing from its own table, a season that got shorter, or a name that does not look like one. One broken team never holds
+up the others. After three days without a good read the workflow fails, which makes GitHub send a mail.
+
+**What it cannot catch:** a believable false edit on Wikipedia, for a team with one source, until someone reverts it.
 
 ### When it runs
 
@@ -36,11 +52,11 @@ Seattle time, set with the `timezone` key of the schedule:
 
 | When | Why |
 | --- | --- |
-| Every day, 5:17 AM | Everything. Always commits, so the time on the page is true. |
+| Every day, 5:17 AM | Everything, after the overnight files are built |
 | Sundays, 2:17 PM and 6:17 PM, September to February | Seahawks day games |
 | Wed, Sat, Sun, Mon and Thu, 10:17 PM | Sounders and Seahawks nights |
 
-The two extra kinds commit only when a team's page has changed. To refresh by hand: **Actions** > **Refresh scores** > **Run
+A run commits when a number has changed, a feed has broken or recovered, or the last commit is 20 hours old. To refresh by hand: **Actions** > **Refresh scores** > **Run
 workflow**.
 
 GitHub turns off schedules in a public repository after 60 days with no activity. The daily commit prevents that.
@@ -73,16 +89,20 @@ Then, inside the dev shell (`direnv allow`, or `nix develop --impure`):
 | `check-site` | Build, then check links, headings and text slips |
 | `test-browser` | Build, then run Bombadil (Linux only) |
 | `nix flake check --impure` | Everything CI runs |
-| `node scripts/update.ts` | Refresh `data/` from the live pages |
-| `node scripts/update.ts --fixtures` | Rebuild `data/` from the saved pages in `tests/fixtures/`, with no network |
+| `node scripts/update.ts` | Refresh `data/` from the live sources |
+| `node scripts/update.ts --fixtures` | Rebuild `data/` from the saved pages and files in `tests/fixtures/`, with no network |
 
 Without Nix: `npm ci && npm run dev`, with the Node version in `.node-version`.
 
 ## Change something
 
-- **Add, drop or move a team:** `src/lib/teams.ts`. `FEEDS` says where each number is read, `PARTS` is the page's order.
+- **Add, drop or move a team:** `src/lib/teams.ts`. `FEEDS` says where each number is read, The page's order
+  is worked out in `src/lib/order.ts` from each part's latest game: the Huskies go by the latest of their three teams, and
+  a tie keeps the order of `PARTS`.
 - **Change a team's look:** `src/styles/parts/<id>.css` holds its colours, type and layout. Its emblem is in
-  `src/components/Emblem.astro`, its chart in `src/components/Chart.astro`.
+  `src/components/Emblem.astro`, its chart in `src/components/Chart.astro`, its wide drawing in `src/components/Scene.astro`. Any two parts can be
+  neighbours, so each has a frame (`--edge`) that stands out from its own background.
+- **Change a fan line:** `data/lore.json`. Each one names its source.
 - **Update the SuperSonics:** `data/sonics.json` is kept by hand. The refresh never touches it. Each line names its source.
 - **A new season:** nothing to do. The script tries next season's page first and moves over once it has a finished game.
 
@@ -96,8 +116,8 @@ trademarks.
 | Check | What it proves |
 | --- | --- |
 | `build`, `astro-check` | The site builds from the lock files, and its types hold |
-| `unit` | The readers, against saved Wikipedia pages: odd rows, late scores, a blanked page, vandalism, no network |
-| `contrast` | Every text colour on every background it sits on meets WCAG 2.2 AA (4.5:1) |
+| `unit` | The readers, against saved pages and files: odd rows, late scores, a blanked page, vandalism, two sources that disagree, no network |
+| `contrast` | Every text colour on every background it sits on meets WCAG 2.2 AA (4.5:1); frames 3:1 |
 | `site-links` | Links, one `h1` a page, titles, no "undefined" or "NaN" |
 | `bombadil` | A browser clicking at random at three window sizes: nine equal parts, nothing cut off, no sideways scroll, no errors, no dead link, every page reached |
 | `csp-output` | No inline script or style, which the site's security policy would block |
@@ -125,6 +145,7 @@ The site starts unlisted. To list it: set `"listed": true` in `site.json`, repla
 ## Licences
 
 The numbers in `data/` and the excerpts in `tests/fixtures/` come from Wikipedia, by its contributors, under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and are shared here under the same licence. The fonts in
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and are shared here under the same licence; and from
+nflverse and SportsDataverse, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cut down and recalculated. The fonts in
 `public/assets/fonts/` are under the SIL Open Font License; each has its licence beside it. The `/credits/` page lists
 every source.

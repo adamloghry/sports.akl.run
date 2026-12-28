@@ -1,8 +1,11 @@
 ---
 // A place kept for a team that does not exist yet. data/sonics.json is kept by hand.
-import { sonics } from "../lib/data";
+import { sonics, status } from "../lib/data";
 import { day } from "../lib/show";
 import Emblem from "./Emblem.astro";
+import Scene from "./Scene.astro";
+
+const days = Math.floor((Date.parse(status.checked) - Date.parse(`${sonics.lastHome.date}T19:00:00Z`)) / 86_400_000);
 ---
 
 <section id="sonics" class="part sonics" aria-labelledby="sonics-name">
@@ -15,6 +18,13 @@ import Emblem from "./Emblem.astro";
     <p class="record">{sonics.headline}</p>
     <p class="place">{sonics.summary}</p>
   </div>
+  <figure>
+    <p class="lore">
+      <b>{days.toLocaleString("en-US")} days</b> since the last home game.
+    </p>
+    <Scene id="sonics" />
+    <p class="sr">{day(sonics.lastHome.date)}, 2008: {sonics.lastHome.what}.</p>
+  </figure>
   <ol class="timeline">
     {
       sonics.timeline.map((t) => (
@@ -27,7 +37,8 @@ import Emblem from "./Emblem.astro";
   <p class="alltime"><b>{sonics.record.text}</b> {sonics.record.label}. {sonics.keeps}</p>
   <footer>
     <p>
-      From {
+      From{" "}
+      {
         sonics.sources.map((s, i) => (
           <>
             {i ? ", " : null}

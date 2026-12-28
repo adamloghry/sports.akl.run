@@ -1,15 +1,15 @@
 {
   "id": "sounders",
   "season": "2026",
-  "complete": true,
   "standing": {
     "record": "12–12–10",
-    "recordText": "12 wins, 12 losses, 10 ties",
+    "recordText": "12 wins, 12 losses, 10 draws",
+    "recordKey": "W–L–D",
     "gamesPlayed": 34,
     "place": "8th in the West",
     "detail": "46 points"
   },
-  "streak": "D1",
+  "streak": "L1",
   "recent": [
     {
       "date": "2026-09-26",
@@ -100,8 +100,9 @@
       "note": "Wild card",
       "us": 1,
       "them": 1,
-      "result": "D",
-      "pens": "2–4"
+      "result": "L",
+      "pens": "2–4",
+      "playoff": true
     }
   ],
   "next": {
@@ -158,14 +159,14 @@
   "sources": [
     {
       "title": "2026 Seattle Sounders FC season",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2026_Seattle_Sounders_FC_season&oldid=1393180487",
-      "revision": 1393180487,
       "edited": "2026-12-24T21:25:51Z"
     },
     {
       "title": "2027 Seattle Sounders FC season",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2027_Seattle_Sounders_FC_season&oldid=1393180251",
-      "revision": 1393180251,
       "edited": "2026-12-24T21:23:43Z"
     }
   ]

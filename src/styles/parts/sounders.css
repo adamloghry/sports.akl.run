@@ -6,6 +6,7 @@
   src: url("/assets/fonts/Unbounded-700.woff2") format("woff2");
 }
 .sounders {
+  --edge: #04203a;
   --bg: #2dc84d;
   --ink: #04203a;
   --soft: #052c40;
@@ -15,8 +16,11 @@
   --mine-ink: #7bf597;
 }
 .part.sounders {
-  background-image: linear-gradient(90deg, #26b545 50%, transparent 50%);
-  background-size: 14px 100%;
+  background-image:
+    linear-gradient(transparent 34%, #2dc84d 46%), linear-gradient(90deg, #26b545 50%, transparent 50%);
+  background-size:
+    100% 100%,
+    14px 100%;
 }
 .sounders h2 {
   font:
@@ -74,4 +78,30 @@
 }
 .sounders .mark {
   border-radius: 6px;
+}
+.scarf .fringe {
+  fill: none;
+  stroke: #04203a;
+  stroke-width: 3;
+}
+.scarf .wool {
+  fill: #04203a;
+}
+.scarf .stripe {
+  fill: #ffffff;
+}
+.scarf .knit {
+  fill: #7bf597;
+}
+.scarf .arm {
+  fill: #0b4a86;
+}
+.scarf .hand {
+  fill: #ffffff;
+  stroke: #04203a;
+  stroke-width: 1.5;
+}
+.scarf .finger {
+  stroke: #04203a;
+  stroke-width: 1.5;
 }

@@ -62,7 +62,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    16px/1.45 "Instrument Sans",
+    1rem/1.45 "Instrument Sans",
     system-ui,
     sans-serif;
   overflow-wrap: break-word;
@@ -195,6 +195,11 @@ abbr[title] {
 }
 .soon time {
   color: var(--soft);
+}
+.broken {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
 }
 .mast ul {
   list-style: none;

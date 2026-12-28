@@ -1,8 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { sonics, team } from "../lib/data";
+import { lore, sonics, team } from "../lib/data";
 import { day, moment } from "../lib/show";
 import { FEEDS } from "../lib/teams";
+
+const { checked: loreChecked, ...told } = lore;
+const stories = Object.values(told).flatMap((t) => t.sources);
 
 // Every source a number on the page comes from. The list follows the data, so it cannot fall behind.
 const pages = FEEDS.flatMap((f) => team(f.id).sources);
@@ -32,11 +35,20 @@ const fonts = [
 
   <h2 id="sources">Scores, schedules and standings</h2>
   <p>
-    The numbers are read from the Wikipedia pages below, written by Wikipedia’s volunteers and shared under{" "}
-    <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>. This site
-    picks out the results and works out streaks, margins and conference places from them. The data files in this site’s
-    repository are shared under the same license. Each link opens the exact version that was read.
+    The Seahawks’ numbers come from <a href="https://github.com/nflverse/nflverse-data" rel="noopener noreferrer">nflverse</a>,
+    and the Kraken’s and the Torrent’s from{" "}
+    <a href="https://github.com/sportsdataverse/sportsdataverse-data" rel="noopener noreferrer">SportsDataverse</a>, both
+    under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. This site works out the
+    records and standings from the games in those files. Level teams share a place, because the leagues’ own tie-break rules
+    are not applied.
   </p>
+  <p>
+    The other teams, and any that the files above cannot give, come from Wikipedia, written by its volunteers and shared under{" "}
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>. Each link opens the
+    exact version whose results were read. The standings inside a season page are a shared table that is edited on its own, so
+    an old version of the page may show a newer table.
+  </p>
+  <p>This site’s own data files are shared under CC BY-SA 4.0 too.</p>
   <ul>
     {
       pages.map((p) => (
@@ -44,7 +56,7 @@ const fonts = [
           <a href={p.url} rel="noopener noreferrer">
             {p.title}
           </a>
-          , last edited {moment(p.edited)} Pacific
+          , {p.publisher}{p.edited ? `, last changed ${moment(p.edited)} Pacific` : null}
         </li>
       ))
     }
@@ -59,6 +71,21 @@ const fonts = [
             {s.title}
           </a>
           , {s.publisher}. Checked {day(s.checked)}, {s.checked.slice(0, 4)}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="stories">Fan traditions and moments</h2>
+  <p>Checked {day(loreChecked)}, {loreChecked.slice(0, 4)}.</p>
+  <ul>
+    {
+      stories.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer">
+            {s.title}
+          </a>
+          , {s.publisher}
         </li>
       ))
     }

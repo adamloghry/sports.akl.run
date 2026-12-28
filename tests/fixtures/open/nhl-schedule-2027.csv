@@ -1,0 +1,561 @@
+game_id,game_type,game_date,game_time,home_team_name,away_team_name,home_score,away_score,game_state
+2026021331,R,2027-04-10,2027-04-10T20:00:00Z,San Jose Sharks,Anaheim Ducks,,,FUT
+2026021336,R,2027-04-10,2027-04-10T22:00:00Z,Chicago Blackhawks,Seattle Kraken,,,FUT
+2026021342,R,2027-04-10,2027-04-11T02:00:00Z,Calgary Flames,Vancouver Canucks,,,FUT
+2026021343,R,2027-04-10,2027-04-11T02:00:00Z,Edmonton Oilers,Winnipeg Jets,,,FUT
+2026021344,R,2027-04-10,2027-04-11T02:30:00Z,Vegas Golden Knights,Los Angeles Kings,,,FUT
+2026021327,R,2027-04-09,2027-04-09T23:00:00Z,Winnipeg Jets,Vancouver Canucks,,,FUT
+2026021321,R,2027-04-08,2027-04-09T00:00:00Z,St. Louis Blues,Seattle Kraken,,,FUT
+2026021322,R,2027-04-08,2027-04-09T01:00:00Z,Calgary Flames,Colorado Avalanche,,,FUT
+2026021323,R,2027-04-08,2027-04-09T02:00:00Z,San Jose Sharks,Minnesota Wild,,,FUT
+2026021324,R,2027-04-08,2027-04-09T02:00:00Z,Los Angeles Kings,Vegas Golden Knights,,,FUT
+2026021314,R,2027-04-07,2027-04-08T00:00:00Z,Winnipeg Jets,Edmonton Oilers,,,FUT
+2026021307,R,2027-04-06,2027-04-07T00:00:00Z,Nashville Predators,Seattle Kraken,,,FUT
+2026021309,R,2027-04-06,2027-04-07T02:00:00Z,Vancouver Canucks,Colorado Avalanche,,,FUT
+2026021310,R,2027-04-06,2027-04-07T02:30:00Z,Vegas Golden Knights,St. Louis Blues,,,FUT
+2026021311,R,2027-04-06,2027-04-07T02:15:00Z,Anaheim Ducks,Los Angeles Kings,,,FUT
+2026021299,R,2027-04-05,2027-04-06T00:00:00Z,Dallas Stars,Seattle Kraken,,,FUT
+2026021301,R,2027-04-05,2027-04-06T01:30:00Z,Edmonton Oilers,Calgary Flames,,,FUT
+2026021295,R,2027-04-04,2027-04-05T01:30:00Z,San Jose Sharks,St. Louis Blues,,,FUT
+2026021279,R,2027-04-03,2027-04-03T19:30:00Z,Nashville Predators,Calgary Flames,,,FUT
+2026021284,R,2027-04-03,2027-04-03T23:00:00Z,Seattle Kraken,Winnipeg Jets,,,FUT
+2026021286,R,2027-04-03,2027-04-04T02:00:00Z,Utah Mammoth,Vegas Golden Knights,,,FUT
+2026021287,R,2027-04-03,2027-04-04T02:00:00Z,Vancouver Canucks,San Jose Sharks,,,FUT
+2026021288,R,2027-04-03,2027-04-04T02:00:00Z,Anaheim Ducks,Edmonton Oilers,,,FUT
+2026021289,R,2027-04-03,2027-04-04T02:30:00Z,Los Angeles Kings,St. Louis Blues,,,FUT
+2026021275,R,2027-04-02,2027-04-03T01:00:00Z,Colorado Avalanche,Los Angeles Kings,,,FUT
+2026021276,R,2027-04-02,2027-04-03T02:00:00Z,Vegas Golden Knights,Edmonton Oilers,,,FUT
+2026021269,R,2027-04-01,2027-04-02T00:00:00Z,St. Louis Blues,Calgary Flames,,,FUT
+2026021271,R,2027-04-01,2027-04-02T01:00:00Z,Utah Mammoth,Anaheim Ducks,,,FUT
+2026021260,R,2027-03-31,2027-04-01T00:30:00Z,Edmonton Oilers,San Jose Sharks,,,FUT
+2026021261,R,2027-03-31,2027-04-01T02:00:00Z,Los Angeles Kings,Winnipeg Jets,,,FUT
+2026021262,R,2027-03-31,2027-04-01T02:30:00Z,Vegas Golden Knights,Vancouver Canucks,,,FUT
+2026021256,R,2027-03-30,2027-03-31T00:00:00Z,Dallas Stars,Calgary Flames,,,FUT
+2026021257,R,2027-03-30,2027-03-31T01:40:00Z,Seattle Kraken,Utah Mammoth,,,FUT
+2026021258,R,2027-03-30,2027-03-31T02:00:00Z,Anaheim Ducks,Colorado Avalanche,,,FUT
+2026021246,R,2027-03-29,2027-03-30T01:30:00Z,Los Angeles Kings,Vancouver Canucks,,,FUT
+2026021247,R,2027-03-29,2027-03-30T02:00:00Z,San Jose Sharks,Colorado Avalanche,,,FUT
+2026021240,R,2027-03-28,2027-03-28T18:00:00Z,Chicago Blackhawks,Seattle Kraken,,,FUT
+2026021227,R,2027-03-27,2027-03-27T19:30:00Z,Edmonton Oilers,Los Angeles Kings,,,FUT
+2026021228,R,2027-03-27,2027-03-27T18:00:00Z,Minnesota Wild,Seattle Kraken,,,FUT
+2026021229,R,2027-03-27,2027-03-27T20:00:00Z,Vancouver Canucks,Anaheim Ducks,,,FUT
+2026021239,R,2027-03-27,2027-03-28T02:00:00Z,Calgary Flames,Vegas Golden Knights,,,FUT
+2026021226,R,2027-03-26,2027-03-27T01:00:00Z,Utah Mammoth,San Jose Sharks,,,FUT
+2026021220,R,2027-03-25,2027-03-26T01:00:00Z,Minnesota Wild,Edmonton Oilers,,,FUT
+2026021221,R,2027-03-25,2027-03-26T01:00:00Z,Calgary Flames,Los Angeles Kings,,,FUT
+2026021222,R,2027-03-25,2027-03-26T01:40:00Z,Seattle Kraken,Anaheim Ducks,,,FUT
+2026021223,R,2027-03-25,2027-03-26T02:00:00Z,Vancouver Canucks,Vegas Golden Knights,,,FUT
+2026021210,R,2027-03-24,2027-03-25T02:00:00Z,San Jose Sharks,Anaheim Ducks,,,FUT
+2026021205,R,2027-03-23,2027-03-24T01:00:00Z,Calgary Flames,Edmonton Oilers,,,FUT
+2026021206,R,2027-03-23,2027-03-24T01:40:00Z,Seattle Kraken,Vegas Golden Knights,,,FUT
+2026021207,R,2027-03-23,2027-03-24T02:00:00Z,Vancouver Canucks,Los Angeles Kings,,,FUT
+2026021195,R,2027-03-22,2027-03-23T02:00:00Z,Anaheim Ducks,San Jose Sharks,,,FUT
+2026021190,R,2027-03-21,2027-03-22T00:00:00Z,Calgary Flames,St. Louis Blues,,,FUT
+2026021191,R,2027-03-21,2027-03-22T00:00:00Z,Seattle Kraken,Los Angeles Kings,,,FUT
+2026021192,R,2027-03-21,2027-03-22T01:00:00Z,Vancouver Canucks,Edmonton Oilers,,,FUT
+2026021177,R,2027-03-20,2027-03-20T19:30:00Z,Edmonton Oilers,Dallas Stars,,,FUT
+2026021183,R,2027-03-20,2027-03-21T02:00:00Z,Vancouver Canucks,St. Louis Blues,,,FUT
+2026021184,R,2027-03-20,2027-03-21T02:30:00Z,Anaheim Ducks,Vegas Golden Knights,,,FUT
+2026021185,R,2027-03-20,2027-03-21T02:30:00Z,San Jose Sharks,Carolina Hurricanes,,,FUT
+2026021171,R,2027-03-19,2027-03-20T00:00:00Z,Minnesota Wild,Calgary Flames,,,FUT
+2026021173,R,2027-03-19,2027-03-20T02:00:00Z,Seattle Kraken,Colorado Avalanche,,,FUT
+2026021167,R,2027-03-18,2027-03-19T00:00:00Z,Winnipeg Jets,San Jose Sharks,,,FUT
+2026021168,R,2027-03-18,2027-03-19T01:00:00Z,Edmonton Oilers,St. Louis Blues,,,FUT
+2026021169,R,2027-03-18,2027-03-19T02:00:00Z,Anaheim Ducks,Utah Mammoth,,,FUT
+2026021170,R,2027-03-18,2027-03-19T02:00:00Z,Los Angeles Kings,Carolina Hurricanes,,,FUT
+2026021157,R,2027-03-17,2027-03-18T01:30:00Z,Calgary Flames,Dallas Stars,,,FUT
+2026021158,R,2027-03-17,2027-03-18T02:00:00Z,Vancouver Canucks,Nashville Predators,,,FUT
+2026021159,R,2027-03-17,2027-03-18T02:00:00Z,Vegas Golden Knights,Seattle Kraken,,,FUT
+2026021151,R,2027-03-16,2027-03-17T00:00:00Z,Chicago Blackhawks,San Jose Sharks,,,FUT
+2026021152,R,2027-03-16,2027-03-17T02:30:00Z,Anaheim Ducks,Carolina Hurricanes,,,FUT
+2026021153,R,2027-03-16,2027-03-17T02:00:00Z,Los Angeles Kings,Winnipeg Jets,,,FUT
+2026021140,R,2027-03-15,2027-03-15T23:00:00Z,Buffalo Sabres,San Jose Sharks,,,FUT
+2026021143,R,2027-03-15,2027-03-16T01:30:00Z,Colorado Avalanche,Edmonton Oilers,,,FUT
+2026021144,R,2027-03-15,2027-03-16T01:30:00Z,Calgary Flames,Nashville Predators,,,FUT
+2026021145,R,2027-03-15,2027-03-16T01:40:00Z,Seattle Kraken,St. Louis Blues,,,FUT
+2026021146,R,2027-03-15,2027-03-16T02:00:00Z,Vegas Golden Knights,Winnipeg Jets,,,FUT
+2026021135,R,2027-03-14,2027-03-14T20:30:00Z,Chicago Blackhawks,Anaheim Ducks,,,FUT
+2026021136,R,2027-03-14,2027-03-14T21:00:00Z,Ottawa Senators,Vancouver Canucks,,,FUT
+2026021123,R,2027-03-13,2027-03-13T23:30:00Z,St. Louis Blues,Anaheim Ducks,,,FUT
+2026021124,R,2027-03-13,2027-03-14T00:00:00Z,Boston Bruins,Calgary Flames,,,FUT
+2026021125,R,2027-03-13,2027-03-14T00:00:00Z,Toronto Maple Leafs,Vancouver Canucks,,,FUT
+2026021129,R,2027-03-13,2027-03-14T00:00:00Z,Columbus Blue Jackets,San Jose Sharks,,,FUT
+2026021131,R,2027-03-13,2027-03-14T02:00:00Z,Los Angeles Kings,Dallas Stars,,,FUT
+2026021132,R,2027-03-13,2027-03-14T03:00:00Z,Vegas Golden Knights,New York Rangers,,,FUT
+2026021133,R,2027-03-13,2027-03-14T03:00:00Z,Seattle Kraken,Edmonton Oilers,,,FUT
+2026021119,R,2027-03-12,2027-03-13T00:00:00Z,Carolina Hurricanes,Calgary Flames,,,FUT
+2026021110,R,2027-03-11,2027-03-12T00:00:00Z,Columbus Blue Jackets,Vancouver Canucks,,,FUT
+2026021111,R,2027-03-11,2027-03-12T01:00:00Z,St. Louis Blues,San Jose Sharks,,,FUT
+2026021113,R,2027-03-11,2027-03-12T01:00:00Z,Edmonton Oilers,Nashville Predators,,,FUT
+2026021115,R,2027-03-11,2027-03-12T02:30:00Z,Seattle Kraken,Los Angeles Kings,,,FUT
+2026021116,R,2027-03-11,2027-03-12T03:00:00Z,Vegas Golden Knights,Philadelphia Flyers,,,FUT
+2026021106,R,2027-03-10,2027-03-11T01:00:00Z,Dallas Stars,Anaheim Ducks,,,FUT
+2026021092,R,2027-03-09,2027-03-10T00:00:00Z,Buffalo Sabres,Vancouver Canucks,,,FUT
+2026021096,R,2027-03-09,2027-03-10T00:00:00Z,Washington Capitals,Calgary Flames,,,FUT
+2026021100,R,2027-03-09,2027-03-10T01:00:00Z,Edmonton Oilers,Los Angeles Kings,,,FUT
+2026021103,R,2027-03-09,2027-03-10T03:30:00Z,Vegas Golden Knights,San Jose Sharks,,,FUT
+2026021089,R,2027-03-08,2027-03-09T00:00:00Z,Boston Bruins,Seattle Kraken,,,FUT
+2026021083,R,2027-03-07,2027-03-07T19:00:00Z,Winnipeg Jets,Calgary Flames,,,FUT
+2026021084,R,2027-03-07,2027-03-07T21:00:00Z,Los Angeles Kings,Colorado Avalanche,,,FUT
+2026021086,R,2027-03-07,2027-03-08T00:00:00Z,New York Rangers,Vegas Golden Knights,,,FUT
+2026021087,R,2027-03-07,2027-03-08T01:00:00Z,Anaheim Ducks,Columbus Blue Jackets,,,FUT
+2026021073,R,2027-03-06,2027-03-06T20:00:00Z,Ottawa Senators,Seattle Kraken,,,FUT
+2026021074,R,2027-03-06,2027-03-07T00:00:00Z,Montréal Canadiens,Vancouver Canucks,,,FUT
+2026021078,R,2027-03-06,2027-03-07T03:00:00Z,Edmonton Oilers,Chicago Blackhawks,,,FUT
+2026021079,R,2027-03-06,2027-03-07T03:00:00Z,San Jose Sharks,Tampa Bay Lightning,,,FUT
+2026021063,R,2027-03-05,2027-03-06T00:00:00Z,New Jersey Devils,Vegas Golden Knights,,,FUT
+2026021067,R,2027-03-05,2027-03-06T01:00:00Z,Calgary Flames,Chicago Blackhawks,,,FUT
+2026021068,R,2027-03-05,2027-03-06T03:00:00Z,Anaheim Ducks,Tampa Bay Lightning,,,FUT
+2026021069,R,2027-03-05,2027-03-06T03:00:00Z,Los Angeles Kings,Columbus Blue Jackets,,,FUT
+2026021070,R,2027-03-05,2027-03-06T03:00:00Z,San Jose Sharks,Colorado Avalanche,,,FUT
+2026021057,R,2027-03-04,2027-03-05T00:00:00Z,Montréal Canadiens,Seattle Kraken,,,FUT
+2026021061,R,2027-03-04,2027-03-05T00:00:00Z,New York Islanders,Vegas Golden Knights,,,FUT
+2026021048,R,2027-03-03,2027-03-03T23:30:00Z,Toronto Maple Leafs,Seattle Kraken,,,FUT
+2026021052,R,2027-03-03,2027-03-04T01:30:00Z,Calgary Flames,Edmonton Oilers,,,FUT
+2026021053,R,2027-03-03,2027-03-04T03:00:00Z,Vancouver Canucks,Chicago Blackhawks,,,FUT
+2026021054,R,2027-03-03,2027-03-04T03:00:00Z,Los Angeles Kings,Tampa Bay Lightning,,,FUT
+2026021055,R,2027-03-03,2027-03-04T03:00:00Z,San Jose Sharks,Columbus Blue Jackets,,,FUT
+2026021046,R,2027-03-02,2027-03-03T00:00:00Z,Philadelphia Flyers,Vegas Golden Knights,,,FUT
+2026021039,R,2027-03-01,2027-03-02T00:00:00Z,Winnipeg Jets,Seattle Kraken,,,FUT
+2026021040,R,2027-03-01,2027-03-02T01:30:00Z,Chicago Blackhawks,Edmonton Oilers,,,FUT
+2026021041,R,2027-03-01,2027-03-02T03:00:00Z,Los Angeles Kings,Anaheim Ducks,,,FUT
+2026021042,R,2027-03-01,2027-03-02T03:00:00Z,San Jose Sharks,Montréal Canadiens,,,FUT
+2026021020,R,2027-02-27,2027-02-27T20:00:00Z,Dallas Stars,Edmonton Oilers,,,FUT
+2026021023,R,2027-02-27,2027-02-28T00:00:00Z,Philadelphia Flyers,San Jose Sharks,,,FUT
+2026021027,R,2027-02-27,2027-02-28T00:00:00Z,Anaheim Ducks,Montréal Canadiens,,,FUT
+2026021028,R,2027-02-27,2027-02-28T00:00:00Z,Seattle Kraken,Winnipeg Jets,,,FUT
+2026021029,R,2027-02-27,2027-02-28T01:00:00Z,Nashville Predators,Los Angeles Kings,,,FUT
+2026021030,R,2027-02-27,2027-02-28T03:00:00Z,Vancouver Canucks,Calgary Flames,,,FUT
+2026021016,R,2027-02-26,2027-02-27T01:00:00Z,Chicago Blackhawks,Los Angeles Kings,,,FUT
+2026021018,R,2027-02-26,2027-02-27T02:00:00Z,Vegas Golden Knights,Anaheim Ducks,,,FUT
+2026021006,R,2027-02-25,2027-02-26T00:00:00Z,Carolina Hurricanes,San Jose Sharks,,,FUT
+2026021008,R,2027-02-25,2027-02-26T01:00:00Z,St. Louis Blues,Vancouver Canucks,,,FUT
+2026021009,R,2027-02-25,2027-02-26T01:00:00Z,Nashville Predators,Edmonton Oilers,,,FUT
+2026021000,R,2027-02-24,2027-02-25T01:00:00Z,Utah Mammoth,Calgary Flames,,,FUT
+2026021001,R,2027-02-24,2027-02-25T02:30:00Z,Vegas Golden Knights,Florida Panthers,,,FUT
+2026021002,R,2027-02-24,2027-02-25T03:00:00Z,Anaheim Ducks,Seattle Kraken,,,FUT
+2026021003,R,2027-02-24,2027-02-25T03:00:00Z,Los Angeles Kings,Montréal Canadiens,,,FUT
+2026020992,R,2027-02-23,2027-02-24T00:00:00Z,Tampa Bay Lightning,San Jose Sharks,,,FUT
+2026020997,R,2027-02-23,2027-02-24T01:00:00Z,Dallas Stars,Vancouver Canucks,,,FUT
+2026020988,R,2027-02-22,2027-02-23T00:30:00Z,Edmonton Oilers,Ottawa Senators,,,FUT
+2026020989,R,2027-02-22,2027-02-23T02:00:00Z,Colorado Avalanche,Vegas Golden Knights,,,FUT
+2026020990,R,2027-02-22,2027-02-23T02:40:00Z,Seattle Kraken,Boston Bruins,,,FUT
+2026020980,R,2027-02-21,2027-02-21T23:00:00Z,Florida Panthers,San Jose Sharks,,,FUT
+2026020984,R,2027-02-21,2027-02-22T00:00:00Z,Calgary Flames,Ottawa Senators,,,FUT
+2026020985,R,2027-02-21,2027-02-22T01:00:00Z,Vancouver Canucks,Boston Bruins,,,FUT
+2026020970,R,2027-02-20,2027-02-20T22:00:00Z,Florida Panthers,Anaheim Ducks,,,FUT
+2026020974,R,2027-02-20,2027-02-21T01:00:00Z,Dallas Stars,Vegas Golden Knights,,,FUT
+2026020975,R,2027-02-20,2027-02-21T03:00:00Z,Vancouver Canucks,Colorado Avalanche,,,FUT
+2026020976,R,2027-02-20,2027-02-21T03:30:00Z,Los Angeles Kings,Seattle Kraken,,,FUT
+2026020961,R,2027-02-19,2027-02-20T00:00:00Z,Washington Capitals,San Jose Sharks,,,FUT
+2026020964,R,2027-02-19,2027-02-20T01:00:00Z,Calgary Flames,Pittsburgh Penguins,,,FUT
+2026020965,R,2027-02-19,2027-02-20T01:00:00Z,Edmonton Oilers,Boston Bruins,,,FUT
+2026020966,R,2027-02-19,2027-02-20T02:00:00Z,Utah Mammoth,Seattle Kraken,,,FUT
+2026020953,R,2027-02-18,2027-02-19T00:00:00Z,Tampa Bay Lightning,Anaheim Ducks,,,FUT
+2026020958,R,2027-02-18,2027-02-19T01:00:00Z,Minnesota Wild,Los Angeles Kings,,,FUT
+2026020959,R,2027-02-18,2027-02-19T02:00:00Z,Vancouver Canucks,Ottawa Senators,,,FUT
+2026020960,R,2027-02-18,2027-02-19T03:00:00Z,Vegas Golden Knights,Columbus Blue Jackets,,,FUT
+2026020946,R,2027-02-17,2027-02-18T00:30:00Z,Winnipeg Jets,Los Angeles Kings,,,FUT
+2026020948,R,2027-02-17,2027-02-18T02:00:00Z,Calgary Flames,Boston Bruins,,,FUT
+2026020949,R,2027-02-17,2027-02-18T02:00:00Z,Edmonton Oilers,Colorado Avalanche,,,FUT
+2026020950,R,2027-02-17,2027-02-18T02:40:00Z,Seattle Kraken,Ottawa Senators,,,FUT
+2026020941,R,2027-02-16,2027-02-17T00:00:00Z,Washington Capitals,Anaheim Ducks,,,FUT
+2026020944,R,2027-02-16,2027-02-17T02:00:00Z,Vancouver Canucks,Pittsburgh Penguins,,,FUT
+2026020929,R,2027-02-15,2027-02-15T19:00:00Z,Boston Bruins,Anaheim Ducks,,,FUT
+2026020933,R,2027-02-15,2027-02-15T21:00:00Z,Seattle Kraken,Pittsburgh Penguins,,,FUT
+2026020935,R,2027-02-15,2027-02-16T00:30:00Z,San Jose Sharks,Winnipeg Jets,,,FUT
+2026020937,R,2027-02-15,2027-02-16T03:00:00Z,Vegas Golden Knights,Detroit Red Wings,,,FUT
+2026020938,R,2027-02-15,2027-02-16T03:00:00Z,Los Angeles Kings,Calgary Flames,,,FUT
+2026020913,R,2027-02-13,2027-02-13T18:00:00Z,Nashville Predators,Anaheim Ducks,,,FUT
+2026020914,R,2027-02-13,2027-02-13T21:00:00Z,San Jose Sharks,Detroit Red Wings,,,FUT
+2026020916,R,2027-02-13,2027-02-13T23:00:00Z,Los Angeles Kings,Chicago Blackhawks,,,FUT
+2026020922,R,2027-02-13,2027-02-14T00:00:00Z,Edmonton Oilers,Pittsburgh Penguins,,,FUT
+2026020924,R,2027-02-13,2027-02-14T03:00:00Z,Vancouver Canucks,Winnipeg Jets,,,FUT
+2026020925,R,2027-02-13,2027-02-14T03:00:00Z,Vegas Golden Knights,Calgary Flames,,,FUT
+2026020926,R,2027-02-13,2027-02-14T03:00:00Z,Seattle Kraken,St. Louis Blues,,,FUT
+2026020910,R,2027-02-12,2027-02-13T01:00:00Z,Edmonton Oilers,St. Louis Blues,,,FUT
+2026020911,R,2027-02-12,2027-02-13T02:00:00Z,Utah Mammoth,Calgary Flames,,,FUT
+2026020905,R,2027-02-11,2027-02-12T03:00:00Z,Anaheim Ducks,Chicago Blackhawks,,,FUT
+2026020906,R,2027-02-11,2027-02-12T03:00:00Z,Los Angeles Kings,Detroit Red Wings,,,FUT
+2026020902,R,2027-02-10,2027-02-11T03:00:00Z,San Jose Sharks,Chicago Blackhawks,,,FUT
+2026020899,R,2027-02-09,2027-02-10T01:00:00Z,St. Louis Blues,Los Angeles Kings,,,FUT
+2026020900,R,2027-02-09,2027-02-10T03:00:00Z,Anaheim Ducks,Detroit Red Wings,,,FUT
+2026020896,R,2027-02-08,2027-02-09T01:00:00Z,Dallas Stars,Los Angeles Kings,,,FUT
+2026020891,R,2027-02-03,2027-02-04T02:00:00Z,Calgary Flames,Utah Mammoth,,,FUT
+2026020892,R,2027-02-03,2027-02-04T02:00:00Z,Edmonton Oilers,Vegas Golden Knights,,,FUT
+2026020893,R,2027-02-03,2027-02-04T02:00:00Z,Vancouver Canucks,New Jersey Devils,,,FUT
+2026020894,R,2027-02-03,2027-02-04T02:40:00Z,Seattle Kraken,Montréal Canadiens,,,FUT
+2026020882,R,2027-02-01,2027-02-02T00:30:00Z,Calgary Flames,Vegas Golden Knights,,,FUT
+2026020883,R,2027-02-01,2027-02-02T01:30:00Z,Vancouver Canucks,Montréal Canadiens,,,FUT
+2026020879,R,2027-01-31,2027-01-31T21:00:00Z,Seattle Kraken,New Jersey Devils,,,FUT
+2026020865,R,2027-01-30,2027-01-30T20:30:00Z,St. Louis Blues,Vancouver Canucks,,,FUT
+2026020866,R,2027-01-30,2027-01-30T20:30:00Z,Calgary Flames,New Jersey Devils,,,FUT
+2026020867,R,2027-01-30,2027-01-30T21:00:00Z,San Jose Sharks,Chicago Blackhawks,,,FUT
+2026020872,R,2027-01-30,2027-01-31T00:00:00Z,Carolina Hurricanes,Los Angeles Kings,,,FUT
+2026020874,R,2027-01-30,2027-01-31T00:00:00Z,Edmonton Oilers,Montréal Canadiens,,,FUT
+2026020876,R,2027-01-30,2027-01-31T03:00:00Z,Vegas Golden Knights,Washington Capitals,,,FUT
+2026020877,R,2027-01-30,2027-01-31T03:00:00Z,Anaheim Ducks,Nashville Predators,,,FUT
+2026020850,R,2027-01-28,2027-01-29T00:30:00Z,Philadelphia Flyers,Los Angeles Kings,,,FUT
+2026020854,R,2027-01-28,2027-01-29T01:00:00Z,Dallas Stars,Vancouver Canucks,,,FUT
+2026020855,R,2027-01-28,2027-01-29T01:00:00Z,Calgary Flames,Montréal Canadiens,,,FUT
+2026020856,R,2027-01-28,2027-01-29T02:00:00Z,Edmonton Oilers,New Jersey Devils,,,FUT
+2026020857,R,2027-01-28,2027-01-29T01:00:00Z,Minnesota Wild,Seattle Kraken,,,FUT
+2026020858,R,2027-01-28,2027-01-29T03:00:00Z,Vegas Golden Knights,Buffalo Sabres,,,FUT
+2026020859,R,2027-01-28,2027-01-29T03:00:00Z,Anaheim Ducks,Chicago Blackhawks,,,FUT
+2026020860,R,2027-01-28,2027-01-29T03:00:00Z,San Jose Sharks,Nashville Predators,,,FUT
+2026020835,R,2027-01-26,2027-01-27T00:00:00Z,Toronto Maple Leafs,Calgary Flames,,,FUT
+2026020837,R,2027-01-26,2027-01-27T00:00:00Z,Tampa Bay Lightning,Los Angeles Kings,,,FUT
+2026020838,R,2027-01-26,2027-01-27T00:00:00Z,New Jersey Devils,Seattle Kraken,,,FUT
+2026020842,R,2027-01-26,2027-01-27T01:00:00Z,Nashville Predators,Vegas Golden Knights,,,FUT
+2026020843,R,2027-01-26,2027-01-27T01:00:00Z,Dallas Stars,Anaheim Ducks,,,FUT
+2026020844,R,2027-01-26,2027-01-27T01:00:00Z,Minnesota Wild,Vancouver Canucks,,,FUT
+2026020845,R,2027-01-26,2027-01-27T02:00:00Z,Colorado Avalanche,Edmonton Oilers,,,FUT
+2026020831,R,2027-01-25,2027-01-26T00:00:00Z,New York Rangers,Seattle Kraken,,,FUT
+2026020825,R,2027-01-24,2027-01-24T22:00:00Z,Columbus Blue Jackets,Anaheim Ducks,,,FUT
+2026020827,R,2027-01-24,2027-01-24T23:00:00Z,Florida Panthers,Los Angeles Kings,,,FUT
+2026020829,R,2027-01-24,2027-01-25T00:00:00Z,Chicago Blackhawks,Vegas Golden Knights,,,FUT
+2026020814,R,2027-01-23,2027-01-23T22:00:00Z,Nashville Predators,Los Angeles Kings,,,FUT
+2026020815,R,2027-01-23,2027-01-24T00:00:00Z,Montréal Canadiens,Calgary Flames,,,FUT
+2026020816,R,2027-01-23,2027-01-24T00:00:00Z,Pittsburgh Penguins,Vancouver Canucks,,,FUT
+2026020817,R,2027-01-23,2027-01-24T00:00:00Z,Carolina Hurricanes,Anaheim Ducks,,,FUT
+2026020819,R,2027-01-23,2027-01-24T00:30:00Z,New York Islanders,Seattle Kraken,,,FUT
+2026020823,R,2027-01-23,2027-01-24T03:00:00Z,San Jose Sharks,Edmonton Oilers,,,FUT
+2026020809,R,2027-01-22,2027-01-23T01:00:00Z,Chicago Blackhawks,Vancouver Canucks,,,FUT
+2026020811,R,2027-01-22,2027-01-23T03:00:00Z,Vegas Golden Knights,Boston Bruins,,,FUT
+2026020798,R,2027-01-21,2027-01-22T00:00:00Z,Buffalo Sabres,Seattle Kraken,,,FUT
+2026020803,R,2027-01-21,2027-01-22T00:00:00Z,Pittsburgh Penguins,Anaheim Ducks,,,FUT
+2026020804,R,2027-01-21,2027-01-22T00:00:00Z,Columbus Blue Jackets,Calgary Flames,,,FUT
+2026020807,R,2027-01-21,2027-01-22T03:00:00Z,Los Angeles Kings,Edmonton Oilers,,,FUT
+2026020792,R,2027-01-20,2027-01-20T19:00:00Z,Nashville Predators,Vancouver Canucks,,,FUT
+2026020797,R,2027-01-20,2027-01-21T03:00:00Z,Vegas Golden Knights,Edmonton Oilers,,,FUT
+2026020786,R,2027-01-19,2027-01-20T00:00:00Z,Detroit Red Wings,Anaheim Ducks,,,FUT
+2026020791,R,2027-01-19,2027-01-20T03:00:00Z,Los Angeles Kings,Seattle Kraken,,,FUT
+2026020779,R,2027-01-18,2027-01-18T20:00:00Z,Colorado Avalanche,Vancouver Canucks,,,FUT
+2026020781,R,2027-01-18,2027-01-18T21:00:00Z,San Jose Sharks,Utah Mammoth,,,FUT
+2026020782,R,2027-01-18,2027-01-18T21:00:00Z,Seattle Kraken,Columbus Blue Jackets,,,FUT
+2026020785,R,2027-01-18,2027-01-19T01:30:00Z,Chicago Blackhawks,Calgary Flames,,,FUT
+2026020774,R,2027-01-17,2027-01-17T23:00:00Z,Carolina Hurricanes,Vegas Golden Knights,,,FUT
+2026020775,R,2027-01-17,2027-01-18T00:00:00Z,Edmonton Oilers,Winnipeg Jets,,,FUT
+2026020760,R,2027-01-16,2027-01-16T23:00:00Z,Florida Panthers,Vegas Golden Knights,,,FUT
+2026020768,R,2027-01-16,2027-01-17T00:00:00Z,Winnipeg Jets,Anaheim Ducks,,,FUT
+2026020769,R,2027-01-16,2027-01-17T03:00:00Z,Calgary Flames,Los Angeles Kings,,,FUT
+2026020770,R,2027-01-16,2027-01-17T03:00:00Z,Vancouver Canucks,Columbus Blue Jackets,,,FUT
+2026020771,R,2027-01-16,2027-01-17T03:00:00Z,Seattle Kraken,San Jose Sharks,,,FUT
+2026020756,R,2027-01-15,2027-01-16T01:00:00Z,Edmonton Oilers,Columbus Blue Jackets,,,FUT
+2026020757,R,2027-01-15,2027-01-16T02:00:00Z,Utah Mammoth,Los Angeles Kings,,,FUT
+2026020747,R,2027-01-14,2027-01-15T00:00:00Z,Tampa Bay Lightning,Vegas Golden Knights,,,FUT
+2026020750,R,2027-01-14,2027-01-15T01:00:00Z,Calgary Flames,San Jose Sharks,,,FUT
+2026020752,R,2027-01-14,2027-01-15T02:00:00Z,Vancouver Canucks,Seattle Kraken,,,FUT
+2026020753,R,2027-01-14,2027-01-15T03:00:00Z,Anaheim Ducks,St. Louis Blues,,,FUT
+2026020741,R,2027-01-13,2027-01-14T02:00:00Z,Edmonton Oilers,San Jose Sharks,,,FUT
+2026020742,R,2027-01-13,2027-01-14T03:00:00Z,Los Angeles Kings,St. Louis Blues,,,FUT
+2026020731,R,2027-01-12,2027-01-13T00:00:00Z,Washington Capitals,Vegas Golden Knights,,,FUT
+2026020735,R,2027-01-12,2027-01-13T01:00:00Z,Calgary Flames,Columbus Blue Jackets,,,FUT
+2026020736,R,2027-01-12,2027-01-13T02:40:00Z,Seattle Kraken,Florida Panthers,,,FUT
+2026020737,R,2027-01-12,2027-01-13T03:00:00Z,Anaheim Ducks,New York Rangers,,,FUT
+2026020726,R,2027-01-11,2027-01-12T01:30:00Z,Edmonton Oilers,Tampa Bay Lightning,,,FUT
+2026020727,R,2027-01-11,2027-01-12T03:00:00Z,Los Angeles Kings,New York Rangers,,,FUT
+2026020724,R,2027-01-10,2027-01-10T20:30:00Z,Anaheim Ducks,Washington Capitals,,,FUT
+2026020710,R,2027-01-09,2027-01-09T20:30:00Z,Calgary Flames,Tampa Bay Lightning,,,FUT
+2026020711,R,2027-01-09,2027-01-09T20:30:00Z,Edmonton Oilers,New York Islanders,,,FUT
+2026020718,R,2027-01-09,2027-01-10T02:00:00Z,Los Angeles Kings,Dallas Stars,,,FUT
+2026020719,R,2027-01-09,2027-01-10T03:00:00Z,Vancouver Canucks,Florida Panthers,,,FUT
+2026020720,R,2027-01-09,2027-01-10T03:00:00Z,Vegas Golden Knights,Seattle Kraken,,,FUT
+2026020721,R,2027-01-09,2027-01-10T03:00:00Z,San Jose Sharks,New York Rangers,,,FUT
+2026020706,R,2027-01-08,2027-01-09T02:00:00Z,Colorado Avalanche,Seattle Kraken,,,FUT
+2026020707,R,2027-01-08,2027-01-09T03:00:00Z,Anaheim Ducks,Dallas Stars,,,FUT
+2026020708,R,2027-01-08,2027-01-09T03:00:00Z,San Jose Sharks,Washington Capitals,,,FUT
+2026020700,R,2027-01-07,2027-01-08T01:00:00Z,Calgary Flames,New York Islanders,,,FUT
+2026020701,R,2027-01-07,2027-01-08T01:00:00Z,Edmonton Oilers,Florida Panthers,,,FUT
+2026020702,R,2027-01-07,2027-01-08T02:00:00Z,Vancouver Canucks,Tampa Bay Lightning,,,FUT
+2026020703,R,2027-01-07,2027-01-08T02:30:00Z,Vegas Golden Knights,Minnesota Wild,,,FUT
+2026020692,R,2027-01-06,2027-01-07T03:00:00Z,Los Angeles Kings,Washington Capitals,,,FUT
+2026020693,R,2027-01-06,2027-01-07T03:00:00Z,San Jose Sharks,Dallas Stars,,,FUT
+2026020684,R,2027-01-05,2027-01-06T00:30:00Z,Nashville Predators,Edmonton Oilers,,,FUT
+2026020685,R,2027-01-05,2027-01-06T01:00:00Z,Calgary Flames,Florida Panthers,,,FUT
+2026020687,R,2027-01-05,2027-01-06T02:00:00Z,Vancouver Canucks,New York Islanders,,,FUT
+2026020688,R,2027-01-05,2027-01-06T02:40:00Z,Seattle Kraken,Tampa Bay Lightning,,,FUT
+2026020689,R,2027-01-05,2027-01-06T03:00:00Z,Anaheim Ducks,Minnesota Wild,,,FUT
+2026020678,R,2027-01-04,2027-01-05T02:00:00Z,Colorado Avalanche,Vegas Golden Knights,,,FUT
+2026020679,R,2027-01-04,2027-01-05T03:00:00Z,Los Angeles Kings,Philadelphia Flyers,,,FUT
+2026020680,R,2027-01-04,2027-01-05T03:00:00Z,San Jose Sharks,New Jersey Devils,,,FUT
+2026020669,R,2027-01-03,2027-01-03T20:00:00Z,Pittsburgh Penguins,Edmonton Oilers,,,FUT
+2026020671,R,2027-01-03,2027-01-04T00:00:00Z,St. Louis Blues,Calgary Flames,,,FUT
+2026020672,R,2027-01-03,2027-01-04T01:00:00Z,Anaheim Ducks,Philadelphia Flyers,,,FUT
+2026020673,R,2027-01-03,2027-01-04T01:00:00Z,Seattle Kraken,Vancouver Canucks,,,FUT
+2026020655,R,2027-01-02,2027-01-02T20:30:00Z,Detroit Red Wings,Edmonton Oilers,,,FUT
+2026020662,R,2027-01-02,2027-01-03T00:00:00Z,Winnipeg Jets,Calgary Flames,,,FUT
+2026020663,R,2027-01-02,2027-01-03T00:00:00Z,San Jose Sharks,Toronto Maple Leafs,,,FUT
+2026020665,R,2027-01-02,2027-01-03T02:00:00Z,Los Angeles Kings,New Jersey Devils,,,FUT
+2026020666,R,2027-01-02,2027-01-03T03:00:00Z,Utah Mammoth,Vancouver Canucks,,,FUT
+2026020667,R,2027-01-02,2027-01-03T03:00:00Z,Vegas Golden Knights,Colorado Avalanche,,,FUT
+2026020668,R,2027-01-02,2027-01-03T03:00:00Z,Seattle Kraken,New York Islanders,,,FUT
+2026020652,R,2027-01-01,2027-01-01T21:00:00Z,Anaheim Ducks,New Jersey Devils,,,FUT
+2026020653,R,2027-01-01,2027-01-01T21:00:00Z,San Jose Sharks,Philadelphia Flyers,,,FUT
+2026020646,R,2026-12-31,2026-12-31T20:00:00Z,Vegas Golden Knights,St. Louis Blues,,,FUT
+2026020648,R,2026-12-31,2027-01-01T01:00:00Z,Calgary Flames,Winnipeg Jets,,,FUT
+2026020639,R,2026-12-30,2026-12-31T00:30:00Z,Boston Bruins,Edmonton Oilers,,,FUT
+2026020640,R,2026-12-30,2026-12-31T02:30:00Z,Vancouver Canucks,Seattle Kraken,,,FUT
+2026020641,R,2026-12-30,2026-12-31T03:00:00Z,Los Angeles Kings,Toronto Maple Leafs,,,FUT
+2026020631,R,2026-12-29,2026-12-30T01:00:00Z,Chicago Blackhawks,Vegas Golden Knights,,,FUT
+2026020632,R,2026-12-29,2026-12-30T01:00:00Z,Calgary Flames,San Jose Sharks,,,FUT
+2026020635,R,2026-12-29,2026-12-30T02:40:00Z,Seattle Kraken,Philadelphia Flyers,,,FUT
+2026020636,R,2026-12-29,2026-12-30T03:00:00Z,Anaheim Ducks,Toronto Maple Leafs,,,FUT
+2026020619,R,2026-12-28,2026-12-28T19:00:00Z,Minnesota Wild,Vegas Golden Knights,,,FUT
+2026020622,R,2026-12-28,2026-12-29T00:00:00Z,Washington Capitals,Edmonton Oilers,,,FUT
+2026020624,R,2026-12-28,2026-12-29T00:00:00Z,Winnipeg Jets,San Jose Sharks,,,FUT
+2026020625,R,2026-12-28,2026-12-29T02:30:00Z,Vancouver Canucks,Los Angeles Kings,,,FUT
+2026020613,R,2026-12-27,2026-12-27T23:00:00Z,Columbus Blue Jackets,Edmonton Oilers,3,4,OFF
+2026020618,R,2026-12-27,2026-12-28T01:00:00Z,Anaheim Ducks,Colorado Avalanche,4,3,OFF
+2026020609,R,2026-12-26,2026-12-27T03:00:00Z,Calgary Flames,Vancouver Canucks,2,1,OFF
+2026020610,R,2026-12-26,2026-12-27T03:00:00Z,Los Angeles Kings,Utah Mammoth,4,0,OFF
+2026020611,R,2026-12-26,2026-12-27T03:00:00Z,San Jose Sharks,Vegas Golden Knights,4,3,OFF
+2026020597,R,2026-12-22,2026-12-23T01:00:00Z,Dallas Stars,Calgary Flames,5,2,OFF
+2026020598,R,2026-12-22,2026-12-23T01:00:00Z,Minnesota Wild,Los Angeles Kings,3,9,OFF
+2026020599,R,2026-12-22,2026-12-23T02:40:00Z,Seattle Kraken,San Jose Sharks,2,5,OFF
+2026020600,R,2026-12-22,2026-12-23T02:30:00Z,Anaheim Ducks,Vegas Golden Knights,3,1,OFF
+2026020588,R,2026-12-21,2026-12-22T02:00:00Z,Vancouver Canucks,Utah Mammoth,5,1,OFF
+2026020589,R,2026-12-21,2026-12-22T03:00:00Z,Vegas Golden Knights,Carolina Hurricanes,4,1,OFF
+2026020579,R,2026-12-20,2026-12-20T23:00:00Z,Buffalo Sabres,Los Angeles Kings,5,2,OFF
+2026020583,R,2026-12-20,2026-12-21T00:00:00Z,Edmonton Oilers,Anaheim Ducks,3,2,OFF
+2026020584,R,2026-12-20,2026-12-21T01:00:00Z,Colorado Avalanche,Seattle Kraken,5,4,OFF
+2026020568,R,2026-12-19,2026-12-19T18:00:00Z,Florida Panthers,Calgary Flames,4,1,OFF
+2026020569,R,2026-12-19,2026-12-19T20:30:00Z,Edmonton Oilers,Utah Mammoth,3,2,OFF
+2026020572,R,2026-12-19,2026-12-20T00:00:00Z,Columbus Blue Jackets,Los Angeles Kings,6,5,OFF
+2026020575,R,2026-12-19,2026-12-20T03:00:00Z,Vancouver Canucks,San Jose Sharks,1,2,OFF
+2026020563,R,2026-12-18,2026-12-19T00:00:00Z,Pittsburgh Penguins,Seattle Kraken,5,4,OFF
+2026020564,R,2026-12-18,2026-12-19T01:00:00Z,Minnesota Wild,Anaheim Ducks,3,2,OFF
+2026020566,R,2026-12-18,2026-12-19T03:00:00Z,Vegas Golden Knights,New York Islanders,2,3,OFF
+2026020552,R,2026-12-17,2026-12-18T00:00:00Z,Tampa Bay Lightning,Calgary Flames,4,3,OFF
+2026020554,R,2026-12-17,2026-12-18T00:00:00Z,Pittsburgh Penguins,Los Angeles Kings,2,3,OFF
+2026020556,R,2026-12-17,2026-12-18T00:00:00Z,Columbus Blue Jackets,Seattle Kraken,4,3,OFF
+2026020557,R,2026-12-17,2026-12-18T01:00:00Z,Edmonton Oilers,Dallas Stars,5,1,OFF
+2026020549,R,2026-12-16,2026-12-17T02:00:00Z,Anaheim Ducks,Vancouver Canucks,4,2,OFF
+2026020550,R,2026-12-16,2026-12-17T03:00:00Z,Vegas Golden Knights,San Jose Sharks,3,4,OFF
+2026020537,R,2026-12-15,2026-12-16T00:00:00Z,Buffalo Sabres,Calgary Flames,4,3,OFF
+2026020538,R,2026-12-15,2026-12-16T00:30:00Z,Detroit Red Wings,Los Angeles Kings,3,0,OFF
+2026020543,R,2026-12-15,2026-12-16T01:00:00Z,Nashville Predators,Seattle Kraken,2,8,OFF
+2026020533,R,2026-12-14,2026-12-15T00:30:00Z,Montréal Canadiens,Edmonton Oilers,4,1,OFF
+2026020535,R,2026-12-14,2026-12-15T03:00:00Z,San Jose Sharks,Vancouver Canucks,5,2,OFF
+2026020529,R,2026-12-13,2026-12-14T00:00:00Z,Toronto Maple Leafs,Anaheim Ducks,3,4,OFF
+2026020518,R,2026-12-12,2026-12-13T00:00:00Z,Buffalo Sabres,Anaheim Ducks,3,2,OFF
+2026020519,R,2026-12-12,2026-12-13T00:00:00Z,Toronto Maple Leafs,Vegas Golden Knights,4,3,OFF
+2026020520,R,2026-12-12,2026-12-13T00:00:00Z,Ottawa Senators,Edmonton Oilers,0,1,OFF
+2026020525,R,2026-12-12,2026-12-13T03:00:00Z,Los Angeles Kings,Vancouver Canucks,2,3,OFF
+2026020526,R,2026-12-12,2026-12-13T03:00:00Z,Seattle Kraken,Nashville Predators,2,3,OFF
+2026020511,R,2026-12-11,2026-12-12T00:00:00Z,Philadelphia Flyers,Calgary Flames,4,0,OFF
+2026020513,R,2026-12-11,2026-12-12T03:00:00Z,San Jose Sharks,Los Angeles Kings,5,2,OFF
+2026020499,R,2026-12-10,2026-12-11T00:00:00Z,Buffalo Sabres,Edmonton Oilers,1,3,OFF
+2026020500,R,2026-12-10,2026-12-11T00:00:00Z,Montréal Canadiens,Anaheim Ducks,3,4,OFF
+2026020501,R,2026-12-10,2026-12-11T00:00:00Z,Ottawa Senators,Vegas Golden Knights,5,2,OFF
+2026020504,R,2026-12-10,2026-12-11T00:00:00Z,New York Islanders,Calgary Flames,2,3,OFF
+2026020508,R,2026-12-10,2026-12-11T02:00:00Z,Vancouver Canucks,Nashville Predators,1,5,OFF
+2026020509,R,2026-12-10,2026-12-11T02:30:00Z,Seattle Kraken,Washington Capitals,3,6,OFF
+2026020498,R,2026-12-09,2026-12-10T02:30:00Z,Los Angeles Kings,San Jose Sharks,6,3,OFF
+2026020486,R,2026-12-08,2026-12-09T00:00:00Z,Montréal Canadiens,Vegas Golden Knights,3,5,OFF
+2026020487,R,2026-12-08,2026-12-09T00:00:00Z,Ottawa Senators,Anaheim Ducks,6,1,OFF
+2026020493,R,2026-12-08,2026-12-09T01:00:00Z,Calgary Flames,Nashville Predators,6,5,OFF
+2026020494,R,2026-12-08,2026-12-09T01:00:00Z,Minnesota Wild,Edmonton Oilers,1,5,OFF
+2026020495,R,2026-12-08,2026-12-09T03:00:00Z,San Jose Sharks,Seattle Kraken,5,4,OFF
+2026020485,R,2026-12-07,2026-12-08T02:00:00Z,Vancouver Canucks,Washington Capitals,2,4,OFF
+2026020476,R,2026-12-06,2026-12-06T20:00:00Z,Pittsburgh Penguins,San Jose Sharks,3,2,OFF
+2026020479,R,2026-12-06,2026-12-07T00:00:00Z,Chicago Blackhawks,Edmonton Oilers,2,4,OFF
+2026020480,R,2026-12-06,2026-12-07T01:00:00Z,Anaheim Ducks,Winnipeg Jets,4,3,OFF
+2026020481,R,2026-12-06,2026-12-07T01:00:00Z,Seattle Kraken,Buffalo Sabres,5,3,OFF
+2026020468,R,2026-12-05,2026-12-05T20:30:00Z,Calgary Flames,Washington Capitals,3,10,OFF
+2026020472,R,2026-12-05,2026-12-06T00:00:00Z,Vegas Golden Knights,Winnipeg Jets,3,2,OFF
+2026020474,R,2026-12-05,2026-12-06T03:00:00Z,Los Angeles Kings,Utah Mammoth,4,1,OFF
+2026020475,R,2026-12-05,2026-12-06T03:00:00Z,Vancouver Canucks,Dallas Stars,2,5,OFF
+2026020460,R,2026-12-04,2026-12-05T00:00:00Z,New York Islanders,San Jose Sharks,2,3,OFF
+2026020462,R,2026-12-04,2026-12-05T02:00:00Z,Vancouver Canucks,Buffalo Sabres,4,6,OFF
+2026020463,R,2026-12-04,2026-12-05T03:00:00Z,Anaheim Ducks,Seattle Kraken,7,4,OFF
+2026020451,R,2026-12-03,2026-12-04T00:00:00Z,New York Rangers,San Jose Sharks,10,3,OFF
+2026020455,R,2026-12-03,2026-12-04T01:00:00Z,Calgary Flames,Buffalo Sabres,0,4,OFF
+2026020456,R,2026-12-03,2026-12-04T01:00:00Z,Edmonton Oilers,Washington Capitals,4,2,OFF
+2026020457,R,2026-12-03,2026-12-04T03:00:00Z,Seattle Kraken,Dallas Stars,4,3,OFF
+2026020458,R,2026-12-03,2026-12-04T03:00:00Z,Vegas Golden Knights,Utah Mammoth,6,1,OFF
+2026020459,R,2026-12-03,2026-12-04T03:00:00Z,Los Angeles Kings,Minnesota Wild,3,5,OFF
+2026020436,R,2026-12-01,2026-12-02T00:00:00Z,Detroit Red Wings,Calgary Flames,1,3,OFF
+2026020437,R,2026-12-01,2026-12-02T00:30:00Z,New Jersey Devils,San Jose Sharks,5,2,OFF
+2026020439,R,2026-12-01,2026-12-02T00:00:00Z,Washington Capitals,Vancouver Canucks,3,0,OFF
+2026020441,R,2026-12-01,2026-12-02T01:00:00Z,Edmonton Oilers,Buffalo Sabres,3,2,OFF
+2026020442,R,2026-12-01,2026-12-02T02:40:00Z,Seattle Kraken,Dallas Stars,2,4,OFF
+2026020443,R,2026-12-01,2026-12-02T03:00:00Z,Anaheim Ducks,Minnesota Wild,4,5,OFF
+2026020444,R,2026-12-01,2026-12-02T03:00:00Z,Los Angeles Kings,Vegas Golden Knights,4,3,OFF
+2026020429,R,2026-11-29,2026-11-29T22:00:00Z,Boston Bruins,Vancouver Canucks,4,3,OFF
+2026020415,R,2026-11-28,2026-11-28T21:00:00Z,Vegas Golden Knights,Montréal Canadiens,6,2,OFF
+2026020419,R,2026-11-28,2026-11-29T00:00:00Z,New York Rangers,Calgary Flames,1,0,OFF
+2026020425,R,2026-11-28,2026-11-29T02:00:00Z,Colorado Avalanche,San Jose Sharks,6,3,OFF
+2026020426,R,2026-11-28,2026-11-29T02:00:00Z,Los Angeles Kings,Anaheim Ducks,5,4,OFF
+2026020427,R,2026-11-28,2026-11-29T03:00:00Z,Seattle Kraken,Edmonton Oilers,2,3,OFF
+2026020401,R,2026-11-27,2026-11-27T18:00:00Z,New Jersey Devils,Calgary Flames,5,3,OFF
+2026020405,R,2026-11-27,2026-11-27T20:00:00Z,Philadelphia Flyers,Vancouver Canucks,5,2,OFF
+2026020409,R,2026-11-27,2026-11-27T21:00:00Z,Anaheim Ducks,Los Angeles Kings,3,5,OFF
+2026020410,R,2026-11-27,2026-11-27T21:00:00Z,San Jose Sharks,Vegas Golden Knights,4,1,OFF
+2026020414,R,2026-11-27,2026-11-28T01:00:00Z,Edmonton Oilers,Seattle Kraken,2,4,OFF
+2026020391,R,2026-11-25,2026-11-26T00:00:00Z,Pittsburgh Penguins,Calgary Flames,3,6,OFF
+2026020394,R,2026-11-25,2026-11-26T00:30:00Z,Detroit Red Wings,Vancouver Canucks,5,1,OFF
+2026020398,R,2026-11-25,2026-11-26T03:00:00Z,Anaheim Ducks,San Jose Sharks,7,0,OFF
+2026020399,R,2026-11-25,2026-11-26T02:40:00Z,Seattle Kraken,Chicago Blackhawks,1,3,OFF
+2026020385,R,2026-11-24,2026-11-25T01:00:00Z,Edmonton Oilers,Vegas Golden Knights,3,5,OFF
+2026020379,R,2026-11-23,2026-11-24T00:30:00Z,Montréal Canadiens,Los Angeles Kings,1,2,OFF
+2026020380,R,2026-11-23,2026-11-24T00:30:00Z,Ottawa Senators,Calgary Flames,2,1,OFF
+2026020383,R,2026-11-23,2026-11-24T02:40:00Z,Seattle Kraken,Anaheim Ducks,3,2,OFF
+2026020384,R,2026-11-23,2026-11-24T03:00:00Z,San Jose Sharks,Minnesota Wild,2,5,OFF
+2026020375,R,2026-11-22,2026-11-23T00:00:00Z,St. Louis Blues,Edmonton Oilers,5,4,OFF
+2026020377,R,2026-11-22,2026-11-23T01:00:00Z,Vancouver Canucks,Chicago Blackhawks,3,6,OFF
+2026020359,R,2026-11-21,2026-11-21T18:00:00Z,Carolina Hurricanes,Edmonton Oilers,7,4,OFF
+2026020360,R,2026-11-21,2026-11-21T20:30:00Z,Calgary Flames,Chicago Blackhawks,3,4,OFF
+2026020366,R,2026-11-21,2026-11-22T00:00:00Z,Ottawa Senators,Los Angeles Kings,4,2,OFF
+2026020369,R,2026-11-21,2026-11-22T00:00:00Z,Winnipeg Jets,Vegas Golden Knights,4,5,OFF
+2026020370,R,2026-11-21,2026-11-22T02:00:00Z,Utah Mammoth,Anaheim Ducks,3,2,OFF
+2026020371,R,2026-11-21,2026-11-22T03:00:00Z,Vancouver Canucks,Minnesota Wild,4,3,OFF
+2026020372,R,2026-11-21,2026-11-22T03:00:00Z,San Jose Sharks,Seattle Kraken,4,3,OFF
+2026020347,R,2026-11-19,2026-11-20T00:00:00Z,Toronto Maple Leafs,Los Angeles Kings,3,4,OFF
+2026020349,R,2026-11-19,2026-11-20T00:30:00Z,Tampa Bay Lightning,Edmonton Oilers,3,1,OFF
+2026020355,R,2026-11-19,2026-11-20T01:00:00Z,Calgary Flames,Minnesota Wild,1,4,OFF
+2026020356,R,2026-11-19,2026-11-20T02:00:00Z,Colorado Avalanche,Anaheim Ducks,4,0,OFF
+2026020357,R,2026-11-19,2026-11-20T02:40:00Z,Seattle Kraken,Vancouver Canucks,5,1,OFF
+2026020358,R,2026-11-19,2026-11-20T03:00:00Z,Vegas Golden Knights,Dallas Stars,3,4,OFF
+2026020333,R,2026-11-17,2026-11-18T00:00:00Z,Boston Bruins,Los Angeles Kings,0,3,OFF
+2026020335,R,2026-11-17,2026-11-18T00:00:00Z,Florida Panthers,Edmonton Oilers,2,5,OFF
+2026020339,R,2026-11-17,2026-11-18T01:00:00Z,St. Louis Blues,Anaheim Ducks,8,6,OFF
+2026020342,R,2026-11-17,2026-11-18T03:00:00Z,Vegas Golden Knights,Dallas Stars,3,4,OFF
+2026020343,R,2026-11-17,2026-11-18T03:00:00Z,San Jose Sharks,Calgary Flames,2,5,OFF
+2026020332,R,2026-11-16,2026-11-17T02:30:00Z,Utah Mammoth,Vancouver Canucks,2,3,OFF
+2026020326,R,2026-11-15,2026-11-16T00:30:00Z,Philadelphia Flyers,Edmonton Oilers,2,5,OFF
+2026020328,R,2026-11-15,2026-11-16T01:00:00Z,Anaheim Ducks,Calgary Flames,6,1,OFF
+2026020329,R,2026-11-15,2026-11-16T02:00:00Z,Vegas Golden Knights,Vancouver Canucks,3,6,OFF
+2026020330,R,2026-11-15,2026-11-16T02:00:00Z,San Jose Sharks,Nashville Predators,4,2,OFF
+2026020314,R,2026-11-14,2026-11-15T00:00:00Z,Toronto Maple Leafs,Edmonton Oilers,0,1,OFF
+2026020321,R,2026-11-14,2026-11-14T18:00:00Z,Carolina Hurricanes,Seattle Kraken,5,1,OFF
+2026020323,R,2026-11-14,2026-11-15T02:00:00Z,Utah Mammoth,San Jose Sharks,5,6,OFF
+2026020324,R,2026-11-14,2026-11-15T03:00:00Z,Anaheim Ducks,New York Islanders,2,6,OFF
+2026020325,R,2026-11-14,2026-11-15T03:00:00Z,Los Angeles Kings,Calgary Flames,2,3,OFF
+2026020310,R,2026-11-13,2026-11-14T02:00:00Z,Vancouver Canucks,New York Rangers,1,5,OFF
+2026020311,R,2026-11-13,2026-11-14T03:00:00Z,Vegas Golden Knights,Nashville Predators,2,3,OFF
+2026020308,R,2026-11-12,2026-11-13T03:00:00Z,Los Angeles Kings,New York Islanders,2,5,OFF
+2026020309,R,2026-11-12,2026-11-12T17:00:00Z,Seattle Kraken,Carolina Hurricanes,1,4,OFF
+2026020294,R,2026-11-11,2026-11-12T00:30:00Z,Calgary Flames,New York Rangers,1,3,OFF
+2026020295,R,2026-11-11,2026-11-12T02:00:00Z,Edmonton Oilers,Philadelphia Flyers,3,2,OFF
+2026020296,R,2026-11-11,2026-11-12T02:30:00Z,Vegas Golden Knights,Utah Mammoth,5,3,OFF
+2026020297,R,2026-11-11,2026-11-12T03:00:00Z,Anaheim Ducks,Nashville Predators,2,4,OFF
+2026020298,R,2026-11-11,2026-11-12T03:00:00Z,San Jose Sharks,Pittsburgh Penguins,2,3,OFF
+2026020292,R,2026-11-10,2026-11-11T03:00:00Z,Los Angeles Kings,Nashville Predators,0,3,OFF
+2026020283,R,2026-11-09,2026-11-10T01:00:00Z,Edmonton Oilers,New York Rangers,3,1,OFF
+2026020284,R,2026-11-09,2026-11-10T02:30:00Z,Vancouver Canucks,Philadelphia Flyers,1,3,OFF
+2026020285,R,2026-11-09,2026-11-10T03:00:00Z,San Jose Sharks,New York Islanders,3,2,OFF
+2026020278,R,2026-11-08,2026-11-08T20:30:00Z,Buffalo Sabres,Vegas Golden Knights,1,4,OFF
+2026020281,R,2026-11-08,2026-11-09T00:00:00Z,Calgary Flames,Philadelphia Flyers,4,3,OFF
+2026020282,R,2026-11-08,2026-11-09T01:00:00Z,Anaheim Ducks,Pittsburgh Penguins,5,2,OFF
+2026020267,R,2026-11-07,2026-11-07T22:00:00Z,Seattle Kraken,New York Rangers,3,4,OFF
+2026020272,R,2026-11-07,2026-11-08T01:00:00Z,Dallas Stars,San Jose Sharks,4,3,OFF
+2026020275,R,2026-11-07,2026-11-08T02:00:00Z,Los Angeles Kings,Pittsburgh Penguins,2,5,OFF
+2026020276,R,2026-11-07,2026-11-08T03:00:00Z,Edmonton Oilers,Vancouver Canucks,4,2,OFF
+2026020263,R,2026-11-06,2026-11-07T01:00:00Z,Minnesota Wild,San Jose Sharks,4,1,OFF
+2026020264,R,2026-11-06,2026-11-07T01:00:00Z,Calgary Flames,Anaheim Ducks,3,5,OFF
+2026020252,R,2026-11-05,2026-11-06T00:00:00Z,Detroit Red Wings,Vegas Golden Knights,1,2,OFF
+2026020259,R,2026-11-05,2026-11-06T00:00:00Z,Winnipeg Jets,Vancouver Canucks,6,2,OFF
+2026020260,R,2026-11-05,2026-11-06T01:00:00Z,Edmonton Oilers,Anaheim Ducks,4,5,OFF
+2026020249,R,2026-11-04,2026-11-05T03:00:00Z,Los Angeles Kings,San Jose Sharks,7,2,OFF
+2026020250,R,2026-11-04,2026-11-05T03:00:00Z,Seattle Kraken,Calgary Flames,2,1,OFF
+2026020239,R,2026-11-03,2026-11-04T00:30:00Z,New Jersey Devils,Edmonton Oilers,4,3,OFF
+2026020242,R,2026-11-03,2026-11-04T00:00:00Z,Pittsburgh Penguins,Vegas Golden Knights,2,3,OFF
+2026020246,R,2026-11-03,2026-11-04T02:00:00Z,Vancouver Canucks,Anaheim Ducks,4,5,OFF
+2026020232,R,2026-11-02,2026-11-03T00:00:00Z,Boston Bruins,Vegas Golden Knights,3,2,OFF
+2026020235,R,2026-11-02,2026-11-03T02:00:00Z,San Jose Sharks,Calgary Flames,1,2,OFF
+2026020230,R,2026-11-01,2026-11-01T23:00:00Z,New York Rangers,Edmonton Oilers,1,4,OFF
+2026020231,R,2026-11-01,2026-11-02T01:00:00Z,Anaheim Ducks,Ottawa Senators,6,3,OFF
+2026020220,R,2026-10-31,2026-10-31T18:00:00Z,New York Islanders,Edmonton Oilers,0,4,OFF
+2026020221,R,2026-10-31,2026-10-31T20:00:00Z,Los Angeles Kings,Buffalo Sabres,2,3,OFF
+2026020222,R,2026-10-31,2026-10-31T20:00:00Z,San Jose Sharks,Ottawa Senators,1,5,OFF
+2026020224,R,2026-10-31,2026-10-31T23:00:00Z,Vancouver Canucks,Toronto Maple Leafs,2,4,OFF
+2026020226,R,2026-10-31,2026-11-01T02:00:00Z,Colorado Avalanche,Calgary Flames,5,2,OFF
+2026020214,R,2026-10-30,2026-10-30T22:00:00Z,Vegas Golden Knights,New Jersey Devils,2,5,OFF
+2026020216,R,2026-10-30,2026-10-31T00:00:00Z,Calgary Flames,Seattle Kraken,6,2,OFF
+2026020211,R,2026-10-29,2026-10-30T02:00:00Z,Anaheim Ducks,Buffalo Sabres,6,7,OFF
+2026020212,R,2026-10-29,2026-10-30T02:00:00Z,Los Angeles Kings,Ottawa Senators,6,5,OFF
+2026020213,R,2026-10-29,2026-10-30T02:00:00Z,San Jose Sharks,Vancouver Canucks,3,2,OFF
+2026020200,R,2026-10-28,2026-10-29T00:30:00Z,Edmonton Oilers,Calgary Flames,4,0,OFF
+2026020202,R,2026-10-28,2026-10-29T02:00:00Z,Seattle Kraken,Toronto Maple Leafs,5,4,OFF
+2026020190,R,2026-10-27,2026-10-28T00:00:00Z,Chicago Blackhawks,Los Angeles Kings,2,1,OFF
+2026020196,R,2026-10-27,2026-10-28T02:00:00Z,Vegas Golden Knights,Ottawa Senators,4,1,OFF
+2026020197,R,2026-10-27,2026-10-28T02:00:00Z,Anaheim Ducks,Vancouver Canucks,5,6,OFF
+2026020198,R,2026-10-27,2026-10-28T02:30:00Z,San Jose Sharks,Buffalo Sabres,0,2,OFF
+2026020185,R,2026-10-26,2026-10-26T23:00:00Z,New York Rangers,Los Angeles Kings,3,6,OFF
+2026020186,R,2026-10-26,2026-10-27T00:30:00Z,Calgary Flames,Toronto Maple Leafs,5,2,OFF
+2026020187,R,2026-10-26,2026-10-27T01:30:00Z,Edmonton Oilers,Detroit Red Wings,3,4,OFF
+2026020184,R,2026-10-25,2026-10-26T02:00:00Z,Vancouver Canucks,Minnesota Wild,2,4,OFF
+2026020168,R,2026-10-24,2026-10-24T17:00:00Z,Philadelphia Flyers,Anaheim Ducks,4,5,OFF
+2026020169,R,2026-10-24,2026-10-24T19:30:00Z,New Jersey Devils,Los Angeles Kings,3,1,OFF
+2026020170,R,2026-10-24,2026-10-24T23:00:00Z,Boston Bruins,San Jose Sharks,6,4,OFF
+2026020174,R,2026-10-24,2026-10-24T23:00:00Z,Columbus Blue Jackets,Vegas Golden Knights,2,1,OFF
+2026020176,R,2026-10-24,2026-10-24T23:00:00Z,Edmonton Oilers,Toronto Maple Leafs,2,7,OFF
+2026020178,R,2026-10-24,2026-10-25T02:00:00Z,Calgary Flames,Detroit Red Wings,4,1,OFF
+2026020179,R,2026-10-24,2026-10-25T02:00:00Z,Seattle Kraken,Minnesota Wild,1,5,OFF
+2026020156,R,2026-10-22,2026-10-22T23:00:00Z,Ottawa Senators,San Jose Sharks,2,6,OFF
+2026020157,R,2026-10-22,2026-10-22T23:00:00Z,New Jersey Devils,Anaheim Ducks,4,1,OFF
+2026020159,R,2026-10-22,2026-10-22T23:30:00Z,New York Islanders,Los Angeles Kings,2,3,OFF
+2026020160,R,2026-10-22,2026-10-23T00:00:00Z,St. Louis Blues,Vegas Golden Knights,6,2,OFF
+2026020162,R,2026-10-22,2026-10-23T01:00:00Z,Calgary Flames,Minnesota Wild,2,1,OFF
+2026020163,R,2026-10-22,2026-10-23T01:00:00Z,Edmonton Oilers,Carolina Hurricanes,6,5,OFF
+2026020164,R,2026-10-22,2026-10-23T02:00:00Z,Seattle Kraken,Utah Mammoth,5,3,OFF
+2026020165,R,2026-10-22,2026-10-23T02:00:00Z,Vancouver Canucks,Detroit Red Wings,2,5,OFF
+2026020141,R,2026-10-20,2026-10-20T23:00:00Z,Montréal Canadiens,San Jose Sharks,3,4,OFF
+2026020143,R,2026-10-20,2026-10-20T23:00:00Z,New York Islanders,Anaheim Ducks,3,2,OFF
+2026020144,R,2026-10-20,2026-10-20T23:00:00Z,Washington Capitals,Los Angeles Kings,2,5,OFF
+2026020148,R,2026-10-20,2026-10-21T01:00:00Z,Edmonton Oilers,Minnesota Wild,4,3,OFF
+2026020149,R,2026-10-20,2026-10-21T01:40:00Z,Seattle Kraken,Detroit Red Wings,4,3,OFF
+2026020150,R,2026-10-20,2026-10-21T02:00:00Z,Vancouver Canucks,Carolina Hurricanes,3,6,OFF
+2026020151,R,2026-10-20,2026-10-21T02:30:00Z,Vegas Golden Knights,Tampa Bay Lightning,2,6,OFF
+2026020137,R,2026-10-19,2026-10-19T23:00:00Z,New York Rangers,Anaheim Ducks,5,2,OFF
+2026020139,R,2026-10-19,2026-10-19T23:30:00Z,Toronto Maple Leafs,San Jose Sharks,3,1,OFF
+2026020136,R,2026-10-18,2026-10-19T00:00:00Z,Calgary Flames,Carolina Hurricanes,3,2,OFF
+2026020123,R,2026-10-17,2026-10-17T20:00:00Z,Tampa Bay Lightning,Vancouver Canucks,4,2,OFF
+2026020124,R,2026-10-17,2026-10-17T22:00:00Z,Florida Panthers,Seattle Kraken,8,3,OFF
+2026020127,R,2026-10-17,2026-10-17T23:00:00Z,Detroit Red Wings,San Jose Sharks,4,3,OFF
+2026020132,R,2026-10-17,2026-10-18T01:00:00Z,Los Angeles Kings,Boston Bruins,1,4,OFF
+2026020133,R,2026-10-17,2026-10-18T02:00:00Z,Utah Mammoth,Edmonton Oilers,2,6,OFF
+2026020134,R,2026-10-17,2026-10-18T02:00:00Z,Vegas Golden Knights,Pittsburgh Penguins,6,2,OFF
+2026020120,R,2026-10-16,2026-10-17T02:00:00Z,Anaheim Ducks,Boston Bruins,2,4,OFF
+2026020111,R,2026-10-15,2026-10-15T23:00:00Z,Tampa Bay Lightning,Seattle Kraken,4,3,OFF
+2026020112,R,2026-10-15,2026-10-15T23:00:00Z,Florida Panthers,Vancouver Canucks,3,2,OFF
+2026020115,R,2026-10-15,2026-10-16T00:00:00Z,Nashville Predators,San Jose Sharks,2,3,OFF
+2026020117,R,2026-10-15,2026-10-16T01:00:00Z,Edmonton Oilers,Utah Mammoth,2,4,OFF
+2026020118,R,2026-10-15,2026-10-16T02:00:00Z,Vegas Golden Knights,Calgary Flames,6,2,OFF
+2026020094,R,2026-10-13,2026-10-13T23:00:00Z,Philadelphia Flyers,Seattle Kraken,2,3,OFF
+2026020097,R,2026-10-13,2026-10-13T23:45:00Z,New York Islanders,Vancouver Canucks,3,2,OFF
+2026020101,R,2026-10-13,2026-10-14T00:45:00Z,Nashville Predators,Vegas Golden Knights,2,5,OFF
+2026020103,R,2026-10-13,2026-10-14T01:45:00Z,Anaheim Ducks,Calgary Flames,2,4,OFF
+2026020104,R,2026-10-13,2026-10-14T02:30:00Z,Los Angeles Kings,Edmonton Oilers,1,4,OFF
+2026020105,R,2026-10-13,2026-10-14T03:00:00Z,San Jose Sharks,Boston Bruins,3,6,OFF
+2026020089,R,2026-10-12,2026-10-13T00:00:00Z,Minnesota Wild,Vegas Golden Knights,4,2,OFF
+2026020084,R,2026-10-11,2026-10-11T21:00:00Z,Washington Capitals,Seattle Kraken,3,5,OFF
+2026020085,R,2026-10-11,2026-10-11T22:00:00Z,New York Rangers,Vancouver Canucks,6,2,OFF
+2026020071,R,2026-10-10,2026-10-10T19:30:00Z,New Jersey Devils,Vancouver Canucks,4,1,OFF
+2026020072,R,2026-10-10,2026-10-10T20:00:00Z,San Jose Sharks,Edmonton Oilers,1,3,OFF
+2026020082,R,2026-10-10,2026-10-11T02:00:00Z,Calgary Flames,Anaheim Ducks,2,4,OFF
+2026020083,R,2026-10-10,2026-10-11T02:00:00Z,Vegas Golden Knights,Los Angeles Kings,2,1,OFF
+2026020066,R,2026-10-09,2026-10-09T23:00:00Z,Detroit Red Wings,Seattle Kraken,3,6,OFF
+2026020069,R,2026-10-09,2026-10-10T00:00:00Z,Winnipeg Jets,Anaheim Ducks,1,5,OFF
+2026020061,R,2026-10-08,2026-10-08T23:00:00Z,Carolina Hurricanes,Vancouver Canucks,7,2,OFF
+2026020063,R,2026-10-08,2026-10-09T00:00:00Z,St. Louis Blues,San Jose Sharks,2,3,OFF
+2026020064,R,2026-10-08,2026-10-09T01:00:00Z,Calgary Flames,Colorado Avalanche,3,7,OFF
+2026020065,R,2026-10-08,2026-10-09T02:00:00Z,Vegas Golden Knights,Toronto Maple Leafs,4,3,OFF
+2026020055,R,2026-10-07,2026-10-08T02:00:00Z,Anaheim Ducks,Edmonton Oilers,2,5,OFF
+2026020051,R,2026-10-06,2026-10-07T01:40:00Z,Seattle Kraken,Vegas Golden Knights,2,6,OFF
+2026020052,R,2026-10-06,2026-10-07T02:00:00Z,Los Angeles Kings,Florida Panthers,1,2,OFF
+2026020043,R,2026-10-05,2026-10-06T00:00:00Z,Dallas Stars,San Jose Sharks,5,0,OFF
+2026020037,R,2026-10-04,2026-10-05T00:00:00Z,Anaheim Ducks,Florida Panthers,3,2,OFF
+2026020038,R,2026-10-04,2026-10-05T00:00:00Z,Seattle Kraken,Calgary Flames,6,1,OFF
+2026020039,R,2026-10-04,2026-10-05T01:00:00Z,Vancouver Canucks,Vegas Golden Knights,2,3,OFF
+2026020028,R,2026-10-03,2026-10-03T23:00:00Z,Edmonton Oilers,Seattle Kraken,3,1,OFF
+2026020033,R,2026-10-03,2026-10-04T02:00:00Z,Vancouver Canucks,Calgary Flames,4,1,OFF
+2026020034,R,2026-10-03,2026-10-04T02:00:00Z,San Jose Sharks,Los Angeles Kings,5,4,OFF
+2026020021,R,2026-10-02,2026-10-03T02:00:00Z,Vegas Golden Knights,Anaheim Ducks,3,4,OFF
+2026020014,R,2026-10-01,2026-10-02T01:00:00Z,Calgary Flames,Seattle Kraken,1,6,OFF
+2026020015,R,2026-10-01,2026-10-02T02:00:00Z,Vancouver Canucks,Edmonton Oilers,7,9,OFF
+2026020016,R,2026-10-01,2026-10-02T02:00:00Z,San Jose Sharks,Florida Panthers,4,3,OFF
+2026020007,R,2026-09-30,2026-10-01T02:00:00Z,Colorado Avalanche,Los Angeles Kings,8,4,OFF
+2026020004,R,2026-09-29,2026-09-30T02:00:00Z,Edmonton Oilers,Vancouver Canucks,5,6,OFF
+2026020005,R,2026-09-29,2026-09-30T02:30:00Z,Vegas Golden Knights,Chicago Blackhawks,5,2,OFF

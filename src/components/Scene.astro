@@ -1,0 +1,133 @@
+---
+// A strip above a team's chart: something that its fans would know at a glance. Original drawings,
+// decoration only. What each one shows is said in words beside it (data/lore.json).
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/** A seismograph trace: quiet, then a burst that dies away. */
+const quake = (at: number, size: number) => {
+  let d = "";
+  for (let x = 0; x <= 196; x += 2) {
+    const since = x - at;
+    const swell = since < 0 ? Math.exp(since / 6) : Math.exp(-since / 34);
+    const jitter = Math.sin(x * 7.3) * 0.6 + Math.sin(x * 3.1 + 1) * 0.4;
+    d += `${d ? "L" : "M"}${x} ${r1((x % 4 ? 1 : -1) * (1.2 + swell * size) * (0.55 + Math.abs(jitter) * 0.6))}`;
+  }
+  return d;
+};
+
+/** SEATTLE in stitches, five wide and seven high. */
+const LETTERS: Record<string, string[]> = {
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+};
+const stitches = [..."SEATTLE"].flatMap((c, i) =>
+  LETTERS[c].flatMap((row, y) =>
+    [...row].flatMap((on, x) => (on === "1" ? [`M${93 + i * 31 + x * 5} ${15 + y * 5}l2.5 2 2.5-2v3l-2.5 2-2.5-2z`] : [])),
+  ),
+);
+const crowd = Array.from({ length: 34 }, (_, i) => ({ x: 6 + i * 11.8, up: Math.max(0, Math.sin((i / 33) * Math.PI * 3 - 0.6)) }));
+---
+
+{
+  id === "seahawks" && (
+    <svg class="scene quake" viewBox="0 0 400 64" aria-hidden="true" focusable="false">
+      {[16, 32, 48].map((y) => (
+        <path class="rule" d={`M0 ${y}H400`} />
+      ))}
+      <path class="trace" d={quake(56, 24)} transform="translate(0 34)" />
+      <path class="trace late" d={quake(40, 17)} transform="translate(204 34)" />
+      <text x="8" y="14">2011</text>
+      <text x="212" y="14">2026</text>
+    </svg>
+  )
+}
+{
+  id === "storm" && (
+    <svg class="scene banners" viewBox="0 0 400 84" aria-hidden="true" focusable="false">
+      <path class="rail" d="M0 5H400" />
+      {["2004", "2010", "2018", "2020"].map((year, i) => (
+        <g transform={`translate(${34 + i * 88} 5)`}>
+          <path class="cloth" d="M0 0H68V60L34 76 0 60z" />
+          <path class="bolt-mark" d="M38 8L26 27h9l-5 15 15-21h-9l5-13z" />
+          <text x="34" y="58" text-anchor="middle">
+            {year}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+{
+  id === "mariners" && (
+    <svg class="scene hydros" viewBox="0 0 400 96" aria-hidden="true" focusable="false">
+      <path class="lake" d="M0 8H400V96H0z" />
+      {[
+        ["yellow", 206, 30],
+        ["red", 118, 57],
+        ["green", 290, 84],
+      ].map(([color, x, y]) => (
+        <g transform={`translate(${x} ${y})`}>
+          <g class={`boat ${color}`}>
+            <path class="spray" d="M4 3C-20 4-40 0-66-8-50-8-40-8-32-5-42-12-48-14-58-17-34-16-12-8 6-3z" />
+            <path class="hull" d="M0 5H62L78-1 60-3H46L40-9H28L24-4H14L8-15H0L4-3z" />
+            <path class="glass" d="M30-8h8l4 5H28z" />
+            <path class="skid" d="M-90 6H74" />
+          </g>
+        </g>
+      ))}
+    </svg>
+  )
+}
+{
+  id === "huskies" && (
+    <svg class="scene crowd" viewBox="0 0 400 46" aria-hidden="true" focusable="false">
+      {crowd.map(({ x, up }, i) => (
+        <g class={i % 2 ? "a" : "b"} transform={`translate(${r1(x)} ${r1(34 - up * 13)})`}>
+          <path class="body" d={`M-4 ${r1(14 + up * 13)}V5a4 4 0 0 1 8 0V${r1(14 + up * 13)}z`} />
+          <circle r="3.4" cy="-3" />
+          <path class="arms" d={up > 0.25 ? "M-3.5 4L-6-11M3.5 4L6-11" : "M-3.5 4L-5 11M3.5 4L5 11"} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+{
+  id === "sounders" && (
+    <svg class="scene scarf" viewBox="0 0 400 78" aria-hidden="true" focusable="false">
+      {[24, 376].map((x) => (
+        <path class="fringe" d={Array.from({ length: 9 }, (_, i) => `M${x} ${12 + i * 5}h${x < 200 ? -20 : 20}`).join("")} />
+      ))}
+      <path class="wool" d="M22 8H378V56H22z" />
+      <path class="stripe" d="M22 8H36V56H22zM46 8H54V56H46zM64 8H72V56H64zM364 8H378V56H364zM346 8H354V56H346zM328 8H336V56H328z" />
+      <path class="knit" d={stitches.join("")} />
+      {[58, 342].map((x) => (
+        <g transform={`translate(${x} 0)`}>
+          <path class="arm" d="M-7 80V54H7V80z" />
+          <path class="hand" d="M-10 57V44a4 4 0 0 1 4-4H6a4 4 0 0 1 4 4V57z" />
+          <path class="finger" d="M-4 41V53M1 41V53M6 42V53" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+{
+  id === "sonics" && (
+    <svg class="scene ticket" viewBox="0 0 400 96" aria-hidden="true" focusable="false">
+      <g transform="rotate(-2 200 48)">
+        <path class="stub" d="M10 8H390V38a10 10 0 0 0 0 20V88H10V58a10 10 0 0 0 0-20z" />
+        <path class="tear" d="M296 10V86" />
+        <path class="band" d="M22 20H284V26H22zM22 72H284V78H22z" />
+        <text class="big" x="26" y="59">Seattle 99, Dallas 95</text>
+        <text x="343" y="42" text-anchor="middle">Apr 13</text>
+        <text x="343" y="66" text-anchor="middle">2008</text>
+      </g>
+    </svg>
+  )
+}

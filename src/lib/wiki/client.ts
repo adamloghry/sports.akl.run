@@ -14,6 +14,8 @@ export interface Rendered {
 }
 
 export interface WikiClient {
+  /** false for saved excerpts, whose game logs are cut short. */
+  readonly whole: boolean;
   /** The current wikitext of each page that exists. */
   pages(titles: string[]): Promise<Map<string, PageRevision>>;
   /** The HTML of one section of a page (0-based as MediaWiki counts), or of the whole page. */
@@ -21,7 +23,7 @@ export interface WikiClient {
 }
 
 const API = "https://en.wikipedia.org/w/api.php";
-const AGENT = "sports.akl.run-refresh/1.0 (https://sports.akl.run/credits/)";
+export const AGENT = "sports.akl.run-refresh/1.0 (https://sports.akl.run/credits/)";
 
 interface QueryPage {
   title: string;
@@ -37,6 +39,7 @@ interface ParseAnswer {
 }
 
 export class LiveWiki implements WikiClient {
+  readonly whole = true;
   private readonly get: typeof fetch;
   private readonly wait: (ms: number) => Promise<void>;
   constructor(get: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))) {

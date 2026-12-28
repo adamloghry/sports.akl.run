@@ -1,5 +1,6 @@
 // The team list: who is on the page, in what order, and where each number is read.
 // To add, drop or move a team, edit PARTS (the page) and FEEDS (the refresh).
+import { nfl, nhl, type OpenLeague, pwhl } from "./open/leagues.ts";
 import type { Game } from "./types.ts";
 import type { Years } from "./wiki/dates.ts";
 import { collegeLog, mlbLog, nflLog, nhlLog, pwhlLog, soccerLog, wnbaLog } from "./wiki/logs.ts";
@@ -10,6 +11,8 @@ export interface Feed {
   /** Names data/teams/<id>.json. */
   id: string;
   league: League;
+  /** An open data file to read first. Wikipedia is then the backup and the second opinion. */
+  open?: OpenLeague;
   /** The team's name in the standings table. */
   tableName: string;
   /** The Wikipedia page for a season label: "2026" or "2026–27". */
@@ -40,6 +43,7 @@ export const FEEDS: Feed[] = [
   {
     id: "seahawks",
     league: "nfl",
+    open: nfl,
     tableName: "Seattle Seahawks",
     page: (s) => `${s} Seattle Seahawks season`,
     seasons: "year",
@@ -65,6 +69,7 @@ export const FEEDS: Feed[] = [
   {
     id: "kraken",
     league: "nhl",
+    open: nhl,
     tableName: "Seattle Kraken",
     page: (s) => `${s} Seattle Kraken season`,
     seasons: "split",
@@ -129,6 +134,7 @@ export const FEEDS: Feed[] = [
   {
     id: "torrent",
     league: "pwhl",
+    open: pwhl,
     tableName: "Seattle Torrent",
     page: (s) => `${s} Seattle Torrent season`,
     seasons: "split",

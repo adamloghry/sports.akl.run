@@ -10,17 +10,23 @@ interface Props {
 const { teams } = Astro.props;
 const stale = teams.filter((t) => !status.feeds[t.id]?.ok);
 const oldest = stale.map((t) => status.feeds[t.id]?.lastGood ?? "").sort()[0];
-const pages = teams.flatMap((t) => t.sources.slice(0, 1));
+const pages = teams.map((t) => t.sources[0]);
+const wiki = pages[0].publisher === "Wikipedia";
+// With several pages, the oldest is the one to judge the numbers by.
+const edited = pages.map((p) => p.edited ?? "").sort()[0];
 ---
 
 <footer>
   {
     stale.length ? (
-      <p class="stale">The last refresh failed here. These numbers are from {moment(oldest ?? "")}.</p>
+      <p class="stale">
+        The last refresh failed here{stale.length < teams.length ? " for one or more sports" : ""}. These numbers are from{" "}
+        {moment(oldest ?? "")}.
+      </p>
     ) : null
   }
   <p>
-    From Wikipedia:{" "}
+    From {wiki ? "Wikipedia" : pages[0].publisher}:{" "}
     {
       pages.map((p, i) => (
         <>
@@ -30,6 +36,7 @@ const pages = teams.flatMap((t) => t.sources.slice(0, 1));
           </a>
         </>
       ))
-    }. Page last edited {moment(pages.map((p) => p.edited).sort().at(-1) ?? "")}.
+    }.{" "}
+    {pages.length > 1 ? "Oldest page edited" : wiki ? "Page edited" : "File updated"} {moment(edited)}.
   </p>
 </footer>

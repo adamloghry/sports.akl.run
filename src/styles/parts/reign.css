@@ -7,6 +7,7 @@
   src: url("/assets/fonts/BodoniModa-700-italic.woff2") format("woff2");
 }
 .reign {
+  --edge: #e9ab8c;
   --bg: #120e14;
   --ink: #fbf1ea;
   --soft: #cdb5a8;
@@ -89,7 +90,33 @@
 }
 .tiles .draw {
   fill: #7c3a55;
+  stroke: #fbf1ea;
+  stroke-width: 1.5;
 }
 .reign .mark {
   border-radius: 0;
+}
+.reign .emblem .wall {
+  fill: #5d3148;
+}
+.reign .emblem .wall ~ .c3 {
+  fill: #a3557a;
+}
+.reign .emblem .scale {
+  fill: none;
+  stroke: #120e14;
+  stroke-width: 3;
+}
+.reign .emblem .ink {
+  fill: #120e14;
+}
+.reign .emblem .flame {
+  fill: #fbf1ea;
+}
+.reign .emblem .spine,
+.reign .emblem .tail {
+  fill: #d9638e;
+}
+.reign .emblem .tummy {
+  fill: #fbe0d0;
 }

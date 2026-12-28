@@ -1,18 +1,24 @@
 // One feed, from Wikipedia's pages to the TeamData that the site shows. Anything that does not
 // add up throws, and the refresh then keeps the last good data (scripts/update.ts).
+import {
+  around,
+  count,
+  daysBefore,
+  LATE_DAYS,
+  nextOrOpen,
+  ordinal,
+  type Part,
+  RECENT,
+  recordFrom,
+  settle,
+  streakOf,
+} from "../season.ts";
 import type { Feed } from "../teams.ts";
-import type { Game, Result, Source, Standing, TableRow, TeamData } from "../types.ts";
+import type { Game, Source, Standing, TeamData } from "../types.ts";
 import type { PageRevision, WikiClient } from "./client.ts";
 import { pacificDate, seasonYears, type Years } from "./dates.ts";
 import { parseStandings, type StandingRow } from "./standings.ts";
 import { plain, sections, templates } from "./text.ts";
-
-const RECENT = 10;
-const TABLE_ROWS = 5;
-/** A playoff round is not listed until the one before it ends, so a season is over only after this long. */
-const QUIET_DAYS = 14;
-/** A score missing for longer than this was a postponed game, not a late one. */
-const LATE_DAYS = 4;
 
 /** Season labels to try, newest first. A season with no finished game gives way to the one before. */
 export function seasonLabels(feed: Feed, now: Date): string[] {
@@ -41,58 +47,24 @@ export function readLog(feed: Feed, content: string, label: string): Game[] {
     if (practice || i < taken || !feed.logUnder.test(s.heading)) return;
     taken = i + 1;
     while (taken < all.length && all[taken].level > s.level) taken++;
-    games.push(...feed.log(s.body, yearsOf(feed, label)));
+    const playoff = /^(playoffs|postseason|MLS Cup)/i.test(s.heading);
+    // Bowl games count in a college record. The other leagues keep playoff games out of it.
+    for (const g of feed.log(s.body, yearsOf(feed, label)))
+      games.push(settle(playoff && feed.group !== "Big Ten" ? { ...g, playoff } : g));
   });
   return games.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 
-/** "W4": how many of the latest results are the same. An overtime loss does not end a losing run. */
-export function streakOf(games: Game[]): string {
-  const kind = (r: Result | null) => (r === "OTL" ? "L" : r);
-  const last = kind(games.at(-1)?.result ?? null);
-  if (!last) return "";
-  let n = 0;
-  while (n < games.length && kind(games[games.length - 1 - n].result) === last) n++;
-  return `${last}${n}`;
-}
-
-export function ordinal(n: number): string {
-  const t = n % 100;
-  const suffix = t >= 11 && t <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
-  return `${n}${suffix}`;
-}
-
-/** The calendar day `n` days before `date`. */
-function daysBefore(date: string, n: number): string {
-  return new Date(Date.parse(`${date}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
-}
-
-const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const num = (s: string | undefined) => (s !== undefined && /^\d+$/.test(s) ? Number(s) : 0);
 
 /** The record in the order that the league's own table gives it. */
 export function recordOf(feed: Feed, cells: Record<string, string>) {
   // College standings: the overall record is the second set of columns.
   const pre = feed.group === "Big Ten" ? "all" : "";
-  const at = (k: string) => num(cells[pre + k]);
-  const drawWord = feed.league === "nwsl" ? "draw" : "tie";
-  const words: Record<string, string> = {
-    w: count(at("w"), "win"),
-    otw: count(at("otw"), "overtime win"),
-    otl: count(at("otl"), "overtime loss", "overtime losses"),
-    l: count(at("l"), "loss", "losses"),
-    d: count(at("d"), drawWord),
-  };
-  const shown = Object.keys(cells)
-    .filter((k) => k.startsWith(pre) && k.slice(pre.length) in words)
-    .map((k) => k.slice(pre.length))
-    // A tie is rare enough in American football to leave out until there is one.
-    .filter((k) => !(k === "d" && feed.league === "nfl" && at("d") === 0));
-  return {
-    record: shown.map(at).join("–"),
-    recordText: shown.map((k) => words[k]).join(", "),
-    gamesPlayed: shown.reduce((n, k) => n + at(k), 0),
-  };
+  const order = Object.keys(cells)
+    .filter((k) => k.startsWith(pre) && /^(w|l|d|otw|otl)$/.test(k.slice(pre.length)))
+    .map((k) => k.slice(pre.length) as Part);
+  return recordFrom(feed, order, (k) => num(cells[pre + k]));
 }
 
 function standingOf(feed: Feed, rows: StandingRow[], us: StandingRow): Standing {
@@ -103,6 +75,8 @@ function standingOf(feed: Feed, rows: StandingRow[], us: StandingRow): Standing 
     const above = rows.filter((r) => pct(r) > pct(us)).length;
     const level = rows.filter((r) => pct(r) === pct(us)).length;
     place = `${level > 1 ? "Tied " : ""}${ordinal(above + 1)}`;
+    if (num(us.cells.w) + num(us.cells.l) === 0)
+      return { ...recordOf(feed, us.cells), place: "Big Ten play has not started" };
   }
   const { pts, gb } = us.cells;
   let detail: string | undefined;
@@ -112,24 +86,11 @@ function standingOf(feed: Feed, rows: StandingRow[], us: StandingRow): Standing 
   return { ...recordOf(feed, us.cells), place: `${place} in ${feed.group}`, detail };
 }
 
-/** Five rows of the table with Seattle's among them. */
-function tableOf(feed: Feed, rows: StandingRow[], us: StandingRow): TableRow[] {
-  const at = rows.indexOf(us);
-  const from = Math.max(0, Math.min(at - 2, rows.length - TABLE_ROWS));
-  return rows.slice(from, from + TABLE_ROWS).map((r) => ({
-    pos: String(r.pos),
-    team: r.team,
-    record: recordOf(feed, r.cells).record,
-    value: r.cells[feed.value.cell] ?? "",
-    us: r === us,
-  }));
-}
-
 const link = (title: string, revision: number) =>
   `https://en.wikipedia.org/w/index.php?${new URLSearchParams({ title: title.replace(/ /g, "_"), oldid: String(revision) })}`;
 
 function sourceOf(p: PageRevision): Source {
-  return { title: p.title, url: link(p.title, p.revision), revision: p.revision, edited: p.edited };
+  return { title: p.title, publisher: "Wikipedia", url: link(p.title, p.revision), edited: p.edited };
 }
 
 export async function readFeed(
@@ -150,6 +111,7 @@ export async function readFeed(
   // Standings
   const { page } = current;
   let html: string;
+  const shared: Source[] = [];
   if ("heading" in feed.table) {
     const { heading } = feed.table;
     const section = sections(page.content).find((s) => heading.test(s.heading));
@@ -159,7 +121,10 @@ export async function readFeed(
     const { template } = feed.table;
     const t = templates(page.content, template)[0];
     if (!t) throw new Error("no standings table on the season page");
-    html = (await wiki.render(`Template:${t.name}`)).html;
+    const title = `Template:${t.name}`;
+    const table = await wiki.render(title);
+    html = table.html;
+    shared.push({ title, publisher: "Wikipedia", url: link(title, table.revision) });
   }
   const rows = parseStandings(html);
   const us = rows.find((r) => r.team === feed.tableName);
@@ -180,17 +145,22 @@ export async function readFeed(
       ? `No. ${rank("APRank")} in the AP poll`
       : undefined;
 
+  // A row that could not be read would vanish without a word. The table knows how many there were.
+  const record = recordOf(feed, us.cells);
+  const logged = finished.filter((g) => !g.playoff).length;
+  const gap = wiki.whole ? record.gamesPlayed - logged : 0;
+  if (Math.abs(gap) > 2)
+    throw new Error(`${logged} results read, but ${record.gamesPlayed} games in the table`);
+
   const data: TeamData = {
     id: feed.id,
     season: current.label,
-    complete:
-      !current.games.some((g) => g.result === null && g.date >= today) &&
-      finished.at(-1)!.date <= daysBefore(today, QUIET_DAYS),
     standing: standingOf(feed, rows, us),
     ranking,
+    gap: gap || undefined,
     streak: streakOf(finished),
     recent: finished.slice(-RECENT),
-    next,
+    next: nextOrOpen(next),
     awaiting: current.games.filter(
       (g) => g.result === null && g.date < today && g.date >= daysBefore(today, LATE_DAYS),
     ),
@@ -200,32 +170,22 @@ export async function readFeed(
         : {
             caption: `${feed.group.replace(/^the /, "")} standings, ${current.label}`,
             valueLabel: feed.value.label,
-            rows: tableOf(feed, rows, us),
+            rows: around(
+              rows.map((r) => ({
+                pos: String(r.pos),
+                team: r.team,
+                record: recordOf(feed, r.cells).record,
+                value: r.cells[feed.value.cell] ?? "",
+                us: r === us,
+              })),
+            ),
           },
-    sources: [current, ...seasons.filter((s) => next && s.games.includes(next) && s !== current)].map((s) =>
-      sourceOf(s.page),
-    ),
+    sources: [
+      ...[current, ...seasons.filter((s) => next && s.games.includes(next) && s !== current)].map((s) =>
+        sourceOf(s.page),
+      ),
+      ...shared,
+    ],
   };
   return JSON.parse(JSON.stringify(data)) as TeamData; // Drops undefined, as the saved file does.
-}
-
-const NAME = /^[\p{L}\d][\p{L}\d .,'’&()–-]{1,39}$/u;
-
-/** Reasons not to believe new data, given what was on the page before. Empty means it holds up. */
-export function doubts(next: TeamData, before: TeamData | null): string[] {
-  const out: string[] = [];
-  const { gamesPlayed } = next.standing;
-  // Names come from a wiki that anyone can edit: a long or odd one is more likely mischief than a team.
-  const names = [...next.recent, ...(next.next ? [next.next] : [])].map((g) => g.opponent);
-  const odd = names.concat(next.table?.rows.map((r) => r.team) ?? []).find((n) => !NAME.test(n));
-  if (odd !== undefined) out.push("a team name that does not look like one");
-  if (gamesPlayed < 1 || gamesPlayed > 200) out.push(`${gamesPlayed} games played`);
-  if (before) {
-    const was = before.standing.gamesPlayed;
-    if (next.season < before.season) out.push(`season went back from ${before.season} to ${next.season}`);
-    // One game back can be a correction. More is an edit to distrust.
-    if (next.season === before.season && gamesPlayed < was - 1)
-      out.push(`games played fell from ${was} to ${gamesPlayed}`);
-  }
-  return out;
 }

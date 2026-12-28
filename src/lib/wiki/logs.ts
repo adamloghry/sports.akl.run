@@ -1,24 +1,27 @@
 // Game logs: one reader for each way the season pages write them. Each returns every game it can
 // read, finished or not, in page order. A row it cannot read is skipped, never guessed at.
-import type { Game, Result } from "../types.ts";
+import type { Game } from "../types.ts";
+import { resultOf } from "../season.ts";
 import { parseDate, parseTime, type Years } from "./dates.ts";
 import { plain, tableRows, templates } from "./text.ts";
 
 /** "13–10", "2−0" and "1-5" all occur. */
 const SCORE = /(\d{1,3})\s*[–−—-]\s*(\d{1,3})/;
 
-/** How a finished game ended, from the score alone. */
-export function resultOf(us: number, them: number, extra: string | undefined, otLossIsOwn: boolean): Result {
-  if (us > them) return "W";
-  if (us === them) return "D";
-  return extra && otLossIsOwn ? "OTL" : "L";
+/** A game called off. The makeup game has a row of its own. */
+const OFF = /\b(ppd|postponed|cancell?ed|suspended|if necessary)\b/i;
+
+/** "January 9/10": the league has not picked the day. */
+function eitherDay(cell: string): string | undefined {
+  const m = /^([A-Z][a-z]{2})[a-z]* (\d{1,2})\/(\d{1,2})$/.exec(cell);
+  return m ? `${m[1]} ${m[2]} or ${m[3]}` : undefined;
 }
 
-function away(cell: string): { venue: "home" | "away"; opponent: string } {
-  const m = /^(?:@|at)\s+(.*)$/i.exec(cell);
+function away(cell: string): { venue: Game["venue"]; opponent: string } {
+  const m = /^(@|at|vs\.?)\s+(.*)$/i.exec(cell);
   // A playoff opponent carries its seed: "Green Bay Packers (2)".
-  const name = (m ? m[1] : cell).replace(/\s*\(\d+\)$/, "");
-  return { venue: m ? "away" : "home", opponent: name };
+  const name = (m ? m[2] : cell).replace(/\s*\([A-Z]?\d+\)$/, "");
+  return { venue: !m ? "home" : /^v/i.test(m[1]) ? "neutral" : "away", opponent: name };
 }
 
 /** Rows whose cells include a date, as [text cells from the date on]. */
@@ -27,7 +30,7 @@ function datedRows(section: string, years: Years): { date: string; cells: string
   for (const row of tableRows(section)) {
     const cells = row.map(plain);
     const at = cells.slice(0, 3).findIndex((c) => parseDate(c, years) !== null);
-    if (at === -1 || cells.length < at + 3) continue;
+    if (at === -1 || cells.length < at + 3 || cells.some((c) => OFF.test(c))) continue;
     out.push({ date: parseDate(cells[at], years)!, cells: cells.slice(at) });
   }
   return out;
@@ -42,7 +45,7 @@ const unplayed = { us: null, them: null, result: null } as const;
 export function nflLog(section: string, years: Years): Game[] {
   return datedRows(section, years).flatMap(({ date, cells }): Game[] => {
     const [, time, who, outcome = ""] = cells;
-    const base = { date, ...away(who), time: parseTime(time, "P") };
+    const base = { date, dateNote: eitherDay(cells[0]), ...away(who), time: parseTime(time, "P") };
     const m = SCORE.exec(outcome);
     if (!m) return [{ ...base, ...unplayed }];
     const [us, them] = [Number(m[1]), Number(m[2])];
@@ -121,7 +124,8 @@ export function soccerLog(section: string, years: Years): Game[] {
     const home = plain(p.team1 ?? "");
     const visitor = plain(p.team2 ?? "");
     const isHome = /^Seattle/.test(home);
-    if (!date || !home || !visitor || isHome === /^Seattle/.test(visitor)) return [];
+    if (!date || !home || !visitor || OFF.test(plain(p.score ?? "")) || isHome === /^Seattle/.test(visitor))
+      return [];
     const round = plain(p.round ?? "");
     const base = {
       date,

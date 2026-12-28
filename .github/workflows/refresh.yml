@@ -1,11 +1,11 @@
 name: Refresh scores
 
-# Reads Wikipedia, rebuilds data/ and commits it to trunk; Cloudflare then deploys the commit.
-# Times are Seattle's, off the hour because GitHub is busiest on it. A feed that cannot be read
-# keeps its last good numbers, and the page says since when (scripts/update.ts).
+# Reads the open season files and Wikipedia, rebuilds data/ and commits it to trunk; Cloudflare then
+# deploys the commit. Times are Seattle's, off the hour because GitHub is busiest on it. A feed that
+# cannot be read keeps its last good numbers, and the page says since when (scripts/update.ts).
 on:
   schedule:
-    # Every day before breakfast. This run always commits, so the page's "read" time stays true.
+    # Every day before breakfast, after the overnight files are built.
     - cron: "17 5 * * *"
       timezone: "America/Los_Angeles"
     # Sundays in the NFL season: after the 10 AM games, and after the 1 PM ones.
@@ -21,22 +21,29 @@ concurrency:
   group: refresh
   cancel-in-progress: false
 
-permissions:
-  contents: write
+permissions: {}
 
+# Actions are pinned to a commit, because the second job can write to this repository.
 jobs:
-  refresh:
+  # Runs the site's packages, so it gets no right to write.
+  read:
     runs-on: ubuntu-latest
-    name: Read, check, commit
+    name: Read and check
     timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      alarm: ${{ steps.update.outputs.alarm }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: trunk
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .node-version
           cache: npm
@@ -44,44 +51,76 @@ jobs:
       - name: Install
         run: npm ci
 
-      # Exits 1 when no feed at all could be read. The status is still committed below, so the page
-      # can say so, and the last step then fails the run so that someone hears about it.
-      - name: Read Wikipedia
-        id: read
-        continue-on-error: true
+      # "changed" is false when no number moved since the last commit and that was today.
+      - name: Read the sources
+        id: update
         run: node scripts/update.ts
 
-      # A commit made with this workflow's token starts no other workflow, so everything that could
-      # break the page is checked here first. The full flake check runs on every other push.
+      # A commit made with a workflow's token starts no other workflow, so everything that new data
+      # could break is checked here first. The full flake check runs on every other push.
       - name: Check the new page
+        if: steps.update.outputs.changed == 'true'
         run: |
           npm test
           npm run build
           python3 scripts/check-site.py dist
 
-      - name: Commit
-        env:
-          DAILY: ${{ github.event.schedule == '17 5 * * *' }}
+      - name: Hand over the data
+        if: steps.update.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: data
+          path: data/
+          retention-days: 1
+
+  # Runs nothing from the site: it only commits the files that the first job checked.
+  commit:
+    needs: read
+    if: needs.read.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    name: Commit
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: trunk
+
+      - name: Take the data
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: data
+          path: new-data
+
+      # Only the machine-written files. Someone may have edited the others since the first job began.
+      - name: Commit and push
         run: |
-          # Between the daily runs, a new "checked" time alone is not worth a deploy.
-          if [ "$DAILY" != true ] && git diff --quiet -- data/teams \
-            && ! git diff -- data/status.json | grep -qE '^[+-] +"(ok|problem)"'; then
-            echo "Nothing new."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet && exit 0
-          git commit -m "data: refresh scores"
           for attempt in 1 2 3; do
+            cp new-data/teams/*.json data/teams/
+            cp new-data/status.json data/status.json
+            git add data/teams data/status.json
+            git diff --cached --quiet && exit 0
+            git commit -m "data: refresh scores"
             git push origin HEAD:trunk && exit 0
-            git pull --rebase origin trunk
+            git fetch origin trunk
+            git reset --hard origin/trunk
           done
           exit 1
 
-      - name: Fail if nothing could be read
-        if: steps.read.outcome == 'failure'
-        run: |
-          echo "::error::No feed could be read. The page keeps its last good numbers and says so."
+  # A failed run is what sends the mail. The page is already up to date and says what is old on it.
+  alarm:
+    needs: [read, commit]
+    if: ${{ !cancelled() && needs.read.outputs.alarm != '' }}
+    runs-on: ubuntu-latest
+    name: A team has not been read for days
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::Not read for three days or more: $TEAMS. See data/status.json for the reason."
           exit 1
+        env:
+          TEAMS: ${{ needs.read.outputs.alarm }}

@@ -1,10 +1,10 @@
 {
   "id": "uw-women",
   "season": "2026–27",
-  "complete": false,
   "standing": {
     "record": "12–1",
     "recordText": "12 wins, 1 loss",
+    "recordKey": "W–L",
     "gamesPlayed": 13,
     "place": "Tied 10th in Big Ten",
     "detail": "0–1 in conference"
@@ -117,9 +117,14 @@
   "sources": [
     {
       "title": "2026–27 Washington Huskies women's basketball team",
+      "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_women%27s_basketball_team&oldid=1393715195",
-      "revision": 1393715195,
       "edited": "2026-12-28T17:42:01Z"
+    },
+    {
+      "title": "Template:2026–27 Big Ten women's basketball standings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026%E2%80%9327_Big_Ten_women%27s_basketball_standings&oldid=0"
     }
   ]
 }

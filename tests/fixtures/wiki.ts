@@ -1,9 +1,10 @@
-// A stand-in for Wikipedia: the saved excerpts in this folder. See README.md for what they are.
+// Stand-ins for the live sources: the saved excerpts in this folder. See README.md for what they are.
 import { readFileSync } from "node:fs";
+import type { OpenClient, OpenFile } from "../../src/lib/open/client.ts";
 import type { PageRevision, Rendered, WikiClient } from "../../src/lib/wiki/client.ts";
 
 /** When the excerpts were read. */
-export const READ_AT = new Date("2026-12-28T18:55:00Z");
+export const READ_AT = new Date("2026-12-28T19:36:30Z");
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -41,6 +42,7 @@ const TABLES: Record<string, string> = {
 };
 
 export class FixtureWiki implements WikiClient {
+  readonly whole: boolean = false;
   async pages(titles: string[]): Promise<Map<string, PageRevision>> {
     return new Map(
       titles.flatMap((title) => {
@@ -56,5 +58,20 @@ export class FixtureWiki implements WikiClient {
     const file = TABLES[title];
     if (!file) throw new Error(`no saved table for ${title}`);
     return { html: read(`tables/${file}.html`), revision: PAGES[title]?.[1] ?? 0 };
+  }
+}
+
+/** Ending of the address: file, when the publisher rebuilt it. */
+const FILES: Record<string, [string, string]> = {
+  "schedules/games.csv": ["nfl-games", "2026-12-28T19:36:01Z"],
+  "nhl_schedule_2027.csv": ["nhl-schedule-2027", "2026-12-28T08:10:14Z"],
+  "shots_by_period_2027.csv": ["nhl-periods-2027", "2026-12-28T08:08:55Z"],
+  "pwhl_schedule_2027.csv": ["pwhl-schedule-2027", "2026-12-28T08:05:22Z"],
+};
+
+export class FixtureOpen implements OpenClient {
+  async file(url: string): Promise<OpenFile | null> {
+    const known = Object.entries(FILES).find(([end]) => url.endsWith(end))?.[1];
+    return known ? { text: read(`open/${known[0]}.csv`), modified: known[1] } : null;
   }
 }

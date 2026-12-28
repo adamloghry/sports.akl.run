@@ -6,6 +6,7 @@
   src: url("/assets/fonts/SairaExtraCondensed-800.woff2") format("woff2");
 }
 .seahawks {
+  --edge: #7bdc3a;
   --bg: #002244;
   --ink: #ffffff;
   --soft: #b8c9da;
@@ -77,4 +78,33 @@
 .seahawks .mark.W {
   background: var(--acc);
   border-color: var(--acc);
+}
+.seahawks .emblem .pole {
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.seahawks .emblem .flag {
+  fill: #ffffff;
+}
+.seahawks .emblem .flag-band {
+  fill: #7bdc3a;
+}
+.quake {
+  background: #f4f1e4;
+}
+.quake .rule {
+  stroke: #c9d3d6;
+}
+.quake .trace {
+  fill: none;
+  stroke: #002244;
+  stroke-width: 1.6;
+}
+.quake .late {
+  stroke: #1d6b22;
+}
+.scene.quake text {
+  fill: #002244;
+  font-weight: 600;
 }
