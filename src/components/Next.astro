@@ -1,16 +1,14 @@
 ---
 import type { TeamData } from "../lib/types";
-import { status } from "../lib/data";
+import { nextOf } from "../lib/data";
 import { clock, day, versus } from "../lib/show";
-import { pacificDate } from "../lib/wiki/dates";
 
 interface Props {
   team: TeamData;
 }
 const { team } = Astro.props;
 // A game whose day has passed is no longer next, however old the data is.
-const today = pacificDate(new Date(status.checked));
-const next = team.next && team.next.date >= today ? team.next : null;
+const next = nextOf(team);
 const late = team.awaiting.at(-1);
 ---
 
@@ -23,7 +21,7 @@ const late = team.awaiting.at(-1);
         {next.time ? `, ${clock(next.time)}` : null} {versus(next)}
       </>
     ) : (
-      "No game on the schedule yet."
+      "Not listed yet."
     )
   }
   {late ? <span class="late">Waiting for the score from {day(late.date)}, {versus(late)}.</span> : null}

@@ -3,6 +3,8 @@
 import { sonics, status } from "../lib/data";
 import { day } from "../lib/show";
 import Emblem from "./Emblem.astro";
+import Facts from "./Facts.astro";
+import News from "./News.astro";
 import Scene from "./Scene.astro";
 
 const days = Math.floor((Date.parse(status.checked) - Date.parse(`${sonics.lastHome.date}T19:00:00Z`)) / 86_400_000);
@@ -19,12 +21,14 @@ const days = Math.floor((Date.parse(status.checked) - Date.parse(`${sonics.lastH
     <p class="place">{sonics.summary}</p>
   </div>
   <figure>
-    <p class="lore">
+    <Facts id="sonics" />
+    <p class="since">
       <b>{days.toLocaleString("en-US")} days</b> since the last home game.
     </p>
     <Scene id="sonics" />
     <p class="sr">{day(sonics.lastHome.date)}, 2008: {sonics.lastHome.what}.</p>
   </figure>
+  <News id="sonics" />
   <ol class="timeline">
     {
       sonics.timeline.map((t) => (

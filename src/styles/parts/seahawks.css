@@ -108,3 +108,9 @@
   fill: #002244;
   font-weight: 600;
 }
+.seahawks .emblem .on-flag {
+  fill: #002244;
+  font:
+    700 40px "Instrument Sans",
+    sans-serif;
+}

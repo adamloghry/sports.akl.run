@@ -1,0 +1,32 @@
+---
+// The team's fun facts, one on top of the other. One shows: the first, or the one that
+// public/facts.js picks. The space is that of the longest, so a pick never moves the page.
+import { factsOf } from "../lib/data";
+import { tight } from "../lib/show";
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="facts" id={`${id}-facts`}>
+  {
+    factsOf(id).map((f) => (
+      <p class="fact">
+        {tight(f.text)}{" "}
+        <span class="told">
+          {f.sources
+            .filter((s, i, all) => all.findIndex((o) => o.publisher === s.publisher) === i)
+            .map((s, i) => (
+              <>
+                {i ? ", " : null}
+                <a href={s.url} rel="noopener noreferrer">
+                  {s.publisher}
+                </a>
+              </>
+            ))}
+        </span>
+      </p>
+    ))
+  }
+</div>

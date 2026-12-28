@@ -55,6 +55,34 @@
     fill: none;
     stroke-linecap: round;
   }
+  .emblem {
+    overflow: visible;
+  }
+  .tag circle,
+  .tag path {
+    fill: var(--mine);
+    stroke: var(--bg);
+    stroke-width: 5;
+  }
+  .tag .handle {
+    fill: none;
+    stroke: var(--mine);
+    stroke-width: 6;
+  }
+  .tag text {
+    fill: var(--mine-ink);
+    font:
+      700 34px "Instrument Sans",
+      sans-serif;
+  }
+  .tag.puck circle {
+    fill: #0a0f12;
+    stroke: #f4f1e8;
+    stroke-dasharray: 5 3;
+  }
+  .tag.puck text {
+    fill: #ffffff;
+  }
   .part h2 {
     font-size: 3.25rem;
     line-height: 0.95;
@@ -123,9 +151,37 @@
   .n11 {
     --n: 11;
   }
-  .lore {
-    font-weight: 600;
+  /* One fact shows at a time. All of them hold the space, so that the pick never moves the page. */
+  .facts {
+    display: grid;
     margin-bottom: 8px;
+  }
+  .fact {
+    grid-area: 1 / 1;
+    align-self: end;
+    visibility: hidden;
+    font-weight: 600;
+  }
+  .fact:first-child {
+    visibility: visible;
+  }
+  .told time {
+    white-space: nowrap;
+  }
+  .news ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 4px;
+  }
+  .news li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.4;
+  }
+  .draft {
+    border: 1.5px dashed currentColor;
+    padding: 0 0.35em;
+    font-size: 0.875rem;
   }
   .told {
     font-weight: 400;

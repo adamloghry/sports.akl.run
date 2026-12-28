@@ -1,10 +1,18 @@
 ---
 // Original emblems, one per part: sport gear and Pacific Northwest motifs in the team's colors.
 // None of them copies or closely follows a team's logo, wordmark or mascot. Decoration only.
+// A news item can change a detail while it lasts (ART in src/lib/news.ts says which).
+import { artOf } from "../lib/data";
 interface Props {
   id: string;
 }
 const { id } = Astro.props;
+const art = artOf(id);
+const is = (kind: string) => art?.kind === kind;
+/** Where a badge or a trophy goes, clear of the main shape. */
+const [ax, ay] = { seahawks: [160, 150], storm: [166, 158], kraken: [150, 160], torrent: [36, 60], mariners: [160, 130] }[
+  id
+] ?? [158, 158];
 const ring = (n: number, r: number, f = 0) =>
   Array.from({ length: n }, (_, i) => {
     const a = ((i + f) / n) * Math.PI * 2;
@@ -21,12 +29,17 @@ const ring = (n: number, r: number, f = 0) =>
         <path class="c3" d="M6 190C34 126 84 126 100 186 116 126 166 126 194 190" />
         <path class="pole" d="M30 196V4" />
         <path class="flag" d="M32 8C56-2 76 20 104 8V62C76 74 56 52 32 62z" />
-        <path class="flag-band" d="M32 26C56 16 76 38 104 26V44C76 56 56 34 32 44z" />
+        {is("flag") ? null : <path class="flag-band" d="M32 26C56 16 76 38 104 26V44C76 56 56 34 32 44z" />}
         <g transform="translate(46 8) rotate(-32 108 76) scale(.86)">
           <path class="c1" d="M38 76C62 34 154 34 178 76 154 118 62 118 38 76z" />
           <path class="cut" d="M62 53C70 66 70 86 62 99M154 53C146 66 146 86 154 99" />
           <path class="cut" d="M84 76H132M92 66V86M102 66V86M114 66V86M124 66V86" />
         </g>
+        {is("flag") ? (
+          <text class="on-flag" x="67" y="50" text-anchor="middle">
+            {art!.text}
+          </text>
+        ) : null}
       </>
     )
   }
@@ -73,6 +86,7 @@ const ring = (n: number, r: number, f = 0) =>
         <path class="c1" d="M66 74H134V82H66zM58 178H142V188H58z" />
         <circle class="ball" cx="100" cy="44" r="29" />
         <path class="seam" d="M82 22C92 36 92 52 82 66M118 22C108 36 108 52 118 66" />
+        {is("crown") ? <path class="crown" d="M72 24L62-12 84 6 100-18 116 6 138-12 128 24Q100 14 72 24z" /> : null}
         <path class="c3 sea" d="M4 192q12 -9 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" />
       </>
     )
@@ -102,6 +116,13 @@ const ring = (n: number, r: number, f = 0) =>
             <circle class="dot" cx={cx} cy={cy} r={r * 0.26} />
           </g>
         ))}
+        {is("apple") ? (
+          <g transform="translate(80 40)">
+            <path class="apple" d="M0 10C-10 0-28 4-27 25-26 44-12 56 0 50 12 56 26 44 27 25 28 4 10 0 0 10z" />
+            <path class="twig" d="M0 10C0 2-2-2-4-6" />
+            <path class="leaf" d="M1 4C6-6 16-8 24-5 20 4 10 8 1 4z" />
+          </g>
+        ) : null}
       </>
     )
   }
@@ -113,6 +134,15 @@ const ring = (n: number, r: number, f = 0) =>
         <circle class="c1" cx="72" cy="100" r="58" />
         <path class="c2" d="M72 76L95 93 86 120H58L49 93z" />
         <path class="cut" d="M72 76V42M95 93L128 82M86 120L106 147M58 120L38 147M49 93L16 82" />
+        {is("snow") ? (
+          <>
+            <path
+              class="snow"
+              d="M19 76A58 58 0 0 1 125 76C118 88 108 76 100 84 92 94 86 78 76 84 66 94 58 76 48 86 38 94 26 88 19 76z"
+            />
+            <path class="flakes" d="M20 14v16M12 22h16M56 0v14M49 7h14M96 14v14M89 21h14M134 56v12M128 62h12" />
+          </>
+        ) : null}
       </>
     )
   }
@@ -154,18 +184,22 @@ const ring = (n: number, r: number, f = 0) =>
         <ellipse class="rim" cx="100" cy="110" rx="60" ry="12" />
         <path class="string" d="M70 118L62 136M130 118L138 136" />
         <path class="sign" d="M30 134H170V162H30z" />
-        <text x="100" y="154" text-anchor="middle">Reserved</text>
+        <text x="100" y="154" text-anchor="middle">
+          {is("sign") ? art!.text : "Reserved"}
+        </text>
       </>
     )
   }
   {
     id === "reign" && (
-      /* A small dragon on the wall of the keep. */
+      /* The supporters’ keep with its flags out. A small dragon can sit on the wall instead. */
       <>
         <path class="wall" d="M10 200V136H34V148H54V136H78V148H122V136H146V148H166V136H190V200z" />
         {[44, 100, 156].map((x) => (
           <path class="c3" d={`M${x} 158l12 18-12 18-12-18z`} />
         ))}
+        {is("dragon") ? (
+          <>
         <path class="c3" d="M96 74C70 40 40 34 14 44 30 50 34 58 34 70 48 64 56 68 60 80 72 76 82 80 90 92z" />
         <path class="c1" d="M66 138C54 112 70 84 98 80 112 78 118 68 116 54 114 36 128 22 146 24 160 25 170 34 186 38 182 50 170 54 156 54 146 54 142 60 144 72 148 100 136 120 122 126V138H104V130H88V138z" />
         <path class="tail" d="M36 108C22 104 16 90 24 78L10 82 22 62 34 80 28 82C26 94 34 98 44 98z" />
@@ -178,7 +212,35 @@ const ring = (n: number, r: number, f = 0) =>
         <circle class="ink" cx="178" cy="41" r="2" />
         <path class="scale" d="M158 47C166 48 174 47 180 45" />
         <path class="flame" d="M186 42C194 36 198 44 200 40 200 52 192 56 182 50z" />
+          </>
+        ) : (
+          <>
+            <path class="staff" d="M100 148V14M34 136V66M166 136V66" />
+            <path class="c1" d="M102 16C126 4 146 30 176 16V66C146 80 126 54 102 66z" />
+            <path class="c3" d="M102 32C126 20 146 46 176 32V50C146 64 126 38 102 50z" />
+            <path class="tail" d="M36 68L76 82 36 96z" />
+            <path class="tail" d="M164 84L130 96 164 108z" />
+          </>
+        )}
       </>
     )
+  }
+  {
+    is("badge") || is("puck") ? (
+      <g class={`tag ${art!.kind}`} transform={`translate(${ax} ${ay})`}>
+        <circle r="34" />
+        <text y="12" text-anchor="middle">
+          {art!.text}
+        </text>
+      </g>
+    ) : null
+  }
+  {
+    is("trophy") ? (
+      <g class="tag trophy" transform={`translate(${ax} ${ay})`}>
+        <path d="M-20-34H20V-12C20 6 10 14 4 16V24H16V34H-16V24H-4V16C-10 14-20 6-20-12z" />
+        <path class="handle" d="M-20-28H-34C-34-8-28-4-18-4M20-28H34C34-8 28-4 18-4" />
+      </g>
+    ) : null
   }
 </svg>

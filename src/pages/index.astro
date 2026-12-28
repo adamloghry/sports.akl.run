@@ -3,12 +3,11 @@ import Base from "../layouts/Base.astro";
 import Huskies from "../components/Huskies.astro";
 import Part from "../components/Part.astro";
 import Sonics from "../components/Sonics.astro";
-import { sonics, status, team } from "../lib/data";
+import { drafts, factsOf, nextOf, sonics, status, team } from "../lib/data";
 import { clock, day, moment, versus } from "../lib/show";
 import { SITE } from "../lib/site";
 import { byLastGame, feedsOf, ORDERED } from "../lib/order";
 import { FEEDS, PARTS } from "../lib/teams";
-import { pacificDate } from "../lib/wiki/dates";
 
 const glance = ORDERED.map((p) => {
   if (p.id === "sonics") return { ...p, name: "Sonics", line: sonics.headline, spoken: sonics.summary };
@@ -28,7 +27,6 @@ const glance = ORDERED.map((p) => {
 
 // The page is as old as its oldest numbers.
 const broken = FEEDS.filter((f) => !status.feeds[f.id]?.ok);
-const today = pacificDate(new Date(status.checked));
 
 // The next games across every team, soonest first.
 const names: Record<string, string> = {
@@ -37,14 +35,18 @@ const names: Record<string, string> = {
   "uw-women": "Husky women",
 };
 const soon = FEEDS.flatMap((f) => {
-  const { next } = team(f.id);
-  return next && next.date >= today ? [{ ...next, name: names[f.id] ?? PARTS.find((p) => p.id === f.id)!.name }] : [];
+  const next = nextOf(team(f.id));
+  return next ? [{ ...next, name: names[f.id] ?? PARTS.find((p) => p.id === f.id)!.name }] : [];
 })
   .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
   .slice(0, 5);
+
+// How many facts each part holds, for the script that picks one.
+const sets = PARTS.map((p) => `${p.id}:${factsOf(p.id).length}`).join(" ");
 ---
 
 <Base title={SITE.title} section="home">
+  <script is:inline slot="head" src="/facts.js" data-facts={sets} />
   <div class="parts">
     <div class="mast">
       <h1>{SITE.title}</h1>
@@ -57,6 +59,7 @@ const soon = FEEDS.flatMap((f) => {
             </strong>
           ) : null
         }
+        {drafts.length ? <strong class="broken">News marked Draft is not approved yet.</strong> : null}
       </p>
       {
         soon.length ? (

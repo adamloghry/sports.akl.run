@@ -1,11 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { lore, sonics, team } from "../lib/data";
+import { facts, factsOf, newsOf, sonics, team } from "../lib/data";
 import { day, moment } from "../lib/show";
-import { FEEDS } from "../lib/teams";
+import { FEEDS, PARTS } from "../lib/teams";
 
-const { checked: loreChecked, ...told } = lore;
-const stories = Object.values(told).flatMap((t) => t.sources);
+const news = PARTS.flatMap((p) => newsOf(p.id).flatMap((n) => n.sources.map((s) => ({ ...s, checked: n.checked }))));
 
 // Every source a number on the page comes from. The list follows the data, so it cannot fall behind.
 const pages = FEEDS.flatMap((f) => team(f.id).sources);
@@ -76,20 +75,55 @@ const fonts = [
     }
   </ul>
 
-  <h2 id="stories">Fan traditions and moments</h2>
-  <p>Checked {day(loreChecked)}, {loreChecked.slice(0, 4)}.</p>
-  <ul>
-    {
-      stories.map((s) => (
-        <li>
-          <a href={s.url} rel="noopener noreferrer">
-            {s.title}
-          </a>
-          , {s.publisher}
-        </li>
-      ))
-    }
-  </ul>
+  {
+    news.length ? (
+      <>
+        <h2 id="news">News</h2>
+        <ul>
+          {news.map((s) => (
+            <li>
+              <a href={s.url} rel="noopener noreferrer">
+                {s.title}
+              </a>
+              , {s.publisher}. Checked {day(s.checked)}, {s.checked.slice(0, 4)}
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : null
+  }
+
+  <h2 id="facts">Every fun fact</h2>
+  <p>
+    The front page shows one for each team and picks another each time it loads. Checked {day(facts.checked)}, {
+      facts.checked.slice(0, 4)
+    }.
+  </p>
+  {
+    PARTS.map((p) => (
+      <>
+        <h3>{p.name}</h3>
+        <ul>
+          {factsOf(p.id).map((f) => (
+            <li>
+              {f.text}{" "}
+              <span class="from">
+                {f.sources.map((s, i) => (
+                  <>
+                    {i ? "; " : null}
+                    <a href={s.url} rel="noopener noreferrer">
+                      {s.title}
+                    </a>
+                    , {s.publisher}
+                  </>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
 
   <h2 id="credits">Type</h2>
   <p>All fonts are under the SIL Open Font License 1.1. Each link opens its license.</p>

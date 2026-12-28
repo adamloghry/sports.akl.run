@@ -120,3 +120,8 @@
 .reign .emblem .tummy {
   fill: #fbe0d0;
 }
+.reign .emblem .staff {
+  fill: none;
+  stroke: #fbe0d0;
+  stroke-width: 4;
+}

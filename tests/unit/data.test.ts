@@ -1,6 +1,6 @@
 // The data that ships: every feed is there and in the shape the page expects.
 import { describe, expect, it } from "vitest";
-import { lore, sonics, status, team } from "../../src/lib/data.ts";
+import { sonics, status, team } from "../../src/lib/data.ts";
 import { byLastGame, lastPlayed, ORDERED } from "../../src/lib/order.ts";
 import { runText, score, streakText } from "../../src/lib/show.ts";
 import { FEEDS, PARTS } from "../../src/lib/teams.ts";
@@ -37,11 +37,6 @@ describe("data/", () => {
       "a",
       "b",
     ]);
-  });
-  it("has a source for every fan tradition", () => {
-    const { checked, ...told } = lore;
-    expect(checked).toMatch(/^\d{4}-/);
-    for (const t of Object.values(told)) for (const s of t.sources) expect(s.url).toMatch(/^https:/);
   });
   it("fills nine parts", () => expect(PARTS.length).toBe(9));
 });

@@ -119,6 +119,20 @@ export const nineEqualParts = always(() => {
     Math.max(...all.map((p) => p[k])) - Math.min(...all.map((p) => p[k])) <= 2;
   return all.length === 9 && same("width") && same("height");
 });
+/** Every part shows one fun fact, never none or two, and script or no script the page stays put. */
+const shownFacts = extract(({ document, window }) =>
+  window.location.pathname !== "/" ||
+  document.contentType !== "text/html" ||
+  document.readyState !== "complete"
+    ? null
+    : [...document.querySelectorAll(".facts")].map(
+        (f) => [...f.children].filter((c) => window.getComputedStyle(c).visibility === "visible").length,
+      ),
+);
+export const oneFactEach = always(() => {
+  const all = shownFacts.current;
+  return !all || (all.length === 9 && all.every((n) => n === 1));
+});
 export const nothingCutOff = always(() => (parts.current ?? []).every((p) => p.cut === 0));
 
 // Coverage: random clicks alone miss most pages of a big site in a minute. This generator

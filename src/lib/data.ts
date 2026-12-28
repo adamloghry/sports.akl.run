@@ -1,17 +1,57 @@
 // The saved numbers, checked at build time: a missing or half-written file stops the build,
 // so the last good deploy stays up.
-import loreJson from "../../data/lore.json";
+import { readFileSync } from "node:fs";
+import eventsJson from "../../data/events.json";
+import factsJson from "../../data/facts.json";
 import sonicsJson from "../../data/sonics.json";
 import statusJson from "../../data/status.json";
+import {
+  artFor,
+  type Fact,
+  factProblems,
+  factsFor,
+  gameFor,
+  type NewsItem,
+  newsFor,
+  newsProblems,
+} from "./news.ts";
 import { FEEDS } from "./teams.ts";
-import type { Status, TeamData } from "./types.ts";
+import type { Game, Status, TeamData } from "./types.ts";
+import { pacificDate } from "./wiki/dates.ts";
 
 const files = import.meta.glob<{ default: TeamData }>("../../data/teams/*.json", { eager: true });
 const byId = new Map(Object.values(files).map((f) => [f.default.id, f.default]));
 
 export const status = statusJson as Status;
 export const sonics = sonicsJson;
-export const lore = loreJson;
+
+/** The day of the last refresh in Seattle. What the page calls today, so that a build can be repeated. */
+export const today = pacificDate(new Date(status.checked));
+
+export const facts = factsJson as { checked: string; teams: Record<string, Fact[]> };
+
+// For a private preview, DRAFTS names a file with the whole proposed list. It stands in for events.json,
+// and every item in it that is not approved is labeled on the page.
+const draftFile = process.env.DRAFTS;
+export const drafts: NewsItem[] = draftFile ? JSON.parse(readFileSync(draftFile, "utf8")).items : [];
+export const events = (eventsJson as { items: NewsItem[] }).items;
+const news = draftFile ? drafts : events;
+
+const wrong = [
+  ...newsProblems(events).map((p) => `events.json: ${p}`),
+  ...newsProblems(news, { drafts: true }).map((p) => `news: ${p}`),
+  ...factProblems(facts.teams).map((p) => `facts.json: ${p}`),
+];
+if (wrong.length) throw new Error([...new Set(wrong)].join("\n"));
+
+export const newsOf = (part: string) => newsFor(news, part, today);
+export const artOf = (part: string) => artFor(news, part, today);
+export const factsOf = (part: string) => factsFor(facts.teams, part, today);
+/** The score source knows best. News fills in only where it lists no game to come. */
+export const nextOf = (t: TeamData): Game | null =>
+  t.next && t.next.date >= today
+    ? t.next
+    : ((g) => (g ? { ...g, us: null, them: null, result: null } : null))(gameFor(news, t.id, today));
 
 export function team(id: string): TeamData {
   const data = byId.get(id);

@@ -105,3 +105,13 @@
   stroke: #04203a;
   stroke-width: 1.5;
 }
+.sounders .emblem .snow {
+  fill: #ffffff;
+  stroke: #04203a;
+  stroke-width: 3;
+}
+.sounders .emblem .flakes {
+  stroke: #ffffff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}

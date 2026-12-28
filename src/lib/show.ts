@@ -31,6 +31,9 @@ export function moment(iso: string): string {
 /** Keeps "7:00 PM" on one line. */
 export const clock = (time: string) => time.replace(" ", "\u00a0");
 
+/** Keeps a score in a sentence ("4–3") on one line, with a word joiner on each side of its dash. */
+export const tight = (text: string) => text.replace(/(?<=\d)–(?=\d)/g, "\u2060–\u2060");
+
 const VERSUS = { home: "vs", away: "at", neutral: "vs" } as const;
 export const versus = (g: Game) => `${VERSUS[g.venue]} ${g.opponent}`;
 

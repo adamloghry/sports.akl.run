@@ -149,3 +149,9 @@
     }
   }
 }
+.mariners .emblem .crown {
+  fill: #ffc52f;
+  stroke: #0c2c56;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}

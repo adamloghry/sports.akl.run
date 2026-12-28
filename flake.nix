@@ -67,6 +67,8 @@
               ./tests
               ./data
               ./scripts/update.ts
+              # A unit test checks what the refresh job may write.
+              ./.github/workflows/refresh.yml
             ];
           };
           npmRoot = lib.fileset.toSource {

@@ -4,7 +4,7 @@ One page with the current record, recent form, next game and standings of Seattl
 own: Seahawks, Storm, Kraken, Mariners, UW Huskies, Sounders, Torrent and Reign, plus a place kept for the SuperSonics.
 The team that played last comes first.
 
-It is a static [Astro](https://astro.build) site with no JavaScript in the browser. GitHub Actions reads the scores,
+It is a static [Astro](https://astro.build) site. Its one browser script picks a fun fact for each team. GitHub Actions reads the scores,
 commits them to `trunk`, and Cloudflare deploys the commit. Think of it as a scoreboard with a paper trail: every number
 on the page is in a file in `data/`, and every file names its source: a Wikipedia page's exact revision, or an open data
 file and when it was last updated.
@@ -61,6 +61,54 @@ workflow**.
 
 GitHub turns off schedules in a public repository after 60 days with no activity. The daily commit prevents that.
 
+## Three kinds of content
+
+They are kept apart, so that one cannot break another.
+
+| Kind | File | Who writes it | How long it lasts |
+| --- | --- | --- | --- |
+| Scores | `data/teams/*.json`, `data/status.json` | The refresh job | Until the next refresh |
+| News | `data/events.json` | A person, after approval | To the item's `expires` day |
+| Fun facts | `data/facts.json` | A person | For good, or to the fact's `recheck` day |
+
+The rules for the last two are in `src/lib/news.ts`. The build stops when one is broken.
+
+### News
+
+At most three items for a team. Each one looks like this:
+
+```json
+{
+  "id": "kraken-montour",
+  "part": "kraken",
+  "text": "Brandon Montour scored his 100th NHL goal in a 4–3 win over Dallas.",
+  "date": "2026-12-03",
+  "checked": "2026-12-28",
+  "expires": "2027-01-10",
+  "approved": "2026-12-29",
+  "sources": [{ "publisher": "NHL.com", "title": "The page's title", "url": "https://..." }],
+  "art": { "kind": "puck", "text": "100" }
+}
+```
+
+- `text`: 130 characters at most.
+- `date`: the day it happened or will happen.
+- `expires`: the last day it shows, at most 90 days after `checked`. A distant event needs a new look at its sources by then.
+- `approved`: without it the build stops, so a draft cannot be published by mistake.
+- `art`, optional: a change to the team's emblem while the item lasts. `ART` in `src/lib/news.ts` lists the kinds.
+- `game`, optional: the team's next game, for when the score source does not list one yet. The score source wins.
+
+To see drafts in place, keep the whole proposed list in a file outside the repository and run `DRAFTS=/path/to/drafts.json npm run build`.
+That file
+then stands in for `data/events.json`, and each item without `approved` is labeled **Draft** on the page.
+
+### Fun facts
+
+10 to 20 for each team. All of them are in the page, stacked in one place, with one visible. `public/facts.js` picks which
+one before anything is drawn, so nothing moves. With scripts off, the first fact shows. `/credits/` lists them all.
+
+A fact with a `recheck` day is hidden from that day on. Read its source again, then move the day or remove the fact.
+
 ## Work on it with jj
 
 `trunk` is the main branch. The repository is used with [Jujutsu](https://jj-vcs.github.io/jj/) on top of git.
@@ -102,7 +150,6 @@ Without Nix: `npm ci && npm run dev`, with the Node version in `.node-version`.
 - **Change a team's look:** `src/styles/parts/<id>.css` holds its colours, type and layout. Its emblem is in
   `src/components/Emblem.astro`, its chart in `src/components/Chart.astro`, its wide drawing in `src/components/Scene.astro`. Any two parts can be
   neighbours, so each has a frame (`--edge`) that stands out from its own background.
-- **Change a fan line:** `data/lore.json`. Each one names its source.
 - **Update the SuperSonics:** `data/sonics.json` is kept by hand. The refresh never touches it. Each line names its source.
 - **A new season:** nothing to do. The script tries next season's page first and moves over once it has a finished game.
 
@@ -116,10 +163,10 @@ trademarks.
 | Check | What it proves |
 | --- | --- |
 | `build`, `astro-check` | The site builds from the lock files, and its types hold |
-| `unit` | The readers, against saved pages and files: odd rows, late scores, a blanked page, vandalism, two sources that disagree, no network |
+| `unit` | The readers, against saved pages and files: odd rows, late scores, a blanked page, vandalism, two sources that disagree, no network. The rules for news and facts, and the random pick |
 | `contrast` | Every text colour on every background it sits on meets WCAG 2.2 AA (4.5:1); frames 3:1 |
 | `site-links` | Links, one `h1` a page, titles, no "undefined" or "NaN" |
-| `bombadil` | A browser clicking at random at three window sizes: nine equal parts, nothing cut off, no sideways scroll, no errors, no dead link, every page reached |
+| `bombadil` | A browser clicking at random at three window sizes: nine equal parts, one fun fact in each, nothing cut off, no sideways scroll, no errors, no dead link, every page reached |
 | `csp-output` | No inline script or style, which the site's security policy would block |
 | `noindex` | The search engine signals agree with `listed` in `site.json` |
 | `names`, `treefmt` | The site's name agrees everywhere; formatting |
