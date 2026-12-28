@@ -29,6 +29,9 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+# Further tries at the checks, --interval apart, while a deploy is still spreading.
+SETTLE = 6
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 UA = f"{SITE['name']}-deploy-check/1 (+https://{SITE['domain']})"
@@ -206,6 +209,14 @@ def main():
             f"{base} does not serve {a.expect} after {a.timeout}s: the deploy did not land"
         )
     errors = check(base, a.headers, a.expect)
+    # A new version reaches Cloudflare's servers one after another. For a minute or two after the
+    # pages match, the next request can still meet the old one: a real fault outlasts that.
+    for _ in range(SETTLE if a.expect else 0):
+        if not errors:
+            break
+        print(f"not settled yet: {'; '.join(errors)}")
+        time.sleep(a.interval)
+        errors = check(base, a.headers, a.expect)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:
