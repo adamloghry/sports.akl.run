@@ -1,0 +1,95 @@
+/* Reign: black velvet, copper tile, a high-contrast italic. */
+@font-face {
+  font-family: "Bodoni Moda";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("/assets/fonts/BodoniModa-700-italic.woff2") format("woff2");
+}
+.reign {
+  --bg: #120e14;
+  --ink: #fbf1ea;
+  --soft: #cdb5a8;
+  --acc: #e9ab8c;
+  --rule: #43323b;
+  --mine: #e9ab8c;
+  --mine-ink: #120e14;
+}
+.part.reign {
+  background-image:
+    linear-gradient(60deg, #1e1622 25%, transparent 25.5% 75%, #1e1622 75.5%),
+    linear-gradient(-60deg, #1e1622 25%, transparent 25.5% 75%, #1e1622 75.5%);
+  background-size: 34px 58px;
+}
+.reign h2 {
+  font:
+    italic 700 min(6rem, 28cqi) / 0.95 "Bodoni Moda",
+    Didot,
+    serif;
+  color: var(--acc);
+}
+.reign .record {
+  --max: 4.4rem;
+  --w: 0.6;
+  --beside: 0px;
+  font-style: italic;
+  font-weight: 700;
+  font-family: "Bodoni Moda", Didot, serif;
+  line-height: 0.95;
+}
+@media (min-width: 720px) {
+  .reign .emblem.emblem {
+    width: 128px;
+    height: 128px;
+  }
+}
+/* Everything above the tiles sits on one axis, as on a playing card. */
+.reign .emblem {
+  position: static;
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: -10px;
+}
+.reign h2 {
+  padding-bottom: 0.12em;
+}
+.reign header,
+.reign .standing {
+  text-align: center;
+  padding-right: 0;
+}
+.reign .emblem .c1 {
+  fill: #e9ab8c;
+}
+.reign .emblem .c2 {
+  fill: #fbf1ea;
+}
+.reign .emblem .c3 {
+  fill: #7c3a55;
+}
+.tiles .grid {
+  stroke: #e9ab8c;
+  opacity: 0.35;
+}
+.tiles text {
+  font-size: 15px;
+  font-weight: 600;
+}
+.tiles .win {
+  fill: #e9ab8c;
+}
+.tiles .win + text {
+  fill: #120e14;
+}
+.tiles .loss {
+  fill: #120e14;
+  stroke: #fbf1ea;
+  stroke-width: 1.5;
+}
+.tiles .draw {
+  fill: #7c3a55;
+}
+.reign .mark {
+  border-radius: 0;
+}

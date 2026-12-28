@@ -1,0 +1,39 @@
+{
+  "checked": "2026-12-28",
+  "headline": "Not yet",
+  "summary": "The NBA has not decided on a new Seattle team.",
+  "decided": false,
+  "timeline": [
+    { "when": "1967", "what": "First season in Seattle", "source": 0 },
+    { "when": "1979", "what": "NBA champions", "source": 0 },
+    { "when": "2008", "what": "Team moves to Oklahoma City", "source": 0 },
+    { "when": "Mar 2026", "what": "NBA agrees to explore Seattle and Las Vegas", "source": 1 },
+    { "when": "Dec 2026", "what": "Las Vegas approved for 2029–30. Seattle still waits for its vote", "source": 2 }
+  ],
+  "record": {
+    "text": "1,745–1,585",
+    "label": "All-time regular season record, 41 seasons",
+    "source": 0
+  },
+  "keeps": "The name, colors and banners stay in Seattle for the next team, if the NBA agrees.",
+  "sources": [
+    {
+      "title": "Seattle SuperSonics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Seattle_SuperSonics&oldid=1393000196",
+      "checked": "2026-12-28"
+    },
+    {
+      "title": "Expansion of the NBA",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?title=Expansion_of_the_NBA&oldid=1393645811",
+      "checked": "2026-12-28"
+    },
+    {
+      "title": "NBA officially approves Las Vegas expansion, shifts focus to Seattle next",
+      "publisher": "KOMO News",
+      "url": "https://komonews.com/sports/sonics/nba-officially-approves-las-vegas-expansion-shifts-focus-to-seattle-next-supersonics-adam-silver-samantha-holloway-one-roof-sports-and-entertainment",
+      "checked": "2026-12-28"
+    }
+  ]
+}

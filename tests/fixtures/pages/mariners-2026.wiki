@@ -1,0 +1,42 @@
+==Season standings==
+====American League West====
+{{2026 AL West standings|highlight=Seattle Mariners}}
+==Regular season==
+===Game log=== <!-- Please do not edit this line: OgreBot Begin-->
+{| class="wikitable" style="font-size:90%"
+|-
+!colspan="2"|Legend
+|-
+|bgcolor="#bbffbb"|&nbsp;||Mariners win
+|-
+|'''Bold'''||Mariners team member
+|}
+<!-- Format for postponed games | -- || March 12 || [[Milwaukee Brewers|Brewers]] || 12:05pm ||colspan=6| PPD, RAIN; rescheduled for Mar 22 -->
+{{Game log start|style={{Baseball primary style|Seattle Mariners}};|title=2026 Game Log: 76–86 (Home: 43–38; Road: 33–48)}}
+{{Game log section start|hide=y|style={{Baseball secondary style|Seattle Mariners}};|title=July: 9–15 (Home: 6–5; Road: 3–10) | # | Date | Opponent | Score | Win | Loss | Save | Attendance | Record | Streak}}
+|- style="text-align:center; background:#bbcaff;"
+| colspan="10" | '''[[2026 Major League Baseball All-Star Game|96th All-Star Game in Philadelphia, PA]]'''
+{{Game log section end}}
+{{Game log section start|hide=y|style={{Baseball secondary style|Seattle Mariners}};|title=September: 12–12 (Home: 6–7; Road: 6–5) | # | Date | Opponent | Score | Win | Loss | Save | Attendance | Record | Streak}}
+|-style="background:#bfb;"
+| 153 || September 16 || @ [[2026 Los Angeles Angels season|Angels]] || 7–2 || '''[[Carlos Vargas (baseball)|Vargas]]''' (1–0) || [[Yusei Kikuchi|Kikuchi]] (1–6) || — || 38,906 || 71–82 || W1
+|-style="background:#bfb;"
+| 154 || September 18 || @ [[2026 Colorado Rockies season|Rockies]] || 5–4 || '''[[Carlos Vargas (baseball)|Vargas]]''' (2–0) || [[Jordan Romano|Romano]] (0–4) || '''[[Andrés Muñoz|Muñoz]]''' (28) || 40,203 || 72–82 || W2
+|-style="background:#fbb;"
+| 155 || September 19 || @ [[2026 Colorado Rockies season|Rockies]] || 3–5 || [[Juan Mejía (baseball)|Mejía]] (4–6) || '''[[José A. Ferrer|Ferrer]]''' (4–4) || [[Brennan Bernardino|Bernardino]] (4–4) || 34,457 || 72–83 || L1
+|-style="background:#bfb;"
+| 156 || September 20 || @ [[2026 Colorado Rockies season|Rockies]] || 2–1 || '''[[Kade Anderson|Anderson]]''' (2–2) || [[Tomoyuki Sugano|Sugano]] (12–11) || '''[[Eduard Bazardo|Bazardo]]''' (1) || 33,751 || 73–83 || W1
+|-style="background:#fbb;"
+| 157 || September 22 || [[2026 Houston Astros season|Astros]] || 0–7 || [[Miguel Ullola|Ullola]] (1–0) || '''[[Logan Gilbert|Gilbert]]''' (12–11) || — || 33,382 || 73–84 || L1
+|-style="background:#bfb;"
+| 158 || September 23 || [[2026 Houston Astros season|Astros]] || 6–5 {{small|(10)}} || '''[[Cooper Criswell|Criswell]]''' (4–2) || [[Josh Hader|Hader]] (4–2) || — || 24,802 || 74–84 || W1
+|-style="background:#993333;color:white;"
+| 159 || September 24 || [[2026 Los Angeles Angels season|<span style="color:white;">Angels</span>]] || 4–6 || [[Grayson Rodriguez|<span style="color:white;">Rodriguez</span>]] (5–8) || '''[[Bryan Woo|<span style="color:white;">Woo</span>]]''' (12–10) || [[Ryan Watson (baseball)|<span style="color:white;">Watson</span>]] (4) || 31,032 || 74–85 || L1
+|-style="background:#fbb;"
+| 160 || September 25 || [[2026 Los Angeles Angels season|Angels]] || 5–7 || [[Reid Detmers|Detmers]] (7–8) || '''[[Bryce Miller (baseball)|Miller]]''' (4–10) || — || 40,678 || 74–86 || L2
+|-style="background:#bfb;"
+| 161 || September 26 || [[2026 Los Angeles Angels season|Angels]] || 8–4 || '''[[Carlos Vargas (baseball)|Vargas]]''' (3–0) || [[Mitch Farris|Farris]] (1–4) || — || 40,308 || 75–86 || W1
+|-style="background:#bfb;"
+| 162 || September 27 || [[2026 Los Angeles Angels season|Angels]] || 7–3 || '''[[Eduard Bazardo|Bazardo]]''' (4–4) || [[Yusei Kikuchi|Kikuchi]] (1–7) || — || 44,761 || 76–86 || W2
+{{Game log section end}}
+{{Game log end}}

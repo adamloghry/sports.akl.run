@@ -1,0 +1,125 @@
+{
+  "id": "uw-women",
+  "season": "2026–27",
+  "complete": false,
+  "standing": {
+    "record": "12–1",
+    "recordText": "12 wins, 1 loss",
+    "gamesPlayed": 13,
+    "place": "Tied 10th in Big Ten",
+    "detail": "0–1 in conference"
+  },
+  "ranking": "No. 16 in the AP poll",
+  "streak": "W4",
+  "recent": [
+    {
+      "date": "2026-11-17",
+      "opponent": "Washington State",
+      "venue": "away",
+      "time": "7:30 PM",
+      "us": 82,
+      "them": 54,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-20",
+      "opponent": "Stanford",
+      "venue": "home",
+      "time": "7:00 PM",
+      "us": 105,
+      "them": 50,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-22",
+      "opponent": "Cal Poly",
+      "venue": "home",
+      "time": "2:00 PM",
+      "us": 93,
+      "them": 42,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-27",
+      "opponent": "Oklahoma State",
+      "venue": "neutral",
+      "time": "10:30 AM",
+      "us": 73,
+      "them": 62,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-29",
+      "opponent": "UMass",
+      "venue": "neutral",
+      "time": "10:30 AM",
+      "us": 82,
+      "them": 52,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-05",
+      "opponent": "No. 4 USC",
+      "venue": "home",
+      "time": "3:00 PM",
+      "us": 63,
+      "them": 82,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-10",
+      "opponent": "Southern",
+      "venue": "home",
+      "time": "7:00 PM",
+      "us": 60,
+      "them": 23,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-12",
+      "opponent": "Northern Colorado",
+      "venue": "home",
+      "time": "2:00 PM",
+      "us": 75,
+      "them": 58,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-17",
+      "opponent": "Santa Clara",
+      "venue": "home",
+      "time": "7:00 PM",
+      "us": 96,
+      "them": 47,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-20",
+      "opponent": "Portland State",
+      "venue": "home",
+      "time": "2:00 PM",
+      "us": 91,
+      "them": 36,
+      "result": "W"
+    }
+  ],
+  "next": {
+    "date": "2026-12-29",
+    "opponent": "No. 25 Nebraska",
+    "venue": "away",
+    "time": "5:00 PM",
+    "us": null,
+    "them": null,
+    "result": null
+  },
+  "awaiting": [],
+  "table": null,
+  "sources": [
+    {
+      "title": "2026–27 Washington Huskies women's basketball team",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_women%27s_basketball_team&oldid=1393715195",
+      "revision": 1393715195,
+      "edited": "2026-12-28T17:42:01Z"
+    }
+  ]
+}

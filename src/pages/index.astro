@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Huskies from "../components/Huskies.astro";
+import Part from "../components/Part.astro";
+import Sonics from "../components/Sonics.astro";
+import { sonics, status, team } from "../lib/data";
+import { clock, day, moment, versus } from "../lib/show";
+import { SITE } from "../lib/site";
+import { FEEDS, PARTS } from "../lib/teams";
+
+const glance = PARTS.map((p) => {
+  if (p.id === "sonics") return { ...p, name: "Sonics", line: sonics.headline, spoken: sonics.summary };
+  // Three Husky teams, one line: basketball is in the part itself.
+  const t = team(p.id === "huskies" ? "uw-football" : p.id);
+  return {
+    ...p,
+    line: p.id === "huskies" ? `${t.standing.record} football` : t.standing.record,
+    spoken: `${p.id === "huskies" ? "football, " : ""}${t.standing.recordText}`,
+  };
+});
+
+// The next games across every team, soonest first.
+const names: Record<string, string> = {
+  "uw-football": "Husky football",
+  "uw-men": "Husky men",
+  "uw-women": "Husky women",
+};
+const soon = FEEDS.flatMap((f) => {
+  const { next } = team(f.id);
+  return next ? [{ ...next, name: names[f.id] ?? PARTS.find((p) => p.id === f.id)!.name }] : [];
+})
+  .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+  .slice(0, 5);
+---
+
+<Base title={SITE.title} section="home">
+  <div class="parts">
+    <div class="mast">
+      <h1>{SITE.title}</h1>
+      <p class="asof">
+        Records and recent form, read <time datetime={status.checked}>{moment(status.checked)}</time> Pacific.
+      </p>
+      {
+        soon.length ? (
+          <div>
+            <h2 class="soon-title">Next up</h2>
+            <ol class="soon">
+              {soon.map((g) => (
+                <li>
+                  <time datetime={g.date}>{day(g.date, true)}</time>
+                  <span>
+                    {g.name} {versus(g)}
+                    {g.time ? `, ${clock(g.time)}` : null}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null
+      }
+      <nav aria-label="Teams">
+        <ul>
+          {
+            glance.map((g) => (
+              <li>
+                <a class={g.id} href={`#${g.id}`}>
+                  <b>{g.name}</b> <span aria-hidden="true">{g.line}</span>
+                  <span class="sr">{g.spoken}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    {
+      PARTS.map((p) =>
+        p.id === "huskies" ? <Huskies /> : p.id === "sonics" ? <Sonics /> : <Part {...p} />,
+      )
+    }
+  </div>
+</Base>

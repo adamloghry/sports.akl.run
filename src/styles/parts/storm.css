@@ -1,0 +1,82 @@
+/* Storm: a radar screen in the middle of a front. Loud yellow, isobars, a jagged trace. */
+@font-face {
+  font-family: "Racing Sans One";
+  font-display: swap;
+  src: url("/assets/fonts/RacingSansOne-400.woff2") format("woff2");
+}
+.storm {
+  --bg: #ffd91a;
+  --ink: #0c2f22;
+  --soft: #30461a;
+  --acc: #0c2f22;
+  --rule: #b99b00;
+  --mine: #0c2f22;
+  --mine-ink: #ffd91a;
+}
+.part.storm {
+  background-image: repeating-radial-gradient(
+    circle at calc(100% - 104px) 178px,
+    #ffd91a 0 26px,
+    #f7c900 26px 28px,
+    #ffd91a 28px 54px
+  );
+}
+.storm h2 {
+  font:
+    400 min(6.25rem, 28cqi) / 0.9 "Racing Sans One",
+    "Arial Black",
+    sans-serif;
+  transform: skewY(-5deg);
+  transform-origin: left;
+}
+.storm .record {
+  --max: 5.25rem;
+  --w: 0.64;
+  font-weight: 400;
+  font-family: "Racing Sans One", "Arial Black", sans-serif;
+  line-height: 0.9;
+}
+.storm .emblem .c1 {
+  fill: #0c2f22;
+}
+.storm .emblem .cut {
+  stroke: #ffd91a;
+  stroke-width: 3;
+}
+.storm .emblem .c2 {
+  fill: #2f9e63;
+}
+.storm .emblem .c3 {
+  fill: none;
+  stroke: #0c2f22;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.bolt .iso {
+  fill: none;
+  stroke: #0c2f22;
+  opacity: 0.25;
+}
+.bolt .base {
+  stroke: #0c2f22;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.bolt .zig {
+  fill: none;
+  stroke: #0c2f22;
+  stroke-width: 7;
+  stroke-linejoin: miter;
+}
+.bolt .win {
+  fill: #ffffff;
+  stroke: #0c2f22;
+  stroke-width: 3;
+}
+.bolt .loss {
+  fill: #0c2f22;
+}
+.storm .mark {
+  border-radius: 0;
+  transform: skewX(-10deg);
+}

@@ -1,0 +1,146 @@
+{
+  "id": "storm",
+  "season": "2026",
+  "complete": true,
+  "standing": {
+    "record": "8–36",
+    "recordText": "8 wins, 36 losses",
+    "gamesPlayed": 44,
+    "place": "15th in the WNBA",
+    "detail": "25 games back"
+  },
+  "streak": "L5",
+  "recent": [
+    {
+      "date": "2026-08-10",
+      "venue": "home",
+      "opponent": "Chicago",
+      "us": 97,
+      "them": 88,
+      "result": "W"
+    },
+    {
+      "date": "2026-08-14",
+      "venue": "home",
+      "opponent": "Portland",
+      "us": 82,
+      "them": 84,
+      "result": "L"
+    },
+    {
+      "date": "2026-08-16",
+      "venue": "home",
+      "opponent": "Chicago",
+      "us": 80,
+      "them": 82,
+      "result": "L"
+    },
+    {
+      "date": "2026-08-23",
+      "venue": "away",
+      "opponent": "Dallas",
+      "us": 70,
+      "them": 92,
+      "result": "L"
+    },
+    {
+      "date": "2026-08-26",
+      "venue": "home",
+      "opponent": "Toronto",
+      "us": 90,
+      "them": 78,
+      "result": "W"
+    },
+    {
+      "date": "2026-08-30",
+      "venue": "home",
+      "opponent": "Los Angeles",
+      "us": 74,
+      "them": 90,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-17",
+      "venue": "home",
+      "opponent": "Las Vegas",
+      "us": 77,
+      "them": 114,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-19",
+      "venue": "away",
+      "opponent": "Golden State",
+      "us": 57,
+      "them": 70,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-20",
+      "venue": "away",
+      "opponent": "Las Vegas",
+      "us": 77,
+      "them": 98,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-23",
+      "venue": "home",
+      "opponent": "Dallas",
+      "us": 91,
+      "them": 103,
+      "result": "L"
+    }
+  ],
+  "next": null,
+  "awaiting": [],
+  "table": {
+    "caption": "WNBA standings, 2026",
+    "valueLabel": "GB",
+    "rows": [
+      {
+        "pos": "11",
+        "team": "Chicago Sky",
+        "record": "16–28",
+        "value": "17",
+        "us": false
+      },
+      {
+        "pos": "12",
+        "team": "Los Angeles Sparks",
+        "record": "16–28",
+        "value": "17",
+        "us": false
+      },
+      {
+        "pos": "13",
+        "team": "Toronto Tempo",
+        "record": "11–33",
+        "value": "22",
+        "us": false
+      },
+      {
+        "pos": "14",
+        "team": "Connecticut Sun",
+        "record": "11–33",
+        "value": "22",
+        "us": false
+      },
+      {
+        "pos": "15",
+        "team": "Seattle Storm",
+        "record": "8–36",
+        "value": "25",
+        "us": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "2026 Seattle Storm season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Seattle_Storm_season&oldid=1378892095",
+      "revision": 1378892095,
+      "edited": "2026-10-06T19:36:10Z"
+    }
+  ]
+}

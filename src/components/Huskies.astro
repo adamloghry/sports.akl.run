@@ -1,0 +1,56 @@
+---
+import { team as load } from "../lib/data";
+import { LOOKS } from "../lib/looks";
+import { day, LETTER, score, streakText, versus, WORD } from "../lib/show";
+import Chart from "./Chart.astro";
+import Emblem from "./Emblem.astro";
+import Fresh from "./Fresh.astro";
+import Next from "./Next.astro";
+
+const sports = [
+  { name: "Football", team: load("uw-football") },
+  { name: "Women’s basketball", team: load("uw-women") },
+  { name: "Men’s basketball", team: load("uw-men") },
+];
+const look = LOOKS.huskies;
+---
+
+<section id="huskies" class="part huskies" aria-labelledby="huskies-name">
+  <Emblem id="huskies" />
+  <header>
+    <h2 id="huskies-name">Huskies</h2>
+    <p>University of Washington, Big Ten</p>
+  </header>
+  <div class="sports">
+    {
+      sports.map(({ name, team }) => {
+        const last = team.recent.at(-1)!;
+        return (
+          <article>
+            <h3>{name}</h3>
+            <p class={`record n${team.standing.record.length}`}>
+              <span aria-hidden="true">{team.standing.record}</span>
+              <span class="sr">{team.standing.recordText}</span>
+            </p>
+            <p class="place">
+              {team.standing.place}, {team.standing.detail}. {team.ranking ? `${team.ranking}.` : null}
+            </p>
+            <Chart games={team.recent} kind={look.kind} unit={look.unit} />
+            <p class="last">
+              <b>{streakText(team.streak)}</b> Latest: {day(last.date)}, {versus(last)},{" "}
+              <span class="nowrap">
+                <abbr class:list={["mark", last.result]} title={WORD[last.result!]}>
+                  {LETTER[last.result!]}
+                </abbr>{" "}
+                {score(last)}.
+              </span>
+            </p>
+            <Next team={team} short />
+          </article>
+        );
+      })
+    }
+  </div>
+  <p class="key">Up to the last 10 games, oldest to newest. {look.key}</p>
+  <Fresh teams={sports.map((s) => s.team)} />
+</section>

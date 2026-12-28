@@ -1,0 +1,158 @@
+{
+  "id": "kraken",
+  "season": "2026–27",
+  "complete": false,
+  "standing": {
+    "record": "15–14–7",
+    "recordText": "15 wins, 14 losses, 7 overtime losses",
+    "gamesPlayed": 36,
+    "place": "5th in the Pacific",
+    "detail": "37 points"
+  },
+  "streak": "L4",
+  "recent": [
+    {
+      "date": "2026-12-04",
+      "opponent": "Anaheim",
+      "venue": "away",
+      "us": 4,
+      "them": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-06",
+      "opponent": "Buffalo",
+      "venue": "home",
+      "us": 5,
+      "them": 3,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-08",
+      "opponent": "San Jose",
+      "venue": "away",
+      "us": 4,
+      "them": 5,
+      "result": "OTL",
+      "extra": "OT"
+    },
+    {
+      "date": "2026-12-10",
+      "opponent": "Washington",
+      "venue": "home",
+      "us": 3,
+      "them": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-12",
+      "opponent": "Nashville",
+      "venue": "home",
+      "us": 2,
+      "them": 3,
+      "result": "OTL",
+      "extra": "OT"
+    },
+    {
+      "date": "2026-12-15",
+      "opponent": "Nashville",
+      "venue": "away",
+      "us": 8,
+      "them": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-17",
+      "opponent": "Columbus",
+      "venue": "away",
+      "us": 3,
+      "them": 4,
+      "result": "OTL",
+      "extra": "OT"
+    },
+    {
+      "date": "2026-12-18",
+      "opponent": "Pittsburgh",
+      "venue": "away",
+      "us": 4,
+      "them": 5,
+      "result": "OTL",
+      "extra": "OT"
+    },
+    {
+      "date": "2026-12-20",
+      "opponent": "Colorado",
+      "venue": "away",
+      "us": 4,
+      "them": 5,
+      "result": "OTL",
+      "extra": "OT"
+    },
+    {
+      "date": "2026-12-22",
+      "opponent": "San Jose",
+      "venue": "home",
+      "us": 2,
+      "them": 5,
+      "result": "L"
+    }
+  ],
+  "next": {
+    "date": "2026-12-29",
+    "opponent": "Philadelphia",
+    "venue": "home",
+    "us": null,
+    "them": null,
+    "result": null
+  },
+  "awaiting": [],
+  "table": {
+    "caption": "Pacific standings, 2026–27",
+    "valueLabel": "Pts",
+    "rows": [
+      {
+        "pos": "3",
+        "team": "San Jose Sharks",
+        "record": "20–18–3",
+        "value": "43",
+        "us": false
+      },
+      {
+        "pos": "4",
+        "team": "Anaheim Ducks",
+        "record": "19–18–3",
+        "value": "41",
+        "us": false
+      },
+      {
+        "pos": "5",
+        "team": "Seattle Kraken",
+        "record": "15–14–7",
+        "value": "37",
+        "us": true
+      },
+      {
+        "pos": "6",
+        "team": "Los Angeles Kings",
+        "record": "16–17–3",
+        "value": "35",
+        "us": false
+      },
+      {
+        "pos": "7",
+        "team": "Calgary Flames",
+        "record": "15–20–4",
+        "value": "34",
+        "us": false
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "2026–27 Seattle Kraken season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Seattle_Kraken_season&oldid=1393178954",
+      "revision": 1393178954,
+      "edited": "2026-12-24T21:10:38Z"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+== Standings ==
+=== Divisional standings ===
+{{2026–27 NHL standings|Pacific|team=SEA}}
+== Schedule and results ==
+=== Preseason ===
+{| class="toccolours"
+|- {{Game-lost}}
+| 1 || September 20 || Seattle || 1–2 || [[2026–27 Vancouver Canucks season|Vancouver]] || || || [[Rogers Arena]] ||
+|}
+=== Regular season ===
+{| class="toccolours" style="width:90%; clear:both; margin:1.5em auto; text-align:center;"
+|+{{sronly|Seattle Kraken regular season game log featuring all 84 Kraken games played during the 2026-27 NHL regular season}}
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#001425 5px solid; border-bottom:#96D8D8 5px solid;"|2026–27 game log: 15–13–7 (home: 9–7–2; road: 6–6–5)
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#001425 2px solid; border-bottom:#96D8D8 2px solid;"|October: 8–5–1 (home: 4–2–0; road: 4–3–1)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|- {{Game-won}}
+| 7 || October 13 || Seattle || 3–2 || [[2026–27 Philadelphia Flyers season|Philadelphia]] || SO || Grubauer || [[Xfinity Mobile Arena]] || 17,851 || 5–2–0 || 10 || <ref>{{cite web |title=Seattle Kraken - Philadelphia Flyers - Oct 13, 2026 |url=https://www.nhl.com/gamecenter/sea-vs-phi/2026/10/13/2026020094 |website=NHL.com |access-date=October 13, 2026 |date=October 13, 2026}}</ref>
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#001425 2px solid; border-bottom:#96D8D8 2px solid;"|November: 4–5–1 (home: 3–3–1; road: 1–2–0)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|- {{Game-lost}}
+| 17{{Note label|Note1|A|A}} || November 12 || [[2026–27 Carolina Hurricanes season|Carolina]] || 4–1 || Seattle || || Grubauer || [[Veikkaus Arena]] || 12,523 || 9–7–1 || 19 || <ref>{{cite web |title=Carolina Hurricanes - Seattle Kraken - Nov 12, 2026 |url=https://www.nhl.com/gamecenter/car-vs-sea/2026/11/12/2026020309 |website=NHL.com |access-date=November 12, 2026 |date=November 12, 2026}}</ref>
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#001425 2px solid; border-bottom:#96D8D8 2px solid;"|December: 3–4–5 (home: 2–3–1; road: 1–1–4)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|- {{Game-lost}}
+| 25 || December 1 || [[2026–27 Dallas Stars season|Dallas]] || 4–2 || Seattle || || [[Joey Daccord|Daccord]] || [[Climate Pledge Arena]] || 17,151 || 12–11–2 || 26 || <ref>{{cite web |title=Dallas Stars - Seattle Kraken - Dec 1, 2026 |url=https://www.nhl.com/gamecenter/dal-vs-sea/2026/12/01/2026020442 |website=NHL.com |access-date=December 2, 2026 |date=December 1, 2026}}</ref>
+|- {{Game-won}}
+| 26 || December 3 || Dallas || 3–4 || Seattle || || [[Nikke Kokko|Kokko]] || Climate Pledge Arena || 17,151 || 13–11–2 || 28 ||
+|- {{Game-lost}}
+| 27 || December 4 || Seattle || 4–7 || [[2026–27 Anaheim Ducks season|Anaheim]] || || Daccord || [[Honda Center]] || 16,578 || 13–12–2 || 28 ||
+|- {{Game-won}}
+| 28 || December 6 || [[2026–27 Buffalo Sabres season|Buffalo]] || 3–5 || Seattle || || Kokko || Climate Pledge Arena || 17,151 || 14–12–2 || 30 ||
+|- {{Game-otl}}
+| 29 || December 8 || Seattle || 4–5 || [[2026–27 San Jose Sharks season|San Jose]] || OT || Kokko || [[SAP Center]] || 15,660 || 14–12–3 || 31 ||
+|- {{Game-lost}}
+| 30 || December 10 || [[2026–27 Washington Capitals season|Washington]] || 6–3 || Seattle || || Daccord || Climate Pledge Arena || 17,151 || 14–13–3 || 31 ||
+|- {{Game-otl}}
+| 31 || December 12 || [[2026–27 Nashville Predators season|Nashville]] || 3–2 || Seattle || OT || [[Philipp Grubauer|Grubauer]] || Climate Pledge Arena || 17,151 || 14–13–4 || 32 ||
+|- {{Game-won}}
+| 32 || December 15 || Seattle || 8–2 || Nashville || || Grubauer || [[Bridgestone Arena]] || 17,159 || 15–13–4 || 34 ||
+|- {{Game-otl}}
+| 33 || December 17 || Seattle || 3–4 || [[2026–27 Columbus Blue Jackets season|Columbus]] || OT || Grubauer || [[Nationwide Arena]] || 14,033 || 15–13–5 || 35 ||
+|- {{Game-otl}}
+| 34 || December 18 || Seattle || 4–5 || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] || OT || Daccord || [[PPG Paints Arena]] || 16,369 || 15–13–6 || 36 ||
+|- {{Game-otl}}
+| 35 || December 20 || Seattle || 4–5 || [[2026–27 Colorado Avalanche season|Colorado]] || OT || Grubauer || [[Ball Arena]] || 18,111 || 15–13–7 || 37 ||
+|- {{Game-lost}}
+| 36 || December 22 || San Jose || 5–2 || Seattle || || Grubauer || Climate Pledge Arena || 17,151 || 15–14–7 || 37 ||
+|- <!--{{Game-win}}, {{Game-loss}}, {{Game-otl}}-->
+| 37 || December 29 || [[2026–27 Philadelphia Flyers season|Philadelphia]] || – || Seattle || || || Climate Pledge Arena || || || ||
+|- <!--{{Game-win}}, {{Game-loss}}, {{Game-otl}}-->
+| 38 || December 30 || Seattle || – || [[2026–27 Vancouver Canucks season|Vancouver]] || || || [[Rogers Arena]] || || || ||
+|}
+|-
+| colspan="12" style="text-align:center;"|
+'''''Legend''''':
+{{legend2|#cfc|Win (2 points)|border=1px solid #ccffcc}}
+|}

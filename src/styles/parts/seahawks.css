@@ -1,0 +1,80 @@
+/* Seahawks: a night game. Yard lines, stadium light, tall condensed type. */
+@font-face {
+  font-family: "Saira Extra Condensed";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/fonts/SairaExtraCondensed-800.woff2") format("woff2");
+}
+.seahawks {
+  --bg: #002244;
+  --ink: #ffffff;
+  --soft: #b8c9da;
+  --acc: #7bdc3a;
+  --rule: #234569;
+  --mine: #7bdc3a;
+  --mine-ink: #002244;
+}
+.part.seahawks {
+  background-image: linear-gradient(#0d3a66, #002244 260px);
+}
+.seahawks h2 {
+  font:
+    800 min(7.5rem, 31cqi) / 0.74 "Saira Extra Condensed",
+    "Arial Narrow",
+    sans-serif;
+}
+.seahawks .record {
+  --max: 7.5rem;
+  --w: 0.4;
+  font-weight: 800;
+  font-family: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  line-height: 0.8;
+  color: var(--acc);
+}
+.seahawks .emblem {
+  top: 128px;
+}
+.seahawks .emblem .c1 {
+  fill: var(--acc);
+}
+.seahawks .emblem .cut {
+  stroke: #002244;
+  stroke-width: 5;
+}
+.seahawks .emblem .c2,
+.seahawks .emblem .c3 {
+  fill: none;
+  stroke: #a5acaf;
+  stroke-width: 6;
+}
+.seahawks .emblem .c3 {
+  stroke: #53789c;
+  stroke-width: 4;
+}
+.field .turf {
+  fill: #0b3d2c;
+}
+.field .yard {
+  stroke: #ffffff;
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.field .base {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.field .win {
+  fill: #7bdc3a;
+}
+.field .loss {
+  fill: #0b3d2c;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.seahawks .mark {
+  border-radius: 0;
+}
+.seahawks .mark.W {
+  background: var(--acc);
+  border-color: var(--acc);
+}

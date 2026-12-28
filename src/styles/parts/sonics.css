@@ -1,0 +1,87 @@
+/* SuperSonics: a poster from 1979, kept in a drawer. */
+@font-face {
+  font-family: "Shrikhand";
+  font-display: swap;
+  src: url("/assets/fonts/Shrikhand-400.woff2") format("woff2");
+}
+.sonics {
+  --bg: #fdf0cf;
+  --ink: #00492c;
+  --soft: #43552f;
+  --acc: #00653a;
+  --rule: #d8c48c;
+  --mine: #00653a;
+  --mine-ink: #ffffff;
+}
+.sonics h2 {
+  font:
+    400 min(4rem, 14.2cqi) / 0.95 "Shrikhand",
+    Georgia,
+    serif;
+}
+.sonics .record {
+  font:
+    400 min(4.25rem, 14.5cqi) / 1 "Shrikhand",
+    Georgia,
+    serif;
+  color: var(--acc);
+}
+.sonics .emblem {
+  right: -46px;
+  top: 96px;
+  width: 220px;
+  height: 220px;
+}
+.sonics .emblem .s1 {
+  fill: #00653a;
+}
+.sonics .emblem .s2 {
+  fill: #ffc220;
+}
+.sonics .emblem .rim {
+  stroke: #d1492e;
+  stroke-width: 7;
+}
+.sonics .emblem .net {
+  stroke: #00492c;
+  stroke-width: 2;
+}
+.sonics .standing {
+  min-height: 190px;
+}
+.sonics .timeline {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+.sonics .timeline li {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 2px solid var(--acc);
+}
+.sonics .timeline li:last-child {
+  border-bottom: 2px solid var(--acc);
+}
+.sonics .timeline b {
+  font-size: 1.125rem;
+}
+.sonics .alltime b {
+  display: block;
+  font:
+    400 2.4rem/1.1 "Shrikhand",
+    Georgia,
+    serif;
+}
+@container (max-width: 340px) {
+  .sonics .emblem {
+    top: 88px;
+    right: -30px;
+    width: 172px;
+    height: 172px;
+  }
+  .sonics .standing {
+    min-height: 160px;
+  }
+}

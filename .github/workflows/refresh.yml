@@ -1,0 +1,87 @@
+name: Refresh scores
+
+# Reads Wikipedia, rebuilds data/ and commits it to trunk; Cloudflare then deploys the commit.
+# Times are Seattle's, off the hour because GitHub is busiest on it. A feed that cannot be read
+# keeps its last good numbers, and the page says since when (scripts/update.ts).
+on:
+  schedule:
+    # Every day before breakfast. This run always commits, so the page's "read" time stays true.
+    - cron: "17 5 * * *"
+      timezone: "America/Los_Angeles"
+    # Sundays in the NFL season: after the 10 AM games, and after the 1 PM ones.
+    - cron: "17 14,18 * 9-12,1,2 0"
+      timezone: "America/Los_Angeles"
+    # Late evenings with the most games: Sounders on Wednesday and Saturday, Seahawks on Sunday,
+    # Monday and Thursday.
+    - cron: "17 22 * * 0,1,3,4,6"
+      timezone: "America/Los_Angeles"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    name: Read, check, commit
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: trunk
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Exits 1 when no feed at all could be read. The status is still committed below, so the page
+      # can say so, and the last step then fails the run so that someone hears about it.
+      - name: Read Wikipedia
+        id: read
+        continue-on-error: true
+        run: node scripts/update.ts
+
+      # A commit made with this workflow's token starts no other workflow, so everything that could
+      # break the page is checked here first. The full flake check runs on every other push.
+      - name: Check the new page
+        run: |
+          npm test
+          npm run build
+          python3 scripts/check-site.py dist
+
+      - name: Commit
+        env:
+          DAILY: ${{ github.event.schedule == '17 5 * * *' }}
+        run: |
+          # Between the daily runs, a new "checked" time alone is not worth a deploy.
+          if [ "$DAILY" != true ] && git diff --quiet -- data/teams \
+            && ! git diff -- data/status.json | grep -qE '^[+-] +"(ok|problem)"'; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "data: refresh scores"
+          for attempt in 1 2 3; do
+            git push origin HEAD:trunk && exit 0
+            git pull --rebase origin trunk
+          done
+          exit 1
+
+      - name: Fail if nothing could be read
+        if: steps.read.outcome == 'failure'
+        run: |
+          echo "::error::No feed could be read. The page keeps its last good numbers and says so."
+          exit 1

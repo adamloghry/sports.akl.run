@@ -1,0 +1,100 @@
+/* Huskies: campus in April. Purple, gold, blossom, block letters, three sports as three rows. */
+@font-face {
+  font-family: "Graduate";
+  font-display: swap;
+  src: url("/assets/fonts/Graduate-400.woff2") format("woff2");
+}
+.huskies {
+  --bg: #32006e;
+  --ink: #ffffff;
+  --soft: #d9cbee;
+  --acc: #e8d3a2;
+  --rule: #6b45a3;
+  --mine: #e8d3a2;
+  --mine-ink: #32006e;
+}
+.huskies h2 {
+  font:
+    400 min(3.25rem, 13cqi) / 1 "Graduate",
+    Rockwell,
+    serif;
+  color: var(--acc);
+}
+.huskies .emblem {
+  top: 14px;
+  right: 10px;
+  width: 132px;
+  height: 132px;
+}
+.huskies .emblem .c1 {
+  fill: #ffc9dd;
+}
+.huskies .emblem .dot {
+  fill: #b03a72;
+}
+.huskies .emblem .c3 {
+  fill: #6b45a3;
+}
+.huskies .emblem .c2 {
+  fill: #ffffff;
+}
+.huskies .emblem .twig {
+  stroke: #e8d3a2;
+  stroke-width: 4;
+}
+.huskies header p {
+  max-width: calc(100% - 136px);
+}
+.huskies .sports {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.huskies article {
+  border-top: 3px solid var(--acc);
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: start;
+}
+.huskies h3 {
+  font-size: 1.125rem;
+}
+.huskies .record {
+  --max: 3.25rem;
+  --w: 0.66;
+  --beside: 55cqi;
+  font-weight: 400;
+  font-family: "Graduate", Rockwell, serif;
+  line-height: 1;
+  color: var(--acc);
+  grid-column: 1;
+}
+.huskies .chart {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.huskies .place {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  font-size: 1rem;
+}
+.huskies .last,
+.huskies .next {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.pennants .win {
+  fill: #e8d3a2;
+}
+.pennants .loss {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.huskies .mark {
+  margin-right: 0;
+  font-weight: 700;
+}

@@ -1,0 +1,75 @@
+/* Torrent: a river in spate through a basalt gorge. */
+@font-face {
+  font-family: "Syne";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/fonts/Syne-800.woff2") format("woff2");
+}
+.torrent {
+  --bg: #0c5256;
+  --ink: #fff8ea;
+  --soft: #cfe3dc;
+  --acc: #f0e6d0;
+  --rule: #3b777a;
+  --mine: #f0e6d0;
+  --mine-ink: #0c4649;
+}
+.torrent h2 {
+  font:
+    800 min(4.6rem, 18cqi) / 0.9 "Syne",
+    "Arial Black",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.torrent .record {
+  --max: 3rem;
+  --w: 0.93;
+  font-weight: 800;
+  font-family: "Syne", "Arial Black", sans-serif;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--acc);
+}
+.torrent .emblem {
+  top: 104px;
+  right: 12px;
+}
+.torrent .emblem .c1 {
+  fill: #dff3ee;
+}
+.torrent .emblem .c2 {
+  fill: #8fd0c8;
+}
+.torrent .emblem .c3 {
+  fill: #06383b;
+}
+.torrent .emblem .puck {
+  fill: #041f21;
+  stroke: #f0e6d0;
+  stroke-width: 1.5;
+}
+.river .bed {
+  fill: #2c8a87;
+}
+.river .flow {
+  fill: none;
+  stroke: #dff3ee;
+  stroke-width: 6;
+}
+.river .base {
+  stroke: #fff8ea;
+  stroke-dasharray: 6 5;
+}
+.river .win {
+  fill: #fff8ea;
+  stroke: #0c5256;
+  stroke-width: 3;
+}
+.river .loss {
+  fill: #0c5256;
+  stroke: #fff8ea;
+  stroke-width: 3;
+}
+.torrent .mark {
+  border-radius: 1em 1em 1em 0;
+}

@@ -1,0 +1,35 @@
+---
+// Where the numbers came from and how old they are. A feed that could not be read says so.
+import { status } from "../lib/data";
+import { moment } from "../lib/show";
+import type { TeamData } from "../lib/types";
+
+interface Props {
+  teams: TeamData[];
+}
+const { teams } = Astro.props;
+const stale = teams.filter((t) => !status.feeds[t.id]?.ok);
+const oldest = stale.map((t) => status.feeds[t.id]?.lastGood ?? "").sort()[0];
+const pages = teams.flatMap((t) => t.sources.slice(0, 1));
+---
+
+<footer>
+  {
+    stale.length ? (
+      <p class="stale">The last refresh failed here. These numbers are from {moment(oldest ?? "")}.</p>
+    ) : null
+  }
+  <p>
+    From Wikipedia:{" "}
+    {
+      pages.map((p, i) => (
+        <>
+          {i ? ", " : null}
+          <a href={p.url} rel="noopener noreferrer">
+            {p.title}
+          </a>
+        </>
+      ))
+    }. Page last edited {moment(pages.map((p) => p.edited).sort().at(-1) ?? "")}.
+  </p>
+</footer>

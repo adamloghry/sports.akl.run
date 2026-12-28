@@ -1,0 +1,77 @@
+/* Sounders: a sound system. Bright green, a wave of goals, wide type. */
+@font-face {
+  font-family: "Unbounded";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/Unbounded-700.woff2") format("woff2");
+}
+.sounders {
+  --bg: #2dc84d;
+  --ink: #04203a;
+  --soft: #052c40;
+  --acc: #04203a;
+  --rule: #17963a;
+  --mine: #04203a;
+  --mine-ink: #7bf597;
+}
+.part.sounders {
+  background-image: linear-gradient(90deg, #26b545 50%, transparent 50%);
+  background-size: 14px 100%;
+}
+.sounders h2 {
+  font:
+    700 min(3.1rem, 17cqi) / 1 "Unbounded",
+    "Arial Black",
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.sounders .record {
+  --max: 3.25rem;
+  --w: 0.7;
+  font-weight: 700;
+  font-family: "Unbounded", "Arial Black", sans-serif;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.sounders .emblem {
+  top: 92px;
+  right: -14px;
+}
+.sounders .emblem .c1 {
+  fill: #ffffff;
+  stroke: #04203a;
+  stroke-width: 5;
+}
+.sounders .emblem .c2 {
+  fill: #04203a;
+}
+.sounders .emblem .cut {
+  stroke: #04203a;
+  stroke-width: 5;
+}
+.sounders .emblem .c3 {
+  fill: none;
+  stroke: #0b4a86;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.wave .base {
+  stroke: #04203a;
+  stroke-width: 1.5;
+}
+.wave .win {
+  fill: #04203a;
+}
+.wave .loss {
+  fill: #ffffff;
+  stroke: #04203a;
+  stroke-width: 2;
+}
+.sounders .recent,
+.sounders table {
+  background: #2dc84d;
+  box-shadow: 0 0 0 6px #2dc84d;
+}
+.sounders .mark {
+  border-radius: 6px;
+}

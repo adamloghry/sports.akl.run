@@ -1,0 +1,92 @@
+/* Mariners: a sea chart ruled like a scorebook. Paper, ink, a slab serif. */
+@font-face {
+  font-family: "Zilla Slab";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/ZillaSlab-700.woff2") format("woff2");
+}
+.mariners {
+  --bg: #e6f0ee;
+  --ink: #0c2c56;
+  --soft: #36536f;
+  --acc: #005c5c;
+  --rule: #a9c4c4;
+  --mine: #005c5c;
+  --mine-ink: #ffffff;
+}
+.part.mariners {
+  background-image:
+    linear-gradient(#c9dedd 1px, transparent 1px), linear-gradient(90deg, #c9dedd 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.mariners h2 {
+  font:
+    700 min(5rem, 24cqi) / 0.95 "Zilla Slab",
+    Rockwell,
+    serif;
+  letter-spacing: -0.02em;
+}
+.mariners .record {
+  --max: 5rem;
+  --w: 0.63;
+  font-weight: 700;
+  font-family: "Zilla Slab", Rockwell, serif;
+  line-height: 0.95;
+  color: var(--acc);
+}
+.mariners .emblem {
+  top: 118px;
+}
+.mariners .emblem .c1 {
+  fill: #0c2c56;
+}
+.mariners .emblem .c2 {
+  fill: #e6f0ee;
+}
+.mariners .emblem .c3 {
+  fill: #ffd76a;
+}
+.mariners .emblem .sea {
+  fill: none;
+  stroke: #005c5c;
+  stroke-width: 5;
+}
+.mariners .emblem .ball {
+  fill: #ffffff;
+  stroke: #0c2c56;
+  stroke-width: 4;
+}
+.mariners .emblem .seam {
+  stroke: #b3202c;
+  stroke-width: 3;
+  stroke-dasharray: 1 5;
+}
+.scorebook .cell {
+  fill: #ffffff;
+  stroke: #0c2c56;
+}
+.scorebook .win {
+  fill: #005c5c;
+  stroke: #005c5c;
+  stroke-width: 2;
+}
+.scorebook .loss {
+  fill: #ffffff;
+  stroke: #0c2c56;
+  stroke-width: 2;
+}
+.scorebook text {
+  font-size: 17px;
+  font-weight: 600;
+}
+.scorebook .small {
+  font-size: 14px;
+  font-weight: 400;
+}
+.mariners .recent,
+.mariners table {
+  background: #e6f0ee;
+}
+.mariners .mark {
+  border-radius: 0;
+}

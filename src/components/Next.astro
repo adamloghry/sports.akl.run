@@ -1,0 +1,32 @@
+---
+import type { TeamData } from "../lib/types";
+import { clock, day, versus } from "../lib/show";
+
+interface Props {
+  team: TeamData;
+  short?: boolean;
+}
+const { team, short = false } = Astro.props;
+const { next } = team;
+const late = team.awaiting.at(-1);
+---
+
+<p class="next">
+  {
+    next ? (
+      <>
+        <b>Next</b> <time datetime={next.date}>{day(next.date, true)}</time>
+        {next.time ? `, ${clock(next.time)}` : null} {versus(next)}
+      </>
+    ) : team.complete ? (
+      <>
+        <b>Season over</b> {short ? null : "Next season’s games are not listed yet."}
+      </>
+    ) : (
+      <>
+        <b>Next</b> No game listed yet.
+      </>
+    )
+  }
+  {late ? <span class="late">Waiting for the score from {day(late.date)}, {versus(late)}.</span> : null}
+</p>

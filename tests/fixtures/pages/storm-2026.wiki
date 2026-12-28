@@ -1,0 +1,153 @@
+==Game log==
+===Preseason===
+===Regular season===
+Source:<ref name="2026 schedule">{{Cite web |title=WNBA Schedule - Games, Scores & Events |url=https://www.wnba.com/schedule?season=2026&month=all&team=storm |access-date=2026-02-04 |website=WNBA |language=en}}</ref>
+{{WNBA game log start|Seattle Storm|end_year=2026|note=<br>Total: 8–35 (Home: 6–15; Road: 2–20)}}
+{{WNBA game log section|Seattle Storm|June
+| home_wins = 2
+| home_losses = 4
+| road_wins = 0
+| road_losses = 5
+}}
+|- {{game-lost}}
+| bgcolor=#FED8B1| 10
+| [[WNBA Commissioner's Cup|June 1]]
+| @ [[2026 Dallas Wings season|Dallas]]
+| [https://www.wnba.com/game/1022600064 L 56–79]
+| [[Flau'jae Johnson]] (16)
+| Flau'jae Johnson (10)
+| [[Natisha Hiedeman|Hiedeman]], [[Mackenzie Holmes|Holmes]], [[Katie Lou Samuelson|Samuelson]] (2)
+| [[College Park Center]]<br>6,251
+| 3–7
+|- {{game-lost}}
+| 18
+| June 22
+| Dallas
+| [https://www.wnba.com/game/1022600126 L 110–112 (OT)]
+| Dominique Malonga (37)
+| Dominique Malonga (12)
+| Natisha Hiedeman (11)
+| Climate Pledge Arena<br>14,200
+| 3–15
+|- align=center
+|colspan=9 bgcolor="#bbcaff"|'''[[2026 WNBA All-Star Game|All-Star Game]]'''
+
+{{WNBA game log section|Seattle Storm|August
+| home_wins = 2
+| home_losses = 3
+| road_wins = 0
+| road_losses = 4
+}}
+|- {{game-won}}
+| 35
+| August 10
+| [[2026 Chicago Sky season|Chicago]]
+| [https://www.wnba.com/game/1022600244 W 97–88]
+| Dominique Malonga (26)
+| Dominique Malonga (10)
+| Natisha Hiedeman (9)
+| [[Climate Pledge Arena]]<br>11,655
+| 7–28
+|- {{game-lost}}
+| 36
+| August 14
+| Portland
+| [https://www.wnba.com/game/1022600255 L 82–84]
+| Awa Fam (20)
+| Dominique Malonga (12)
+| Hiedeman, Malonga (5)
+| Climate Pledge Arena<br>12,596
+| 7–29
+|- {{game-lost}}
+| 37
+| August 16
+| Chicago
+| [https://www.wnba.com/game/1022600259 L 80–82]
+| Dominique Malonga (19)
+| Dominique Malonga (13)
+| Johnson, Melbourne (6)
+| Climate Pledge Arena<br>12,916
+| 7–30
+|- {{game-lost}}
+| 38
+| August 23
+| @ [[2026 Dallas Wings season|Dallas]]
+| [https://www.wnba.com/game/1022600278 L 70–92]
+| Flau'jae Johnson (23)
+| Fam, Johnson (6)
+| [[Zia Cooke|Cooke]], Magbegor (3)
+| [[College Park Center]]<br>6,251
+| 7–31
+|- {{game-won}}
+| 39
+| August 26
+| [[2026 Toronto Tempo season|Toronto]]
+| [https://www.wnba.com/game/1022600288 W 90–78]
+| Flau'jae Johnson (20)
+| Dominique Malonga (7)
+| Jade Melbourne (7)
+| Climate Pledge Arena<br>11,558
+| 8–31
+|- {{game-lost}}
+| 40
+| August 30
+| [[2026 Los Angeles Sparks season|Los Angeles]]
+| [https://www.wnba.com/game/1022600298 L 74–90]
+| Flau'jae Johnson (19)
+| Dominique Malonga (15)
+| [[Stefanie Dolson|Dolson]], Malonga, Melbourne (3)
+| Climate Pledge Arena<br>14,200
+| 8–32
+
+{{WNBA game log section|Seattle Storm|September
+| home_wins = 0
+| home_losses = 2
+| road_wins = 0
+| road_losses = 2
+}}
+|- {{game-lost}}
+| 41
+| September 17
+| [[2026 Las Vegas Aces season|Las Vegas]]
+| [https://www.wnba.com/game/1022600305 L 77–114]
+| [[Flau'jae Johnson]] (25)
+| [[Awa Fam]] (9)
+| [[Natisha Hiedeman]] (7)
+| [[Climate Pledge Arena]]<br>14,200
+| 8–33
+|- {{game-lost}}
+| 42
+| September 19
+| @ [[2026 Golden State Valkyries season|Golden State]]
+| [https://www.wnba.com/game/1022600311 L 57–70]
+| Flau'jae Johnson (17)
+| Awa Fam (9)
+| Natisha Hiedeman (3)
+| [[Chase Center]]<br>18,064
+| 8–34
+|- {{game-lost}}
+| 43
+| September 20
+| @ Las Vegas
+| [https://www.wnba.com/game/1022600316 L 77–98]
+| Flau'jae Johnson (29)
+| [[Dominique Malonga (basketball)|Dominique Malonga]] (8)
+| Flau'jae Johnson (6)
+| [[Michelob Ultra Arena]]<br>10,263
+| 8–35
+|- {{game-lost}}
+| 44
+| September 23
+| [[2026 Dallas Wings season|Dallas]]
+| [https://www.wnba.com/game/1022600325 L 91–103]
+| Dominique Malonga (29)
+| Dominique Malonga (8)
+| Natisha Hiedeman (14)
+| Climate Pledge Arena<br>14,200
+| 8–36
+
+{{WNBA game log end|SEA|end_year=2026}}
+'''Notes:'''
+*Games highlighted in {{colorbox|#FED8B1}} represent [[2026 WNBA Commissioner's Cup|Commissioner's Cup]] games.
+==Standings==
+{{2026 WNBA standings|team=SEA}}

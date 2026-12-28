@@ -1,0 +1,123 @@
+==Preseason==
+{{football box collapsible
+| date = January 31
+| team1 = Seattle Sounders FC
+| score = 3–0
+| team2 = [[Louisville City FC]]
+}}
+==Competitions==
+===Major League Soccer===
+====League tables====
+{{2026 Major League Soccer Western Conference table|showteam=SEA|show_limit=5}}
+====Regular season====
+The MLS regular season schedule was released on November 20, 2025.
+{{football box collapsible
+| round = 26
+| date = September 26
+| time = 5:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = Seattle Sounders FC
+| score = 3–1
+| team2 = [[Minnesota United FC]]
+| goals1 = 
+* [[Jordan Morris|Morris]] {{goal|16}}
+* [[Hassani Dotson|Dotson]] {{goal|35}}, {{yel|71}}
+| goals2 = 
+* [[Anthony Markanich|Markanich]] {{goal|57}}
+| stadium = [[Lumen Field]]
+| result = W
+}}
+{{football box collapsible
+| round = 27
+| date = October 1
+| time = 6:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = Seattle Sounders FC
+| score = 2–1
+| team2 = [[Sporting Kansas City]]
+| result = W
+| note = Originally scheduled for September 9 and moved due to a conflict with a [[2026 Seattle Seahawks season|Seattle Seahawks game]].<ref name="Sounders-Rescheduled"/>
+}}
+{{football box collapsible
+| round = 28
+| date = October 10
+| time = 4:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = [[New England Revolution]]
+| score = 0–3
+| report = https://www.mlssoccer.com/competitions/mls-regular-season/2026/matches/nevssea-10-10-2026/
+| team2 = Seattle Sounders FC
+| stadium = [[Gillette Stadium]]
+| result = W
+}}
+{{football box collapsible
+| round = 29
+| date = October 14
+| time = 5:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = [[FC Dallas]]
+| score = 1–0
+| team2 = Seattle Sounders FC
+| result = L
+}}
+{{football box collapsible
+| round = 30
+| date = October 17
+| time = 7:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = Seattle Sounders FC
+| score = 1–1
+| team2 = [[CF Montréal]]
+| result = D
+}}
+{{football box collapsible
+| round = 31
+| date = October 24
+| time = 7:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = [[San Diego FC]]
+| score = 2–2
+| team2 = Seattle Sounders FC
+| result = D
+}}
+{{football box collapsible
+| round = 32
+| date = October 28
+| time = 7:30&nbsp;pm [[Pacific Time Zone|PDT]]
+| team1 = Seattle Sounders FC
+| score = 0–1
+| team2 = [[Houston Dynamo FC]]
+| result = L
+}}
+{{football box collapsible
+| round = 33 ([[Cascadia Cup|CC]])
+| date = November 1
+| time = 1:30&nbsp;pm [[Pacific Time Zone|PST]]
+| team1 = [[Vancouver Whitecaps FC]]
+| score = 5–1
+| team2 = Seattle Sounders FC
+| result = L
+}}
+{{football box collapsible
+| round = 34
+| date = November 7
+| time = 4:00&nbsp;pm [[Pacific Time Zone|PST]]
+| team1 = Seattle Sounders FC
+| score = 2–1
+| team2 = [[Los Angeles FC]]
+| result = W
+}}
+===MLS Cup Playoffs===
+{{main|2026 MLS Cup playoffs}}
+
+====Wild card round====
+{{football box collapsible
+| round = Wild card
+| date = November 19
+| time = 7:00&nbsp;pm [[Pacific Time Zone|PST]]
+| team1 = Seattle Sounders FC
+| score = 1–1
+| team2 = [[Real Salt Lake]]
+| penalties1 =
+* [[Dejan Joveljić|Joveljić]] {{penmiss}}
+| penaltyscore = 2–4
+| penalties2 =
+*{{pengoal}} [[Sergi Solans|Solans]]
+| stadium = [[Lumen Field]]
+| attendance = 29,628
+| result = D
+}}

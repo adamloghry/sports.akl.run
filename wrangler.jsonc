@@ -1,0 +1,21 @@
+// Cloudflare Workers Builds runs `npx wrangler deploy` after `npm run build`.
+// This is a static site: deploy `dist/` as an assets-only Worker, no adapter,
+// no script. `_headers` in dist/ applies (CSP, HSTS, noindex); unmatched paths
+// get dist/404.html with status 404.
+//
+// "name" must equal "name" in site.json (checks.names fails if not); run
+// `nix run .#rename` rather than editing it by hand. The custom domain is set
+// in the Cloudflare dashboard, not here, so this file holds no account or zone.
+{
+  "name": "sports-akl-run",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  // workers.dev and preview URLs are off so the site has one address only.
+  // Preview uploads still need the block to exist.
+  "workers_dev": false,
+  "preview_urls": false,
+  "previews": {},
+}

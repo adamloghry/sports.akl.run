@@ -1,0 +1,45 @@
+{
+  "checked": "2026-12-28T18:55:00Z",
+  "feeds": {
+    "seahawks": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "storm": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "kraken": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "mariners": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "uw-football": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "uw-men": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "uw-women": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "sounders": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "torrent": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    },
+    "reign": {
+      "ok": true,
+      "lastGood": "2026-12-28T18:55:00Z"
+    }
+  }
+}

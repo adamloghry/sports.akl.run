@@ -1,0 +1,172 @@
+{
+  "id": "sounders",
+  "season": "2026",
+  "complete": true,
+  "standing": {
+    "record": "12–12–10",
+    "recordText": "12 wins, 12 losses, 10 ties",
+    "gamesPlayed": 34,
+    "place": "8th in the West",
+    "detail": "46 points"
+  },
+  "streak": "D1",
+  "recent": [
+    {
+      "date": "2026-09-26",
+      "opponent": "Minnesota United FC",
+      "venue": "home",
+      "time": "5:30 PM",
+      "us": 3,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-01",
+      "opponent": "Sporting Kansas City",
+      "venue": "home",
+      "time": "6:30 PM",
+      "us": 2,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-10",
+      "opponent": "New England Revolution",
+      "venue": "away",
+      "time": "4:30 PM",
+      "us": 3,
+      "them": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "FC Dallas",
+      "venue": "away",
+      "time": "5:30 PM",
+      "us": 0,
+      "them": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "CF Montréal",
+      "venue": "home",
+      "time": "7:30 PM",
+      "us": 1,
+      "them": 1,
+      "result": "D"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "San Diego FC",
+      "venue": "away",
+      "time": "7:30 PM",
+      "us": 2,
+      "them": 2,
+      "result": "D"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "Houston Dynamo FC",
+      "venue": "home",
+      "time": "7:30 PM",
+      "us": 0,
+      "them": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-01",
+      "opponent": "Vancouver Whitecaps FC",
+      "venue": "away",
+      "time": "1:30 PM",
+      "us": 1,
+      "them": 5,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-07",
+      "opponent": "Los Angeles FC",
+      "venue": "home",
+      "time": "4:00 PM",
+      "us": 2,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-19",
+      "opponent": "Real Salt Lake",
+      "venue": "home",
+      "time": "7:00 PM",
+      "note": "Wild card",
+      "us": 1,
+      "them": 1,
+      "result": "D",
+      "pens": "2–4"
+    }
+  ],
+  "next": {
+    "date": "2027-02-21",
+    "opponent": "Real Salt Lake",
+    "venue": "home",
+    "time": "2:00 PM",
+    "us": null,
+    "them": null,
+    "result": null
+  },
+  "awaiting": [],
+  "table": {
+    "caption": "West standings, 2026",
+    "valueLabel": "Pts",
+    "rows": [
+      {
+        "pos": "6",
+        "team": "Los Angeles FC",
+        "record": "12–11–11",
+        "value": "47",
+        "us": false
+      },
+      {
+        "pos": "7",
+        "team": "Portland Timbers",
+        "record": "13–14–7",
+        "value": "46",
+        "us": false
+      },
+      {
+        "pos": "8",
+        "team": "Seattle Sounders FC",
+        "record": "12–12–10",
+        "value": "46",
+        "us": true
+      },
+      {
+        "pos": "9",
+        "team": "Real Salt Lake",
+        "record": "13–15–6",
+        "value": "45",
+        "us": false
+      },
+      {
+        "pos": "10",
+        "team": "Minnesota United FC",
+        "record": "11–12–11",
+        "value": "44",
+        "us": false
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "2026 Seattle Sounders FC season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Seattle_Sounders_FC_season&oldid=1393180487",
+      "revision": 1393180487,
+      "edited": "2026-12-24T21:25:51Z"
+    },
+    {
+      "title": "2027 Seattle Sounders FC season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_Seattle_Sounders_FC_season&oldid=1393180251",
+      "revision": 1393180251,
+      "edited": "2026-12-24T21:23:43Z"
+    }
+  ]
+}

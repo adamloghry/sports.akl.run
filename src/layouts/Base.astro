@@ -1,0 +1,69 @@
+---
+import "../styles/main.css";
+import "../styles/parts/index.css";
+import { ORIGIN, SITE } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Marks the matching nav link as the current page. */
+  section?: "home" | "credits";
+}
+const { title, description = SITE.description, section } = Astro.props;
+const pageTitle = title === SITE.title ? SITE.title : `${title} · ${SITE.title}`;
+// Absolute URLs on the production host, whatever host serves the build.
+const pageUrl = new URL(Astro.url.pathname, ORIGIN).href;
+const nav = [
+  ["home", "/", "Home"],
+  ["credits", "/credits/", "Sources and credits"],
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {SITE.listed ? null : <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class={section === "home" ? "home" : undefined}>
+    <a class="skip" href="#main">Skip to content</a>
+    {
+      section === "home" ? null : (
+        <header class="bar">
+          <a class="brand" href="/">
+            {SITE.title}
+          </a>
+          <nav aria-label="Site">
+            {nav.map(([k, href, label]) => (
+              <a href={href} aria-current={section === k ? "page" : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </header>
+      )
+    }
+    <main id="main" class={section === "home" ? undefined : "wrap"}>
+      <slot />
+    </main>
+    <footer class="foot">
+      <p>
+        An unofficial fan page. Not affiliated with any team, league or the University of Washington. Numbers come
+        from Wikipedia and can lag a game by a few hours. <a href="/credits/">Sources and credits</a> lists every
+        source.
+      </p>
+    </footer>
+  </body>
+</html>

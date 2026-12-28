@@ -1,0 +1,120 @@
+{{Infobox college sports team season
+| year = 2026
+| team = Washington Huskies
+| sport = football
+| uniform = [[File:Washington Huskies Uniforms (2025).png|230px]]
+| APRank = 19
+| CoachRank = 21
+| CFPRank = 22
+| record = 9–4
+| conf_record = 5–4
+| bowl_result = W 41–23 vs. [[2026 Arizona State Sun Devils football team|Arizona State]]
+}}
+{{2026 Big Ten Conference football standings}}
+The '''2026 Washington Huskies football team''' represented the [[University of Washington]].
+==Schedule==
+{{CFB schedule
+| rankyear = 2026
+| timezone = Pacific
+
+|{{CFB schedule entry
+| date = September 19
+| time = 4:15 p.m.
+| w/l = w
+| nonconf = y
+| opponent = [[2026 Eastern Washington Eagles football team|Eastern Washington]]
+| opprank = 
+| score = 48–16
+}}
+|{{CFB schedule entry
+| date = September 26
+| time = 8:00 p.m.
+| w/l = l
+| nonconf =
+| opponent = [[2026 Minnesota Golden Gophers football team|Minnesota]]
+| opprank = 
+| score = 24–27
+}}
+|{{CFB schedule entry
+| date = October 3
+| time = 4:30 p.m.
+| w/l = l
+| away = y
+| opponent = [[2026 USC Trojans football team|USC]]
+| opprank = 18
+| score = 21–25
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|October 9, 2026}}
+| time = 6:00 p.m.
+| w/l = l
+| opponent = [[2026 Iowa Hawkeyes football team|Iowa]]
+| opprank = 20
+| score = 24–41
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|October 16, 2026}}
+| time = 5:00 p.m.
+| w/l = w
+| away = y
+| opponent = [[2026 Purdue Boilermakers football team|Purdue]]
+| score = 38–26
+}}
+|{{CFB schedule entry
+| date = October 31
+| time = 5:00 p.m.
+| w/l = w
+| away = y
+| opponent = [[2026 Nebraska Cornhuskers football team|Nebraska]]
+| score = 17–10
+}}
+|{{CFB schedule entry
+| date = November 7
+| time = 12:30 p.m.
+| w/l = l
+| opponent = [[2026 Penn State Nittany Lions football team|Penn State]]
+| homecoming = y
+| score = 25–28
+}}
+|{{CFB schedule entry
+| date = November 14
+| time = 2:30 p.m.
+| w/l = w
+| away = y
+| opponent = [[2026 Michigan State Spartans football team|Michigan State]]
+| score = 21–14
+}}
+|{{CFB schedule entry
+| date = November 21
+| time = 12:30 p.m.
+| w/l = w
+| opponent = [[2026 Indiana Hoosiers football team|Indiana]]
+| opprank = 8
+| score = 27–24
+| overtime = OT
+| source = <ref>https://www.seattletimes.com/sports/washington-huskies-football/washington-huskies-upset-no-8-indiana-in-dramatic-overtime-win/</ref>
+}}
+|{{CFB schedule entry
+| date = November 28
+| time = 4:30 p.m.
+| w/l = w
+| rank = 24
+| away = y
+| gamename = [[Oregon–Washington football rivalry|rivalry]]
+| opponent = [[2026 Oregon Ducks football team|Oregon]]
+| opprank = 12
+| score = 33–27
+| overtime = 2OT
+}}
+|{{CFB schedule entry
+| date = {{dow tooltip|December 22, 2026}}
+| time = 5:30 p.m.
+| w/l = w
+| nonconf = y
+| neutral = y
+| rank = 22
+| opponent = [[2026 Arizona State Sun Devils football team|Arizona State]]
+| gamename = [[2026 Independence Bowl|Independence Bowl]]
+| score = 41–23
+}}
+}}

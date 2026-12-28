@@ -1,0 +1,282 @@
+/* The frame around the nine parts, and the plain pages. Each part's own look is in parts/.
+   scripts/check-contrast.py reads the hex tokens below and in parts/: keep them as #rrggbb.
+   Order of strength: reset, then what the parts share (base), then everything outside a layer. */
+@layer reset, base;
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/InstrumentSans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/assets/fonts/InstrumentSans-600.woff2") format("woff2");
+}
+:root {
+  --bg: #ffffff;
+  --ink: #16191d;
+  --soft: #4d555e;
+  --acc: #0b5a8a;
+  --line: #c9ced4;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f12;
+    --ink: #f1f3f5;
+    --soft: #b0b8c1;
+    --acc: #8cc8ee;
+    --line: #333a42;
+  }
+}
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul,
+  figure {
+    margin: 0;
+  }
+  a {
+    color: var(--acc);
+    text-underline-offset: 0.15em;
+  }
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.45 "Instrument Sans",
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+abbr[title] {
+  text-decoration: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 2;
+}
+.skip:focus {
+  left: 16px;
+  top: 8px;
+  background: var(--bg);
+  padding: 8px 12px;
+}
+
+/* Plain pages: credits and not found */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: center;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.bar a {
+  padding: 10px 0;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: none;
+}
+.wrap {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+.wrap h1 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.wrap h2 {
+  margin-top: 1.6em;
+}
+.wrap p,
+.wrap ul {
+  margin-top: 0.8em;
+}
+.wrap li + li {
+  margin-top: 0.4em;
+}
+.foot {
+  padding: 24px 20px 32px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.foot p {
+  max-width: 80ch;
+  margin-inline: auto;
+}
+
+/* The front page: a title and nine equal parts. Three columns when wide. At two columns the title
+   takes the tenth place, so no part is left alone on its row. Equal rows at every width. */
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+}
+.mast {
+  container-type: inline-size;
+  padding: 32px 20px 28px;
+  display: grid;
+  align-content: center;
+  gap: 8px 32px;
+}
+.mast h1 {
+  padding-bottom: 0.12em;
+  font:
+    800 min(6rem, 23cqi) / 0.86 "Saira Extra Condensed",
+    "Arial Narrow",
+    sans-serif;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.asof {
+  color: var(--soft);
+}
+/* The next few games across every team. */
+.soon-title {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.soon {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.soon li {
+  display: grid;
+  grid-template-columns: 6.4em minmax(0, 1fr);
+  gap: 10px;
+}
+.soon time {
+  color: var(--soft);
+}
+.mast ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* Each link is a swatch of its part: the page in miniature. */
+.mast li a {
+  display: block;
+  height: 100%;
+  min-height: 64px;
+  padding: 10px 6px 9px;
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+}
+.mast li a:hover b {
+  text-decoration: underline;
+}
+.mast li a:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -5px;
+}
+.mast li b,
+.mast li span {
+  display: block;
+}
+.mast li .sr {
+  display: inline;
+}
+@media (min-width: 360px) {
+  .mast li a {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 720px) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+  .mast {
+    padding: 40px 32px;
+  }
+  .mast h1 {
+    padding-bottom: 0.12em;
+    font-size: 45cqi;
+  }
+  .mast li a {
+    min-height: 104px;
+  }
+}
+@media (min-width: 1120px) {
+  .parts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .mast {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    padding: 28px 28px 0;
+  }
+  .mast h1 {
+    padding-bottom: 0.12em;
+    font-size: 5.5rem;
+  }
+  .asof {
+    max-width: 30ch;
+  }
+  .mast nav {
+    grid-column: 1 / -1;
+    margin-inline: -28px;
+  }
+  .mast ul {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    margin-top: 8px;
+  }
+  .mast li a {
+    min-height: 68px;
+    padding-inline: 14px;
+  }
+}

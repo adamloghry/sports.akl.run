@@ -1,0 +1,32 @@
+---
+import type { TeamData } from "../lib/types";
+
+interface Props {
+  table: NonNullable<TeamData["table"]>;
+}
+const { table } = Astro.props;
+---
+
+<table>
+  <caption>{table.caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col"><abbr title="Position">Pos</abbr></th>
+      <th scope="col">Team</th>
+      <th scope="col">Record</th>
+      <th scope="col">{table.valueLabel}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      table.rows.map((r) => (
+        <tr class={r.us ? "us" : undefined}>
+          <td>{r.pos}</td>
+          <th scope="row">{r.team}</th>
+          <td>{r.record}</td>
+          <td>{r.value}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

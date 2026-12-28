@@ -1,0 +1,42 @@
+---
+// A place kept for a team that does not exist yet. data/sonics.json is kept by hand.
+import { sonics } from "../lib/data";
+import { day } from "../lib/show";
+import Emblem from "./Emblem.astro";
+---
+
+<section id="sonics" class="part sonics" aria-labelledby="sonics-name">
+  <Emblem id="sonics" />
+  <header>
+    <h2 id="sonics-name">SuperSonics</h2>
+    <p>NBA, 1967 to 2008</p>
+  </header>
+  <div class="standing">
+    <p class="record">{sonics.headline}</p>
+    <p class="place">{sonics.summary}</p>
+  </div>
+  <ol class="timeline">
+    {
+      sonics.timeline.map((t) => (
+        <li>
+          <b>{t.when}</b> <span>{t.what}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="alltime"><b>{sonics.record.text}</b> {sonics.record.label}. {sonics.keeps}</p>
+  <footer>
+    <p>
+      From {
+        sonics.sources.map((s, i) => (
+          <>
+            {i ? ", " : null}
+            <a href={s.url} rel="noopener noreferrer">
+              {s.publisher}: {s.title}
+            </a>
+          </>
+        ))
+      }. Kept by hand, last checked {day(sonics.checked)}.
+    </p>
+  </footer>
+</section>

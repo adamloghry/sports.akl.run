@@ -1,0 +1,48 @@
+==Preseason schedule==
+
+{{football box collapsible
+| date = January 30
+| time = 9:30&nbsp;am [[Pacific Time Zone|PST]]
+| team1 = Seattle Sounders FC
+| score = 
+| team2 = [[Sporting Kansas City]]
+| stadium = [[Kino Sports Complex]]
+| result = 
+}}
+
+==Competitions==
+
+===Major League Soccer===
+
+====League tables====
+
+{{2027 Major League Soccer Western Conference table|showteam=SEA|show_limit=5}}
+
+====Regular season====
+
+The regular season schedule for the "sprint season" was released by MLS on October 29, 2026.
+
+{{football box collapsible
+| round = 1
+| date = February 21
+| time = 2:00&nbsp;pm [[Pacific Time Zone|PST]]
+| team1 = Seattle Sounders FC
+| score = 
+| report = 
+| team2 = [[Real Salt Lake]]
+| goals1 = 
+| goals2 = 
+| stadium = [[Lumen Field]]
+| location = [[Seattle]], Washington
+| attendance = 
+| result = 
+}}
+{{football box collapsible
+| round = 2
+| date = February 28
+| time = 12:00&nbsp;pm [[Pacific Time Zone|PST]]
+| team1 = [[Minnesota United FC]]
+| score = 
+| team2 = Seattle Sounders FC
+| result = 
+}}

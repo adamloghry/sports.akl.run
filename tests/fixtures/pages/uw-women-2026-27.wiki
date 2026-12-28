@@ -1,0 +1,101 @@
+{{Infobox college sports team season
+| sport = Women's basketball
+| year = 2026–27
+| team = Washington Huskies
+| CoachRank = 15
+| APRank = 16
+| record = 12–1
+| conf_record = 0–1
+| champion = [[Coconut Hoops]] Blue Heron Division champions
+}}
+{{2026–27 Big Ten women's basketball standings}}
+==Schedule and results==
+{{CBB schedule start|attend=yes|rank=yes|gamehighs=yes|tv=yes}}
+|-
+!colspan=9 style="{{CollegePrimaryStyle|Washington Huskies|color=white}}"| Regular season
+{{CBB schedule entry
+| date = November 17, 2026
+| time = 7:30 p.m.
+| away = yes
+| neutral =
+| opponent = [[2026–27 Washington State Cougars women's basketball team|Washington State]]
+| score = 82–54
+| overtime =
+}}
+{{CBB schedule entry
+| date = November 20, 2026
+| time = 7:00 p.m.
+| opponent = [[2026–27 Stanford Cardinal women's basketball team|Stanford]]
+| score = 105–50
+}}
+{{CBB schedule entry
+| date = November 22, 2026
+| time = 2:00 p.m.
+| opponent = [[2026–27 Cal Poly Mustangs women's basketball team|Cal Poly]]
+| score = 93–42
+}}
+{{CBB schedule entry
+| date = November 27, 2026
+| time = 10:30 a.m.
+| neutral = yes
+| opponent = [[2026–27 Oklahoma State Cowgirls basketball team|Oklahoma State]]
+| score = 73–62
+| gamename = [[Coconut Hoops]] Blue Heron Division
+}}
+{{CBB schedule entry
+| date = November 29, 2026
+| time = 10:30 a.m.
+| neutral = yes
+| opponent = [[2026–27 UMass Minutewomen basketball team|UMass]]
+| score = 82–52
+| gamename = Coconut Hoops Blue Heron Division
+}}
+{{CBB schedule entry
+| date = December 5, 2026
+| time = 3:00 p.m.
+| rank = 16
+| opponent = [[2026–27 USC Trojans women's basketball team|USC]]
+| opprank = 4
+| score = 63–82
+| conference = 0–1
+}}
+{{CBB schedule entry
+| date = December 10, 2026
+| time = 7:00 p.m.
+| rank = 16т
+| opponent = [[2026–27 Southern Lady Jaguars basketball team|Southern]]
+| score = 60–23
+}}
+{{CBB schedule entry
+| date = December 12, 2026
+| time = 2:00 p.m.
+| rank = 16т
+| opponent = [[2026–27 Northern Colorado Bears women's basketball team|Northern Colorado]]
+| score = 75–58
+}}
+{{CBB schedule entry
+| date = December 17, 2026
+| time = 7:00 p.m.
+| rank = 15
+| opponent = [[2026–27 Santa Clara Broncos women's basketball team|Santa Clara]]
+| score = 96–47
+}}
+{{CBB schedule entry
+| date = December 20, 2026
+| time = 2:00 p.m.
+| rank = 15
+| opponent = [[2026–27 Portland State Vikings women's basketball team|Portland State]]
+| score = 91–36
+}}
+{{CBB schedule entry
+| date = December 29, 2026
+| time = 5:00 p.m.
+| away = yes
+| neutral =
+| rank = 16
+| opponent = [[2026–27 Nebraska Cornhuskers women's basketball team|Nebraska]]
+| opprank = 25
+| score =
+| highscorer = &nbsp;
+}}
+{{CBB schedule end|rank=| poll=[[2026–27 NCAA Division I women's basketball rankings#AP poll|AP Poll]]|timezone=[[Pacific Time Zone|Pacific Time]]}}

@@ -1,0 +1,153 @@
+{{Infobox college sports team season
+| year = 2026–27
+| team = Washington Huskies
+| sport = basketball
+| CoachRank = 
+| APRank = 
+| record = 7–6
+| conf_record = 0–2
+}}
+{{2026–27 Big Ten Conference men's basketball standings}}
+==Schedule and results==
+{{CBB schedule start|gamehighs=yes|attend=yes}}
+|-
+!colspan=12 style="{{CollegePrimaryStyle|Washington Huskies}}"| Exhibition
+{{CBB schedule entry
+| date = October 25, 2026
+| time =1:00 p.m. 
+| nonconf = yes
+| away =
+| opponent = [[2026–27 Washington State Cougars men's basketball team|Washington State]]
+| score = 80–84
+| gamename = [[Washington–Washington State men's basketball rivalry|Rivalry]]
+}}
+|-
+!colspan=12 style="{{CollegePrimaryStyle|Washington Huskies}}"| Regular season
+{{CBB schedule entry
+| date = November 14, 2026
+| time = 4:00 p.m.
+| nonconf = yes
+| away = yes
+| opponent = [[2026–27 Utah Utes men's basketball team|Utah]]
+| score = 
+| status = p
+| result_details = Postponed due to the [[2026 FAA nationwide ground stop|FAA nationwide ground stop]], makeup on December 5
+}}
+{{CBB schedule entry
+| date = November 17, 2026
+| time = 7:00 p.m.
+| nonconf = yes
+| away =
+| opponent = [[Simon Fraser Red Leafs|Simon Fraser]] <small>([[NCAA Division II|DII]])</small>{{efn|name=SimonFraser|The game was added following the postponement of the Utah game.<ref>{{cite web |title=Husky Hoops Host Simon Fraser In Impromptu Tuesday Tilt |date=16 November 2026}}</ref>}}
+| score = 96–59
+}}
+{{CBB schedule entry
+| date = November 19, 2026
+| time = 6:00 p.m.
+| nonconf = yes
+| opponent = [[2026–27 Utah Tech Trailblazers men's basketball team|Utah Tech]]
+| score = 82–69
+}}
+{{CBB schedule entry
+| date = November 23, 2026
+| time = 2:00 p.m.
+| neutral = yes
+| opponent = [[2026–27 BYU Cougars men's basketball team|BYU]]
+| opprank = 19
+| gamename = [[2026 Maui Invitational|Maui Invitational]] First round
+| score = 77–83
+}}
+{{CBB schedule entry
+| date = November 24, 2026
+| time = 5:00 p.m.
+| neutral = yes
+| opponent = [[2026–27 Clemson Tigers men's basketball team|Clemson]]
+| gamename = Maui Invitational consolation 2nd round
+| score = 64–63
+}}
+{{CBB schedule entry
+| date = November 25, 2026
+| time = 7:00 p.m.
+| neutral = yes
+| opponent = [[2026–27 VCU Rams men's basketball team|VCU]]
+| gamename = Maui Invitational 5th place game
+| score = 78–80
+}}
+{{CBB schedule entry
+| date = November 29, 2026
+| time = 4:30 p.m. 
+| nonconf = yes
+| opponent = [[2026–27 Norfolk State Spartans men's basketball team|Norfolk State]]
+| score = 68–59
+}}
+{{CBB schedule entry
+| date = December 2, 2026
+| time =7:30 p.m. 
+| nonconf =
+| away = yes
+| opponent = [[2026–27 USC Trojans men's basketball team|USC]]
+| opprank = 22
+| score = 72–77
+}}
+{{CBB schedule entry
+| date = December 5, 2026
+| time = 12:00 p.m.
+| nonconf = yes
+| away = yes
+| opponent = Utah
+| score = 67–76
+}}
+{{CBB schedule entry
+| date = December 8, 2026
+| time =7:00 p.m. 
+| nonconf = yes
+| opponent = [[2026–27 Southern Utah Thunderbirds men's basketball team|Southern Utah]]
+| score = 87–63
+}}
+{{CBB schedule entry
+| date = December 13, 2026
+| time =5:00 p.m. 
+| opponent = [[2026–27 UCLA Bruins men's basketball team|UCLA]]
+| opprank = 12
+| score = 78–91
+}}
+{{CBB schedule entry
+| date = December 19, 2026
+| time =7:00 p.m.
+| nonconf = yes
+| neutral = yes
+| rank =
+| opponent = [[2026–27 Baylor Bears men's basketball team|Baylor]]
+| opprank =
+| score = 70–79
+| gamename = Seattle Holiday Classic
+}}
+{{CBB schedule entry
+| date = December 28, 2026
+| time =7:00 p.m. 
+| nonconf = yes
+| away =
+| opponent = [[2026–27 Cornell Big Red men's basketball team|Cornell]]
+| rank = 
+| opprank = 
+| score = 
+| highscorer = &nbsp;
+}}
+{{CBB schedule entry
+| date = January 2, 2027
+| time =11:00 a.m. 
+| nonconf =
+| away = yes
+| opponent = [[2026–27 Michigan Wolverines men's basketball team|Michigan]]
+| score = 
+}}
+<!--{{CBB schedule entry
+| date = 
+| time = 
+| opponent = 
+| score = 
+}}-->
+{{CBB schedule end
+|timezone=[[Pacific Time Zone|Pacific Time]]
+|region=
+|poll=[[AP Poll]]}}

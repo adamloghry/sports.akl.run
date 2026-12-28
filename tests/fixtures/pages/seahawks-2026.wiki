@@ -1,0 +1,194 @@
+==Preseason==
+{| class="wikitable"
+! Week !! Date
+|}
+==Regular season==
+===Schedule===
+As the defending champions of [[Super Bowl LX]], the Seahawks earned the right to host the Week 1 [[NFL Kickoff]] game, which was televised by [[NFL on NBC|NBC]]. The remainder of the regular season schedule was announced on May 14.
+
+{| class="wikitable" style="text-align:center"
+! style="{{NFLPrimaryStyle|Seattle Seahawks|year=2026|border=2}}"| Week
+! style="{{NFLPrimaryStyle|Seattle Seahawks|year=2026|border=2}}"| Date
+! style="{{NFLPrimaryStyle|Seattle Seahawks|year=2026|border=2}}"| Time ([[Pacific Time Zone|{{color|white|PT}}]])
+! style="{{NFLPrimaryStyle|Seattle Seahawks|year=2026|border=2}}"| Opponent
+! style="{{NFLPrimaryStyle|Seattle Seahawks|year=2026|border=2}}"| Result
+|- {{Game-won}}
+! [[#Week 1: vs. New England Patriots|1]]
+| [[NFL Kickoff|September 9]]
+| 5:20{{nbsp}}p.m.
+| [[2026 New England Patriots season|New England Patriots]]
+| '''W''' 13–10
+| 1–0
+| [[Lumen Field]]
+| [[NFL on NBC|NBC]]
+| [https://www.nfl.com/games/patriots-at-seahawks-2026-reg-1 Recap]
+|- {{Game-won}}
+! [[#Week 2: at Arizona Cardinals|2]]
+| September 20
+| 1:25{{nbsp}}p.m.
+| at '''[[2026 Arizona Cardinals season|Arizona Cardinals]]'''
+| '''W''' 31–7
+| 2–0
+| [[State Farm Stadium]]
+| [[NFL on Fox|Fox]]
+| [https://www.nfl.com/games/seahawks-at-cardinals-2026-reg-2 Recap]
+|- {{Game-lost}}
+! [[#Week 3: at Washington Commanders|3]]
+| September 27
+| 10:00{{nbsp}}a.m.
+| at [[2026 Washington Commanders season|Washington Commanders]]
+| '''L''' 31–33
+| 2–1
+| [[Northwest Stadium]]
+| Fox
+| [https://www.nfl.com/games/seahawks-at-commanders-2026-reg-3 Recap]
+|- {{Game-won}}
+! [[#Week 4: vs. Los Angeles Chargers|4]]
+| October 4
+| 1:25{{nbsp}}p.m.
+| [[2026 Los Angeles Chargers season|Los Angeles Chargers]]
+| '''W''' 30–23
+| 3–1
+| Lumen Field
+| [[NFL on CBS|CBS]]
+| [https://www.nfl.com/games/chargers-at-seahawks-2026-reg-4 Recap]
+|- {{Game-lost}}
+! [[#Week 5: vs. San Francisco 49ers|5]]
+| October 11
+| 1:25{{nbsp}}p.m.
+| '''[[2026 San Francisco 49ers season|San Francisco 49ers]]'''
+| '''L''' 29–32
+| 3–2
+| Lumen Field
+| Fox
+| [https://www.nfl.com/games/49ers-at-seahawks-2026-reg-5 Recap]
+|- {{Game-lost}}
+! [[#Week 6: at Denver Broncos|6]]
+| {{dow tooltip|October 15, 2026}}
+| 5:15{{nbsp}}p.m.
+| at [[2026 Denver Broncos season|Denver Broncos]]
+| '''L''' 14–17 {{small|(OT)}}
+| 3–3
+| [[Empower Field at Mile High]]
+| [[NFL on Prime Video|Prime Video]]
+| [https://www.nfl.com/games/seahawks-at-broncos-2026-reg-6 Recap]
+|- {{Game-won}}
+! [[#Week 7: vs. Kansas City Chiefs|7]]
+| October 25
+| 5:20{{nbsp}}p.m.
+| [[2026 Kansas City Chiefs season|Kansas City Chiefs]]
+| '''W''' 20–3
+| 4–3
+| Lumen Field
+| NBC
+| [https://www.nfl.com/games/chiefs-at-seahawks-2026-reg-7 Recap]
+|- {{Game-lost}}
+! [[#Week 8: vs. Chicago Bears|8]]
+| {{dow tooltip|November 2, 2026}}
+| 5:15{{nbsp}}p.m.
+| [[2026 Chicago Bears season|Chicago Bears]]
+| '''L''' 17–34
+| 4–4
+| Lumen Field
+| [[Monday Night Football|ESPN]]
+| [https://www.nfl.com/games/bears-at-seahawks-2026-reg-8 Recap]
+|- {{Game-won}}
+! [[#Week 9: vs. Arizona Cardinals|9]]
+| November 8
+| 1:25{{nbsp}}p.m.
+| '''[[2026 Arizona Cardinals season|Arizona Cardinals]]'''
+| '''W''' 17–3
+| 5–4
+| Lumen Field
+| Fox
+| [https://www.nfl.com/games/cardinals-at-seahawks-2026-reg-9 Recap]
+|- {{Game-won}}
+! [[#Week 10: at Las Vegas Raiders|10]]
+| November 15
+| 1:05{{nbsp}}p.m.
+| at [[2026 Las Vegas Raiders season|Las Vegas Raiders]]
+| '''W''' 21–13
+| 6–4
+| [[Allegiant Stadium]]
+| CBS
+| [https://www.nfl.com/games/seahawks-at-raiders-2026-reg-10 Recap]
+|- 
+! 11
+|colspan=8| ''[[Bye (sports)|Bye]]''
+|- {{Game-lost}}
+! [[#Week 12: at San Francisco 49ers|12]]
+| November 29
+| 1:25{{nbsp}}p.m.
+| at '''[[2026 San Francisco 49ers season|San Francisco 49ers]]'''
+| '''L''' 17–20
+| 6–5
+| [[Levi's Stadium]]
+| Fox
+| [https://www.nfl.com/games/seahawks-at-49ers-2026-reg-12 Recap]
+|- {{Game-won}}
+! [[#Week 13: vs. Dallas Cowboys|13]]
+| {{dow tooltip|December 7, 2026}}
+| 5:15{{nbsp}}p.m.
+| [[2026 Dallas Cowboys season|Dallas Cowboys]]
+| '''W''' 36–10
+| 7–5
+| Lumen Field
+| ESPN/[[NFL on ABC|ABC]]
+| [https://www.nfl.com/games/cowboys-at-seahawks-2026-reg-13 Recap]
+|- {{Game-won}}
+! [[#Week 14: vs. New York Giants|14]]
+| December 13
+| 1:25{{nbsp}}p.m.
+| [[2026 New York Giants season|New York Giants]]
+| '''W''' 38–10
+| 8–5
+| Lumen Field
+| Fox
+| [https://www.nfl.com/games/giants-at-seahawks-2026-reg-14 Recap]
+|- {{Game-won}}
+! [[#Week 15: at Philadelphia Eagles|15]]
+| {{dow tooltip|December 19, 2026}}
+| 2:00{{nbsp}}p.m.
+| at [[2026 Philadelphia Eagles season|Philadelphia Eagles]]
+| '''W''' 25–17
+| 9–5
+| [[Lincoln Financial Field]]
+| Fox
+| [https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15 Recap]
+|- {{Game-won}}
+! [[#Week 16: vs. Los Angeles Rams|16]]
+| [[NFL on Christmas Day|December 25]]
+| 5:15{{nbsp}}p.m.
+| '''[[2026 Los Angeles Rams season|Los Angeles Rams]]'''
+| '''W''' 20–13
+| 10–5
+| Lumen Field
+| Fox
+| [https://www.nfl.com/games/rams-at-seahawks-2026-reg-16 Recap]
+|- <!--{{Game-won}} or {{Game-lost}}-->
+! [[#Week 17: at Carolina Panthers|17]]
+| January 3
+| 10:00{{nbsp}}a.m.
+| at [[2026 Carolina Panthers season|Carolina Panthers]]
+| <!--RESULT-->
+| <!--RECORD-->
+| [[Bank of America Stadium]]
+| CBS
+| <!--[https://www.nfl.com/games/seahawks-at-panthers-2026-reg-17 Recap]-->
+|- <!--{{Game-won}} or {{Game-lost}}-->
+! 18 <!--UNHIDE ONLY ONE WEEK AT A TIME [[#Week 18: at Los Angeles Rams|18]]-->
+| January 9/10
+| {{abbr|TBD|To be determined}}
+| at '''[[2026 Los Angeles Rams season|Los Angeles Rams]]'''
+| <!--RESULT-->
+| <!--RECORD-->
+| [[SoFi Stadium]]
+| {{abbr|TBD|To be determined}}
+| <!--[https://www.nfl.com/games/seahawks-at-rams-2026-reg-18 Recap]-->
+|}
+'''Notes'''
+* Intra-division opponents are in '''bold''' text.
+* The date, time and network for Week 18 will be finalized at the end of Week 17.
+===Standings===
+====Division====
+{{2026 NFC West standings|team=SEA}}

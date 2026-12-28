@@ -1,0 +1,128 @@
+{
+  "id": "uw-men",
+  "season": "2026–27",
+  "complete": false,
+  "standing": {
+    "record": "7–6",
+    "recordText": "7 wins, 6 losses",
+    "gamesPlayed": 13,
+    "place": "Tied 14th in Big Ten",
+    "detail": "0–2 in conference"
+  },
+  "streak": "L2",
+  "recent": [
+    {
+      "date": "2026-11-19",
+      "opponent": "Utah Tech",
+      "venue": "home",
+      "time": "6:00 PM",
+      "us": 82,
+      "them": 69,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-23",
+      "opponent": "No. 19 BYU",
+      "venue": "neutral",
+      "time": "2:00 PM",
+      "note": "Maui Invitational First round",
+      "us": 77,
+      "them": 83,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-24",
+      "opponent": "Clemson",
+      "venue": "neutral",
+      "time": "5:00 PM",
+      "note": "Maui Invitational consolation 2nd round",
+      "us": 64,
+      "them": 63,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-25",
+      "opponent": "VCU",
+      "venue": "neutral",
+      "time": "7:00 PM",
+      "note": "Maui Invitational 5th place game",
+      "us": 78,
+      "them": 80,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-29",
+      "opponent": "Norfolk State",
+      "venue": "home",
+      "time": "4:30 PM",
+      "us": 68,
+      "them": 59,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-02",
+      "opponent": "No. 22 USC",
+      "venue": "away",
+      "time": "7:30 PM",
+      "us": 72,
+      "them": 77,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-05",
+      "opponent": "Utah",
+      "venue": "away",
+      "time": "12:00 PM",
+      "us": 67,
+      "them": 76,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-08",
+      "opponent": "Southern Utah",
+      "venue": "home",
+      "time": "7:00 PM",
+      "us": 87,
+      "them": 63,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-13",
+      "opponent": "No. 12 UCLA",
+      "venue": "home",
+      "time": "5:00 PM",
+      "us": 78,
+      "them": 91,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-19",
+      "opponent": "Baylor",
+      "venue": "neutral",
+      "time": "7:00 PM",
+      "note": "Seattle Holiday Classic",
+      "us": 70,
+      "them": 79,
+      "result": "L"
+    }
+  ],
+  "next": {
+    "date": "2026-12-28",
+    "opponent": "Cornell",
+    "venue": "home",
+    "time": "7:00 PM",
+    "us": null,
+    "them": null,
+    "result": null
+  },
+  "awaiting": [],
+  "table": null,
+  "sources": [
+    {
+      "title": "2026–27 Washington Huskies men's basketball team",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_men%27s_basketball_team&oldid=1392728867",
+      "revision": 1392728867,
+      "edited": "2026-12-21T19:46:03Z"
+    }
+  ]
+}

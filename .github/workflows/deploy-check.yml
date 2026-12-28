@@ -1,0 +1,63 @@
+name: Deploy check
+
+# Workers Builds deploys trunk outside GitHub. Once site.json says "deployed": true, a push to
+# trunk builds the same commit, waits until the live site serves it, then checks the headers
+# from public/_headers, the robots signals and the 404 page. The schedule checks the live site
+# as it is. While "deployed" is false (the starter itself, or a site not wired up yet) the job
+# says so and passes.
+on:
+  push:
+    branches: [trunk]
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-check
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    name: Live site
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Is the site deployed?
+        id: site
+        run: |
+          deployed=$(python3 -c 'import json; print(str(json.load(open("site.json"))["deployed"]).lower())')
+          echo "deployed=$deployed" >> "$GITHUB_OUTPUT"
+          [ "$deployed" = true ] || echo "::notice::site.json says deployed: false, so there is no live site to check yet."
+
+      - name: Install Nix
+        if: steps.site.outputs.deployed == 'true' && github.event_name == 'push'
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            accept-flake-config = true
+
+      # Read the store the Nix checks workflow saved; this job saves nothing.
+      - name: Restore Nix store
+        if: steps.site.outputs.deployed == 'true' && github.event_name == 'push'
+        uses: nix-community/cache-nix-action/restore@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'nix/**', 'package-lock.json') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+
+      - name: Build this commit
+        if: steps.site.outputs.deployed == 'true' && github.event_name == 'push'
+        run: nix build --no-update-lock-file -L
+
+      # Polls every 30 s for up to 20 min until every page matches the build.
+      - name: Wait for the deploy, then check
+        if: steps.site.outputs.deployed == 'true' && github.event_name == 'push'
+        run: python3 scripts/check-deploy.py --expect result --timeout 1200
+
+      - name: Check the live site
+        if: steps.site.outputs.deployed == 'true' && github.event_name != 'push'
+        run: python3 scripts/check-deploy.py

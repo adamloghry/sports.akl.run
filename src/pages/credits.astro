@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import { sonics, team } from "../lib/data";
+import { day, moment } from "../lib/show";
+import { FEEDS } from "../lib/teams";
+
+// Every source a number on the page comes from. The list follows the data, so it cannot fall behind.
+const pages = FEEDS.flatMap((f) => team(f.id).sources);
+
+// Every asset made by someone else.
+const fonts = [
+  ["Bodoni Moda", "The Bodoni Moda Project Authors", "BodoniModa"],
+  ["Graduate", "The Graduate Project Authors", "Graduate"],
+  ["Grenze Gotisch", "The Grenze Gotisch Project Authors", "GrenzeGotisch"],
+  ["Instrument Sans", "The Instrument Sans Project Authors", "InstrumentSans"],
+  ["Racing Sans One", "Pablo Impallari and Rodrigo Fuenzalida", "RacingSansOne"],
+  ["Saira Extra Condensed", "The Saira Project Authors", "SairaExtraCondensed"],
+  ["Shrikhand", "Jonny Pinhorn", "Shrikhand"],
+  ["Syne", "The Syne Project Authors", "Syne"],
+  ["Unbounded", "The Unbounded Project Authors", "Unbounded"],
+  ["Zilla Slab", "The Mozilla Foundation", "ZillaSlab"],
+];
+---
+
+<Base title="Sources and credits" section="credits">
+  <h1>Sources and credits</h1>
+  <p>
+    This is an unofficial fan page. It is not affiliated with, endorsed by or sponsored by any team, any league or the
+    University of Washington. Team names belong to their owners and are used only to say whose record is shown. The
+    emblems are original drawings, not team logos.
+  </p>
+
+  <h2 id="sources">Scores, schedules and standings</h2>
+  <p>
+    The numbers are read from the Wikipedia pages below, written by Wikipedia’s volunteers and shared under{" "}
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>. This site
+    picks out the results and works out streaks, margins and conference places from them. The data files in this site’s
+    repository are shared under the same license. Each link opens the exact version that was read.
+  </p>
+  <ul>
+    {
+      pages.map((p) => (
+        <li>
+          <a href={p.url} rel="noopener noreferrer">
+            {p.title}
+          </a>
+          , last edited {moment(p.edited)} Pacific
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="sonics">The SuperSonics part</h2>
+  <ul>
+    {
+      sonics.sources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer">
+            {s.title}
+          </a>
+          , {s.publisher}. Checked {day(s.checked)}, {s.checked.slice(0, 4)}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="credits">Type</h2>
+  <p>All fonts are under the SIL Open Font License 1.1. Each link opens its license.</p>
+  <ul>
+    {
+      fonts.map(([name, maker, file]) => (
+        <li>
+          <a href={`/assets/fonts/OFL-${file}.txt`}>{name}</a>, {maker}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

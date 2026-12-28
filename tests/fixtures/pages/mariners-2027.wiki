@@ -1,0 +1,11 @@
+==Spring training==
+==Regular season==
+===Game log===<!-- Please do not edit this line: OgreBot Begin-->
+{{Game log start|style={{Baseball primary style|Seattle Mariners}};|title=2027 Game Log: 0–0 (Home: 0–0; Road: 0–0)}}
+{{Game log section start|#|Date|Opponent|Score|Win|Loss|Save|Attendance|Record|Streak|hide=y|style={{Baseball secondary style|Seattle Mariners}};|title=March/April: 0–0 (Home: 0–0; Road: 0–0)}}
+|-style="background:#;"
+| 1 || March 24 || [[2027 Boston Red Sox season|Red Sox]] || — || — || — || — || — || – || —
+|-style="background:#;"
+| 2 || March 26 || [[2027 Boston Red Sox season|Red Sox]] || — || — || — || — || — || – || —
+{{Game log section end}}
+{{Game log end}}

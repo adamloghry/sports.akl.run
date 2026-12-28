@@ -1,0 +1,121 @@
+{
+  "id": "torrent",
+  "season": "2026–27",
+  "complete": false,
+  "standing": {
+    "record": "4–0–0–2",
+    "recordText": "4 wins, 0 overtime wins, 0 overtime losses, 2 losses",
+    "gamesPlayed": 6,
+    "place": "1st in the West",
+    "detail": "12 points"
+  },
+  "streak": "L1",
+  "recent": [
+    {
+      "date": "2026-12-05",
+      "venue": "away",
+      "opponent": "Vancouver",
+      "us": 2,
+      "them": 3,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-09",
+      "venue": "away",
+      "opponent": "San Jose",
+      "us": 5,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-13",
+      "venue": "away",
+      "opponent": "Minnesota",
+      "us": 5,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-20",
+      "venue": "home",
+      "opponent": "Vegas",
+      "us": 4,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-23",
+      "venue": "home",
+      "opponent": "Boston",
+      "us": 5,
+      "them": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-27",
+      "venue": "home",
+      "opponent": "Minnesota",
+      "us": 2,
+      "them": 4,
+      "result": "L"
+    }
+  ],
+  "next": {
+    "date": "2026-12-31",
+    "venue": "home",
+    "opponent": "New York",
+    "us": null,
+    "them": null,
+    "result": null
+  },
+  "awaiting": [],
+  "table": {
+    "caption": "West standings, 2026–27",
+    "valueLabel": "Pts",
+    "rows": [
+      {
+        "pos": "1",
+        "team": "Seattle Torrent",
+        "record": "4–0–0–2",
+        "value": "12",
+        "us": true
+      },
+      {
+        "pos": "2",
+        "team": "Minnesota Frost",
+        "record": "4–0–0–2",
+        "value": "12",
+        "us": false
+      },
+      {
+        "pos": "3",
+        "team": "Detroit Clutch",
+        "record": "2–0–2–0",
+        "value": "8",
+        "us": false
+      },
+      {
+        "pos": "4",
+        "team": "San Jose Sea Lions",
+        "record": "2–0–2–3",
+        "value": "8",
+        "us": false
+      },
+      {
+        "pos": "5",
+        "team": "Vegas Vanguards",
+        "record": "1–2–0–2",
+        "value": "7",
+        "us": false
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "2026–27 Seattle Torrent season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Seattle_Torrent_season&oldid=1393632286",
+      "revision": 1393632286,
+      "edited": "2026-12-28T03:13:32Z"
+    }
+  ]
+}

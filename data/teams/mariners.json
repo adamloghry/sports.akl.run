@@ -1,0 +1,160 @@
+{
+  "id": "mariners",
+  "season": "2026",
+  "complete": true,
+  "standing": {
+    "record": "76–86",
+    "recordText": "76 wins, 86 losses",
+    "gamesPlayed": 162,
+    "place": "3rd in AL West",
+    "detail": "5 games back"
+  },
+  "streak": "W2",
+  "recent": [
+    {
+      "date": "2026-09-16",
+      "venue": "away",
+      "opponent": "Angels",
+      "us": 7,
+      "them": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-18",
+      "venue": "away",
+      "opponent": "Rockies",
+      "us": 5,
+      "them": 4,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-19",
+      "venue": "away",
+      "opponent": "Rockies",
+      "us": 3,
+      "them": 5,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-20",
+      "venue": "away",
+      "opponent": "Rockies",
+      "us": 2,
+      "them": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-22",
+      "venue": "home",
+      "opponent": "Astros",
+      "us": 0,
+      "them": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-23",
+      "venue": "home",
+      "opponent": "Astros",
+      "us": 6,
+      "them": 5,
+      "result": "W",
+      "extra": "10"
+    },
+    {
+      "date": "2026-09-24",
+      "venue": "home",
+      "opponent": "Angels",
+      "us": 4,
+      "them": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-25",
+      "venue": "home",
+      "opponent": "Angels",
+      "us": 5,
+      "them": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-26",
+      "venue": "home",
+      "opponent": "Angels",
+      "us": 8,
+      "them": 4,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-27",
+      "venue": "home",
+      "opponent": "Angels",
+      "us": 7,
+      "them": 3,
+      "result": "W"
+    }
+  ],
+  "next": {
+    "date": "2027-03-24",
+    "venue": "home",
+    "opponent": "Red Sox",
+    "us": null,
+    "them": null,
+    "result": null
+  },
+  "awaiting": [],
+  "table": {
+    "caption": "AL West standings, 2026",
+    "valueLabel": "GB",
+    "rows": [
+      {
+        "pos": "1",
+        "team": "Houston Astros",
+        "record": "81–81",
+        "value": "—",
+        "us": false
+      },
+      {
+        "pos": "2",
+        "team": "Texas Rangers",
+        "record": "80–82",
+        "value": "1",
+        "us": false
+      },
+      {
+        "pos": "3",
+        "team": "Seattle Mariners",
+        "record": "76–86",
+        "value": "5",
+        "us": true
+      },
+      {
+        "pos": "4",
+        "team": "Athletics",
+        "record": "64–98",
+        "value": "17",
+        "us": false
+      },
+      {
+        "pos": "5",
+        "team": "Los Angeles Angels",
+        "record": "62–100",
+        "value": "19",
+        "us": false
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "2026 Seattle Mariners season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_Seattle_Mariners_season&oldid=1392716396",
+      "revision": 1392716396,
+      "edited": "2026-12-21T18:05:51Z"
+    },
+    {
+      "title": "2027 Seattle Mariners season",
+      "url": "https://en.wikipedia.org/w/index.php?title=2027_Seattle_Mariners_season&oldid=1392887959",
+      "revision": 1392887959,
+      "edited": "2026-12-22T20:27:39Z"
+    }
+  ]
+}
