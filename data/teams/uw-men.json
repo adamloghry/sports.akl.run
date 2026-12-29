@@ -9,18 +9,8 @@
     "place": "Tied 14th in Big Ten",
     "detail": "0–2 in conference"
   },
-  "gap": 1,
-  "streak": "L2",
+  "streak": "W1",
   "recent": [
-    {
-      "date": "2026-11-19",
-      "opponent": "Utah Tech",
-      "venue": "home",
-      "time": "6:00 PM",
-      "us": 82,
-      "them": 69,
-      "result": "W"
-    },
     {
       "date": "2026-11-23",
       "opponent": "No. 19 BYU",
@@ -105,6 +95,15 @@
       "us": 70,
       "them": 79,
       "result": "L"
+    },
+    {
+      "date": "2026-12-28",
+      "opponent": "Cornell",
+      "venue": "home",
+      "time": "7:00 PM",
+      "us": 85,
+      "them": 64,
+      "result": "W"
     }
   ],
   "next": {
@@ -116,24 +115,14 @@
     "them": null,
     "result": null
   },
-  "awaiting": [
-    {
-      "date": "2026-12-28",
-      "opponent": "Cornell",
-      "venue": "home",
-      "time": "7:00 PM",
-      "us": null,
-      "them": null,
-      "result": null
-    }
-  ],
+  "awaiting": [],
   "table": null,
   "sources": [
     {
       "title": "2026–27 Washington Huskies men's basketball team",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_men%27s_basketball_team&oldid=1392728867",
-      "edited": "2026-12-21T19:46:03Z"
+      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_men%27s_basketball_team&oldid=1393889789",
+      "edited": "2026-12-29T17:55:14Z"
     },
     {
       "title": "Template:2026–27 Big Ten Conference men's basketball standings",
