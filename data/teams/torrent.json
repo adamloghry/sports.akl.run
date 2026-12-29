@@ -91,8 +91,8 @@
       {
         "pos": "3",
         "team": "Detroit Clutch",
-        "record": "2–0–2–0",
-        "value": "8",
+        "record": "3–0–2–0",
+        "value": "11",
         "us": false
       },
       {
@@ -116,7 +116,7 @@
       "title": "PWHL schedule",
       "publisher": "SportsDataverse",
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_schedules",
-      "edited": "2026-12-28T08:05:22Z"
+      "edited": "2026-12-29T08:05:48Z"
     }
   ]
 }

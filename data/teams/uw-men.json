@@ -2,13 +2,14 @@
   "id": "uw-men",
   "season": "2026–27",
   "standing": {
-    "record": "7–6",
-    "recordText": "7 wins, 6 losses",
+    "record": "8–6",
+    "recordText": "8 wins, 6 losses",
     "recordKey": "W–L",
-    "gamesPlayed": 13,
+    "gamesPlayed": 14,
     "place": "Tied 14th in Big Ten",
     "detail": "0–2 in conference"
   },
+  "gap": 1,
   "streak": "L2",
   "recent": [
     {
@@ -107,15 +108,25 @@
     }
   ],
   "next": {
-    "date": "2026-12-28",
-    "opponent": "Cornell",
-    "venue": "home",
-    "time": "7:00 PM",
+    "date": "2027-01-02",
+    "opponent": "Michigan",
+    "venue": "away",
+    "time": "11:00 AM",
     "us": null,
     "them": null,
     "result": null
   },
-  "awaiting": [],
+  "awaiting": [
+    {
+      "date": "2026-12-28",
+      "opponent": "Cornell",
+      "venue": "home",
+      "time": "7:00 PM",
+      "us": null,
+      "them": null,
+      "result": null
+    }
+  ],
   "table": null,
   "sources": [
     {
@@ -127,7 +138,7 @@
     {
       "title": "Template:2026–27 Big Ten Conference men's basketball standings",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026%E2%80%9327_Big_Ten_Conference_men%27s_basketball_standings&oldid=0"
+      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026%E2%80%9327_Big_Ten_Conference_men%27s_basketball_standings&oldid=1393862558"
     }
   ]
 }
