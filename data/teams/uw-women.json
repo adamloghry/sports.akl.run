@@ -2,25 +2,16 @@
   "id": "uw-women",
   "season": "2026–27",
   "standing": {
-    "record": "12–1",
-    "recordText": "12 wins, 1 loss",
+    "record": "13–1",
+    "recordText": "13 wins, 1 loss",
     "recordKey": "W–L",
-    "gamesPlayed": 13,
-    "place": "Tied 10th in Big Ten",
-    "detail": "0–1 in conference"
+    "gamesPlayed": 14,
+    "place": "Tied 8th in Big Ten",
+    "detail": "1–1 in conference"
   },
   "ranking": "No. 16 in the AP poll",
-  "streak": "W4",
+  "streak": "W5",
   "recent": [
-    {
-      "date": "2026-11-17",
-      "opponent": "Washington State",
-      "venue": "away",
-      "time": "7:30 PM",
-      "us": 82,
-      "them": 54,
-      "result": "W"
-    },
     {
       "date": "2026-11-20",
       "opponent": "Stanford",
@@ -101,13 +92,22 @@
       "us": 91,
       "them": 36,
       "result": "W"
+    },
+    {
+      "date": "2026-12-29",
+      "opponent": "No. 25 Nebraska",
+      "venue": "away",
+      "time": "5:00 PM",
+      "us": 75,
+      "them": 73,
+      "result": "W"
     }
   ],
   "next": {
-    "date": "2026-12-29",
-    "opponent": "No. 25 Nebraska",
-    "venue": "away",
-    "time": "5:00 PM",
+    "date": "2027-01-02",
+    "opponent": "Wisconsin",
+    "venue": "home",
+    "time": "2:00 PM",
     "us": null,
     "them": null,
     "result": null
@@ -118,13 +118,13 @@
     {
       "title": "2026–27 Washington Huskies women's basketball team",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_women%27s_basketball_team&oldid=1393715195",
-      "edited": "2026-12-28T17:42:01Z"
+      "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Washington_Huskies_women%27s_basketball_team&oldid=1394068480",
+      "edited": "2026-12-30T14:05:12Z"
     },
     {
       "title": "Template:2026–27 Big Ten women's basketball standings",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026%E2%80%9327_Big_Ten_women%27s_basketball_standings&oldid=0"
+      "url": "https://en.wikipedia.org/w/index.php?title=Template%3A2026%E2%80%9327_Big_Ten_women%27s_basketball_standings&oldid=1394063474"
     }
   ]
 }

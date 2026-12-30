@@ -97,16 +97,16 @@
       },
       {
         "pos": "4",
-        "team": "San Jose Sea Lions",
-        "record": "2–0–2–3",
-        "value": "8",
+        "team": "Vegas Vanguards",
+        "record": "2–2–0–2",
+        "value": "10",
         "us": false
       },
       {
         "pos": "5",
-        "team": "Vegas Vanguards",
-        "record": "1–2–0–2",
-        "value": "7",
+        "team": "San Jose Sea Lions",
+        "record": "2–0–2–3",
+        "value": "8",
         "us": false
       }
     ]
@@ -116,7 +116,7 @@
       "title": "PWHL schedule",
       "publisher": "SportsDataverse",
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_schedules",
-      "edited": "2026-12-29T08:05:48Z"
+      "edited": "2026-12-30T08:05:03Z"
     }
   ]
 }
