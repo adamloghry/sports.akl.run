@@ -105,8 +105,8 @@
       {
         "pos": "5",
         "team": "San Jose Sea Lions",
-        "record": "2–0–2–3",
-        "value": "8",
+        "record": "2–1–2–3",
+        "value": "10",
         "us": false
       }
     ]
@@ -116,7 +116,7 @@
       "title": "PWHL schedule",
       "publisher": "SportsDataverse",
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_schedules",
-      "edited": "2026-12-30T08:05:03Z"
+      "edited": "2026-12-31T08:05:09Z"
     }
   ]
 }

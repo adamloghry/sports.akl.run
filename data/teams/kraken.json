@@ -2,23 +2,15 @@
   "id": "kraken",
   "season": "2026–27",
   "standing": {
-    "record": "16–14–7",
-    "recordText": "16 wins, 14 losses, 7 overtime losses",
+    "record": "16–15–7",
+    "recordText": "16 wins, 15 losses, 7 overtime losses",
     "recordKey": "W–L–OTL",
-    "gamesPlayed": 37,
-    "place": "5th in the Pacific",
+    "gamesPlayed": 38,
+    "place": "Tied 5th in the Pacific",
     "detail": "39 points"
   },
-  "streak": "W1",
+  "streak": "L1",
   "recent": [
-    {
-      "date": "2026-12-06",
-      "opponent": "Buffalo Sabres",
-      "venue": "home",
-      "us": 5,
-      "them": 3,
-      "result": "W"
-    },
     {
       "date": "2026-12-08",
       "opponent": "San Jose Sharks",
@@ -95,13 +87,21 @@
       "us": 3,
       "them": 1,
       "result": "W"
+    },
+    {
+      "date": "2026-12-30",
+      "opponent": "Vancouver Canucks",
+      "venue": "away",
+      "us": 1,
+      "them": 3,
+      "result": "L"
     }
   ],
   "next": {
-    "date": "2026-12-30",
-    "opponent": "Vancouver Canucks",
-    "venue": "away",
-    "time": "6:30 PM",
+    "date": "2027-01-02",
+    "opponent": "New York Islanders",
+    "venue": "home",
+    "time": "7:00 PM",
     "us": null,
     "them": null,
     "result": null
@@ -112,13 +112,6 @@
     "valueLabel": "Pts",
     "rows": [
       {
-        "pos": "3",
-        "team": "San Jose Sharks",
-        "record": "21–19–3",
-        "value": "45",
-        "us": false
-      },
-      {
         "pos": "4",
         "team": "Anaheim Ducks",
         "record": "19–19–3",
@@ -127,23 +120,30 @@
       },
       {
         "pos": "5",
-        "team": "Seattle Kraken",
-        "record": "16–14–7",
+        "team": "Los Angeles Kings",
+        "record": "18–17–3",
         "value": "39",
-        "us": true
+        "us": false
       },
       {
-        "pos": "6",
-        "team": "Los Angeles Kings",
-        "record": "17–17–3",
-        "value": "37",
-        "us": false
+        "pos": "5",
+        "team": "Seattle Kraken",
+        "record": "16–15–7",
+        "value": "39",
+        "us": true
       },
       {
         "pos": "7",
         "team": "Calgary Flames",
         "record": "16–20–4",
         "value": "36",
+        "us": false
+      },
+      {
+        "pos": "8",
+        "team": "Vancouver Canucks",
+        "record": "9–31–2",
+        "value": "20",
         "us": false
       }
     ]
@@ -153,7 +153,7 @@
       "title": "NHL schedule",
       "publisher": "SportsDataverse",
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_schedules",
-      "edited": "2026-12-30T08:10:15Z"
+      "edited": "2026-12-31T08:11:03Z"
     }
   ]
 }
