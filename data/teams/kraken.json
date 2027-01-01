@@ -135,8 +135,8 @@
       {
         "pos": "7",
         "team": "Calgary Flames",
-        "record": "16–20–4",
-        "value": "36",
+        "record": "17–20–4",
+        "value": "38",
         "us": false
       },
       {
@@ -153,7 +153,7 @@
       "title": "NHL schedule",
       "publisher": "SportsDataverse",
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_schedules",
-      "edited": "2026-12-31T08:11:03Z"
+      "edited": "2027-01-01T08:10:25Z"
     }
   ]
 }

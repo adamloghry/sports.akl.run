@@ -2,14 +2,14 @@
   "id": "torrent",
   "season": "2026–27",
   "standing": {
-    "record": "4–0–0–2",
-    "recordText": "4 wins, 0 overtime wins, 0 overtime losses, 2 losses",
+    "record": "5–0–0–2",
+    "recordText": "5 wins, 0 overtime wins, 0 overtime losses, 2 losses",
     "recordKey": "W–OTW–OTL–L",
-    "gamesPlayed": 6,
+    "gamesPlayed": 7,
     "place": "Tied 1st in the West",
-    "detail": "12 points"
+    "detail": "15 points"
   },
-  "streak": "L1",
+  "streak": "W1",
   "recent": [
     {
       "date": "2026-12-05",
@@ -58,13 +58,21 @@
       "us": 2,
       "them": 4,
       "result": "L"
+    },
+    {
+      "date": "2026-12-31",
+      "opponent": "New York",
+      "venue": "home",
+      "us": 6,
+      "them": 2,
+      "result": "W"
     }
   ],
   "next": {
-    "date": "2026-12-31",
-    "opponent": "New York",
+    "date": "2027-01-08",
+    "opponent": "Ottawa",
     "venue": "home",
-    "time": "2:00 PM",
+    "time": "7:00 PM",
     "us": null,
     "them": null,
     "result": null
@@ -77,15 +85,15 @@
       {
         "pos": "1",
         "team": "Minnesota Frost",
-        "record": "4–0–0–2",
-        "value": "12",
+        "record": "5–0–0–2",
+        "value": "15",
         "us": false
       },
       {
         "pos": "1",
         "team": "Seattle Torrent",
-        "record": "4–0–0–2",
-        "value": "12",
+        "record": "5–0–0–2",
+        "value": "15",
         "us": true
       },
       {
@@ -116,7 +124,7 @@
       "title": "PWHL schedule",
       "publisher": "SportsDataverse",
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/pwhl_schedules",
-      "edited": "2026-12-31T08:05:09Z"
+      "edited": "2027-01-01T08:05:30Z"
     }
   ]
 }

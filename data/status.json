@@ -1,54 +1,54 @@
 {
-  "checked": "2026-12-31T20:34:34Z",
+  "checked": "2027-01-01T14:55:14Z",
   "feeds": {
     "seahawks": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "open data"
     },
     "storm": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     },
     "kraken": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "open data"
     },
     "mariners": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     },
     "uw-football": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     },
     "uw-men": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     },
     "uw-women": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     },
     "sounders": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     },
     "torrent": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "open data"
     },
     "reign": {
       "ok": true,
-      "lastGood": "2026-12-31T20:34:34Z",
+      "lastGood": "2027-01-01T14:55:14Z",
       "via": "Wikipedia"
     }
   }
